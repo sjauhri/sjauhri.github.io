@@ -1,38 +1,5 @@
 [
 {
-"hid": "H01",
-"name": "CAT 225 tracked excavator",
-"source": "Objaverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 359.45,
-"extent": [
-1.48,
-5.69,
-3.0
-],
-"parts": 46,
-"joints": "1 revolute",
-"travel": "22°",
-"force": 632.4,
-"height": 1.37,
-"tip": 31,
-"materials": [
-{
-"m": "steel",
-"parts": 46,
-"mass": 359.45,
-"mu": [
-1.0
-],
-"rho": [
-7850.0
-]
-}
-],
-"clip": true
-},
-{
 "hid": "H02",
 "name": "microwave",
 "source": "GRScenes",
@@ -60,61 +27,6 @@
 ],
 "rho": [
 1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H03",
-"name": "2019 Aston Martin Vantage",
-"source": "PhysXVerse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 170.11,
-"extent": [
-2.17,
-4.5,
-1.27
-],
-"parts": 12,
-"joints": "4 revolute",
-"travel": "72°",
-"force": 15.4,
-"height": 0.82,
-"tip": 56,
-"materials": [
-{
-"m": "aluminium",
-"parts": 9,
-"mass": 140.86,
-"mu": [
-0.6
-],
-"rho": [
-2700.0
-]
-},
-{
-"m": "glass",
-"parts": 1,
-"mass": 16.18,
-"mu": [
-0.4
-],
-"rho": [
-2500.0
-]
-},
-{
-"m": "plastic",
-"parts": 2,
-"mass": 13.07,
-"mu": [
-0.5
-],
-"rho": [
-900.0
 ]
 }
 ],
@@ -160,41 +72,6 @@
 ],
 "rho": [
 1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H05",
-"name": "waste container",
-"source": "SimReadyCentral",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 2.34,
-"extent": [
-0.59,
-0.74,
-0.93
-],
-"parts": 4,
-"joints": "1 revolute",
-"travel": "110°",
-"force": 0.9,
-"height": 0.86,
-"tip": 24,
-"materials": [
-{
-"m": "wood panel",
-"parts": 4,
-"mass": 2.34,
-"mu": [
-0.9
-],
-"rho": [
-900.0,
-950.0,
-8000.0
 ]
 }
 ],
