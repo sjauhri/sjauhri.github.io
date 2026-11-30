@@ -739,7 +739,7 @@
 "name": "Brass barrel",
 "source": "PhysXVerse",
 "cls": "Rigid, standing",
-"tier": "verified",
+"tier": "verified_rigid",
 "mass": 58.24,
 "extent": [
 0.38,
@@ -752,7 +752,19 @@
 "force": null,
 "height": null,
 "tip": 27,
-"materials": [],
+"materials": [
+{
+"m": "steel",
+"parts": 3,
+"mass": 58.24,
+"mu": [
+0.6
+],
+"rho": [
+8730.0
+]
+}
+],
 "clip": true
 },
 {
@@ -760,7 +772,7 @@
 "name": "Cup with saucer",
 "source": "PhysXVerse",
 "cls": "Rigid, standing",
-"tier": "verified",
+"tier": "verified_rigid",
 "mass": 1.4,
 "extent": [
 0.16,
@@ -773,7 +785,19 @@
 "force": null,
 "height": null,
 "tip": 44,
-"materials": [],
+"materials": [
+{
+"m": "ceramic",
+"parts": 3,
+"mass": 1.4,
+"mu": [
+0.5
+],
+"rho": [
+2400.0
+]
+}
+],
 "clip": true
 },
 {
@@ -781,7 +805,7 @@
 "name": "Viking axe",
 "source": "PhysXVerse",
 "cls": "Rigid, unposed",
-"tier": "verified",
+"tier": "verified_rigid",
 "mass": 7.32,
 "extent": [
 0.08,
@@ -794,7 +818,31 @@
 "force": null,
 "height": null,
 "tip": 79,
-"materials": [],
+"materials": [
+{
+"m": "steel",
+"parts": 3,
+"mass": 5.12,
+"mu": [
+0.6
+],
+"rho": [
+7850.0
+]
+},
+{
+"m": "fabric",
+"parts": 2,
+"mass": 2.2,
+"mu": [
+0.8
+],
+"rho": [
+750.0,
+950.0
+]
+}
+],
 "clip": true
 },
 {
@@ -802,7 +850,7 @@
 "name": "Lantern",
 "source": "PhysXVerse",
 "cls": "Rigid, mounted",
-"tier": "verified",
+"tier": "verified_rigid",
 "mass": 8.63,
 "extent": [
 0.15,
@@ -815,7 +863,31 @@
 "force": null,
 "height": null,
 "tip": null,
-"materials": [],
+"materials": [
+{
+"m": "steel",
+"parts": 2,
+"mass": 7.47,
+"mu": [
+0.6
+],
+"rho": [
+7200.0,
+7800.0
+]
+},
+{
+"m": "glass",
+"parts": 1,
+"mass": 1.16,
+"mu": [
+0.4
+],
+"rho": [
+2500.0
+]
+}
+],
 "clip": true
 }
 ]
