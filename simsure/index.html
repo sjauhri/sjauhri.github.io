@@ -113,7 +113,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   <div class="chips" id="exChips"><button aria-pressed="true">All</button><button aria-pressed="false">Rigid</button><button aria-pressed="false">Articulated</button></div>
   <div class="picker" id="picker"></div>
   <div class="explorer">
-    <div><video id="exVid" autoplay muted loop playsinline></video><div class="caption">Turntable, verified joints, then colliders. The gripper pose is illustrative, placed at the profile&rsquo;s pull point; the opening force is measured in simulation as a force applied at that point.</div></div>
+    <div><video id="exVid" autoplay muted loop playsinline></video><div class="caption" id="exCap"></div></div>
     <div class="card" id="card"></div>
   </div>
 </div></section>
@@ -183,6 +183,11 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 let AS=[];
 function show(i){const a=AS[i];vid.src=`media/${a.hid}.mp4`;
+ document.getElementById('exCap').textContent=a.cls.startsWith('Articulated')
+  ? 'Illustration: the verified joints move through their range and a gripper pose marks the profile’s pull point; then the colliders. The opening force in the card is measured in simulation.'
+  : a.cls.includes('mounted') ? 'Turntable, then the colliders. Mounted assets skip the floor tests.'
+  : a.cls.includes('unposed') ? 'Simulation: released from a tipped pose, the asset finds its own rest pose; then the colliders.'
+  : 'Simulation: drop and settle, then the support tilts to 15° (a demo angle, below the measured tip angle) and back; then the colliders.';
  const t=TESTS.filter(x=>applies(x[1],a.cls)).map(x=>x[0]);
  const row=(k,v)=>v==null?'':`<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
  card.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)} · from ${esc(a.source)}</p><span class="verdict">Verified · ${t.length}/${t.length} tests pass</span>
