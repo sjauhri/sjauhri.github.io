@@ -60,6 +60,9 @@ video,img.fig{display:block;width:100%;background:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:16px}
 td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mats{margin-top:12px;font-size:15px}
+table.mats td{text-align:right}
+table.mats td:first-child{text-align:left}
 .tests{margin-top:14px;font-size:15px;columns:2;column-gap:16px}
 .tests div{break-inside:avoid;padding:1px 0}
 .tests i{font-style:normal;color:var(--green);margin-right:6px}
@@ -169,23 +172,25 @@ const PAIRS=[
 document.getElementById('pairs').innerHTML=PAIRS.map((p,i)=>`<div class="pair"><div class="vid"><video id="pv${i}" src="media/${p.k}_before.mp4" autoplay muted loop playsinline></video><span class="tag" id="pt${i}">Fails</span></div><p>${p.fail}</p><p class="fix">${p.fix}</p><div class="toggle"><button aria-pressed="true" data-i="${i}" data-s="before">Before</button><button aria-pressed="false" data-i="${i}" data-s="after">After</button></div></div>`).join('');
 document.getElementById('pairs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,s=b.dataset.s;document.getElementById('pv'+i).src=`media/${PAIRS[i].k}_${s}.mp4`;const t=document.getElementById('pt'+i);t.textContent=s==='after'?'Passes':'Fails';t.className='tag'+(s==='after'?' ok':'');b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 
-// data: research-viz simsure/video/dataset/hero_info.json + asset.json verdict
-const AS=[
- {id:"H02",name:"Microwave",src:"GRScenes",cls:"Articulated, standing",mass:8.74,ext:[0.51,0.39,0.32],parts:4,joints:"3 revolute",travel:"90°",force:"8.2 N",h:0.28,tip:"30°"},
- {id:"H06",name:"Oven",src:"Artiverse",cls:"Articulated, mounted",mass:125.7,ext:[0.74,0.70,0.85],parts:9,joints:"3 prismatic, 1 revolute",travel:"0.57 m",force:"–",h:0.70,tip:"– (mounted)"},
- {id:"H13",name:"Safe",src:"PhysX-Mobility",cls:"Articulated, standing",mass:59.9,ext:[0.49,0.86,0.60],parts:4,joints:"3 revolute",travel:"104°",force:"40 N",h:0.36,tip:"29°"},
- {id:"H16",name:"Cash register",src:"Objaverse",cls:"Articulated, standing",mass:4.56,ext:[0.45,0.43,0.45],parts:11,joints:"1 prismatic",travel:"0.09 m",force:"10 N",h:0.06,tip:"36°"}];
-const TESTS={stand:["Colliders maintain shape","No paper-thin or stray colliders","No collider overlap at rest","Settles","Stays upright, resists tipping","Plausible friction with floor","Plausible metric size","Plausible mass","Authored joints are plausible","Joints move in correct direction","No floating parts","No auto-opening","Full range, no jams","Independent joint movement","Opens sufficiently","Stable simulation"]};
-TESTS.mount=TESTS.stand.filter(t=>!["Settles","Stays upright, resists tipping","Plausible friction with floor"].includes(t));
-const pk=document.getElementById('picker');
-pk.innerHTML=AS.map((a,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><img src="img/${a.id}_t.jpg" alt="">${a.name}</button>`).join('');
-function show(i){const a=AS[i];document.getElementById('exVid').src=`media/${a.id}.mp4`;
- const t=a.cls.includes('mounted')?TESTS.mount:TESTS.stand;
- document.getElementById('card').innerHTML=`<h3>${a.name}</h3><p class="cls">${a.cls} · from ${a.src}</p><span class="verdict">Verified · ${t.length}/${t.length} tests pass</span>
- <table><tr><td>Mass</td><td>${a.mass} kg</td></tr><tr><td>Size</td><td>${a.ext.map(x=>x.toFixed(2)).join(' × ')} m</td></tr><tr><td>Parts · joints</td><td>${a.parts} · ${a.joints}</td></tr><tr><td>Opening travel</td><td>${a.travel}</td></tr><tr><td>Opens with</td><td>${a.force}</td></tr><tr><td>Interaction height</td><td>${a.h.toFixed(2)} m</td></tr><tr><td>Tips at</td><td>${a.tip}</td></tr></table>
+// data/assets.json: built by simsure-website/tools/build_assets.py from dataset-export's hero_assets.json
+const pk=document.getElementById('picker'),card=document.getElementById('card'),vid=document.getElementById('exVid');
+const TESTS=["Colliders maintain shape","No paper-thin or stray colliders","No collider overlap at rest","Settles","Stays upright, resists tipping","Plausible friction with floor","Plausible metric size","Plausible mass","Authored joints are plausible","Joints move in correct direction","No floating parts","No auto-opening","Full range, no jams","Independent joint movement","Opens sufficiently","Stable simulation"];
+const FLOOR=["Settles","Stays upright, resists tipping","Plausible friction with floor"];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+let AS=[];
+function show(i){const a=AS[i];vid.src=`media/${a.hid}.mp4`;
+ const t=a.cls.includes('mounted')?TESTS.filter(x=>!FLOOR.includes(x)):TESTS;
+ const row=(k,v)=>v==null?'':`<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
+ card.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)} · from ${esc(a.source)}</p><span class="verdict">Verified · ${t.length}/${t.length} tests pass</span>
+ <table>${row('Mass',a.mass+' kg')}${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${row('Parts · verified joints',a.parts+' · '+a.joints)}${row('Opening travel',a.travel)}${row('Opens with',a.force==null?null:a.force+' N')}${row('Interaction height',a.height==null?null:a.height.toFixed(2)+' m')}${row('Tips at',a.tip==null?null:a.tip+'°')}</table>
+ <table class="mats"><tr><td><b>Material</b></td><td><b>Parts</b></td><td><b>Mass</b></td><td><b>μ</b></td></tr>${a.materials.map(m=>`<tr><td>${esc(m.m)}</td><td>${m.parts}</td><td>${m.mass} kg</td><td>${m.mu.join('–')}</td></tr>`).join('')}</table>
  <div class="tests">${t.map(x=>`<div><i>●</i>${x}</div>`).join('')}</div>`;
  pk.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));}
-pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+fetch('data/assets.json').then(r=>r.json()).then(d=>{AS=d.filter(a=>a.clip);
+ pk.innerHTML=AS.map((a,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><img src="img/${a.hid}_t.jpg" alt="">${esc(cap(a.name))}</button>`).join('');
+ if(AS.length)show(0);}).catch(()=>{card.textContent='Asset data could not be loaded.';});
 
 // spec test clips: supp_video/spec/labels.json
 const CL=[
