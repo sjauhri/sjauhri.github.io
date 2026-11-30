@@ -30,7 +30,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H02",
@@ -118,7 +118,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H04",
@@ -163,7 +163,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H05",
@@ -198,7 +198,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H06",
@@ -271,11 +271,11 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H08",
-"name": "Coffeemachine",
+"name": "stand mixer",
 "source": "PhysX-Mobility",
 "cls": "Articulated, standing",
 "tier": "verified_articulated",
@@ -349,7 +349,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H09",
@@ -433,7 +433,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H10",
@@ -476,7 +476,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H11",
@@ -509,7 +509,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H12",
@@ -542,7 +542,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H13",
@@ -621,7 +621,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H15",
@@ -699,7 +699,7 @@
 ]
 }
 ],
-"clip": false
+"clip": true
 },
 {
 "hid": "H16",
@@ -732,6 +732,90 @@
 ]
 }
 ],
+"clip": true
+},
+{
+"hid": "R01",
+"name": "Brass barrel",
+"source": "PhysXVerse",
+"cls": "Rigid, standing",
+"tier": "verified",
+"mass": 58.24,
+"extent": [
+0.38,
+0.47,
+0.5
+],
+"parts": 3,
+"joints": "none",
+"travel": null,
+"force": null,
+"height": null,
+"tip": 27,
+"materials": [],
+"clip": true
+},
+{
+"hid": "R02",
+"name": "Cup with saucer",
+"source": "PhysXVerse",
+"cls": "Rigid, standing",
+"tier": "verified",
+"mass": 1.4,
+"extent": [
+0.16,
+0.16,
+0.08
+],
+"parts": 3,
+"joints": "none",
+"travel": null,
+"force": null,
+"height": null,
+"tip": 44,
+"materials": [],
+"clip": true
+},
+{
+"hid": "R03",
+"name": "Viking axe",
+"source": "PhysXVerse",
+"cls": "Rigid, unposed",
+"tier": "verified",
+"mass": 7.32,
+"extent": [
+0.08,
+0.35,
+0.7
+],
+"parts": 5,
+"joints": "none",
+"travel": null,
+"force": null,
+"height": null,
+"tip": 79,
+"materials": [],
+"clip": true
+},
+{
+"hid": "R04",
+"name": "Lantern",
+"source": "PhysXVerse",
+"cls": "Rigid, mounted",
+"tier": "verified",
+"mass": 8.63,
+"extent": [
+0.15,
+0.25,
+0.4
+],
+"parts": 3,
+"joints": "none",
+"travel": null,
+"force": null,
+"height": null,
+"tip": null,
+"materials": [],
 "clip": true
 }
 ]
