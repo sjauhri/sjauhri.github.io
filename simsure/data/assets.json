@@ -439,7 +439,7 @@
   "parts": 11,
   "joints": "1 prismatic",
   "travel": "0.09 m",
-  "force": 10.4,
+  "force": 10.5,
   "height": 0.06,
   "tip": 36,
   "materials": [
