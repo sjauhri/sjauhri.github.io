@@ -177,12 +177,12 @@ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const CL=[
  {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"Door falls fully open by itself (90°)"},
  {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 3,566 N (16× its 223 N reference force)"},
- {f:"p_a8_fridge_7e46ed",v:"pass",t:"Opens sufficiently",c:"Opens 99% at 43 N, stays upright"},
+ {f:"p_a8_fridge_e8d1c6",v:"pass",t:"Opens sufficiently",c:"Opens fully at 42 N, stays upright"},
  {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"Does not come to rest: falls over (92°)"},
  {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"Tips over at 3.1° (needs 10°)"},
  {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"Holds up to 22° before tipping"},
  {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"A 5 cm lemon weighing 23.4 kg"},
- {f:"p_m_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg"},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg; the door opens 88% at 3.8 N"},
  {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"Lid's declared opening goes into the body"}];
 document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'✓ Passes':'✕ Fails'}</span> · ${esc(c.t)}<small>${esc(c.c)}</small></p></div>`).join('');
 

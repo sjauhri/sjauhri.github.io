@@ -53,7 +53,7 @@ h3.sub{font-weight:500;font-size:17px;margin:34px 0 12px;color:var(--mute)}
 /* tests */
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
 .tgrid .big{grid-column:span 2;grid-row:span 2}
-.tgrid video{aspect-ratio:16/9;object-fit:cover}
+.tgrid video{aspect-ratio:4/3;object-fit:cover}
 
 /* method */
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
@@ -236,11 +236,11 @@ const CL=[
  {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"Does not come to rest: falls over (92°)."},
  {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"Door falls fully open by itself (90°)."},
  {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 3,566 N (16× its 223 N reference force)."},
- {f:"p_a8_fridge_7e46ed",v:"pass",t:"Opens sufficiently",c:"Opens 99% at 43 N, stays upright."},
+ {f:"p_a8_fridge_e8d1c6",v:"pass",t:"Opens sufficiently",c:"Opens fully at 42 N, stays upright."},
  {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"Tips over at 3.1°; needs 10°."},
  {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"Holds up to 22° before tipping."},
  {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"A 5 cm lemon weighing 23.4 kg."},
- {f:"p_m_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg."},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg; the door opens 88% at 3.8 N."},
  {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"The lid's declared opening goes into the body."}];
 const L='abcdefghi';
 document.getElementById('tgrid').innerHTML=CL.map((c,i)=>`<div class="${i===0?'big':''}">${vtag('media/'+c.f+'.mp4')}<p class="fig"><span class="n sc">1${L[i]}</span><span class="sc ${c.v==='pass'?'passes':'fails'}">${c.v==='pass'?'Passes':'Fails'}</span> ${esc(c.t.toLowerCase())}. ${esc(c.c)}</p></div>`).join('');
