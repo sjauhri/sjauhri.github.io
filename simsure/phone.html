@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimSure · phone preview</title>
+<meta name="robots" content="noindex">
+<style>
+/* Preview only: both pages in phone-sized frames (iPhone 15: 393 x 852 CSS px). Media queries respond to the frame width. */
+body{margin:0;background:#e9e6e2;font:16px/1.4 Georgia,serif;color:#222}
+.row{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;padding:28px 16px}
+figure{margin:0;text-align:center}
+.phone{width:417px;height:876px;border-radius:52px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+iframe{width:393px;height:852px;border:0;border-radius:40px;background:#fff;display:block}
+figcaption{margin-top:12px}
+.ctl{text-align:center;padding-top:20px}
+.ctl button{font:inherit;margin:0 4px;padding:3px 12px;cursor:pointer}
+</style></head><body>
+<div class="ctl">Width: <button data-w="360">360</button><button data-w="393">393 (iPhone 15)</button><button data-w="430">430 (Pro Max)</button></div>
+<div class="row">
+  <figure><div class="phone"><iframe src="index.html" title="Current page"></iframe></div><figcaption>Current page</figcaption></figure>
+  <figure><div class="phone"><iframe src="mockup_v2.html" title="Mockup v2"></iframe></div><figcaption>Mockup v2</figcaption></figure>
+</div>
+<script>
+document.querySelector('.ctl').addEventListener('click',e=>{const w=+e.target.dataset.w;if(!w)return;
+ document.querySelectorAll('.phone').forEach(p=>p.style.width=(w+24)+'px');document.querySelectorAll('iframe').forEach(f=>f.style.width=w+'px');});
+</script>
+</body></html>
