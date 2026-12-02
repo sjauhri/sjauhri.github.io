@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SimSure · mockup v2</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* MOCKUP v2 (user 12-02): editorial, less template. Numbered small-caps kickers, regular-weight heads,
+   asymmetric masthead, full-bleed intro, words not glyphs, whitespace not rules, before/after wipe,
+   spec-sheet explorer, booktabs table. Light only; no text above media. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#787168;--rule:#d9d5d0;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greendeep:#0b3d1f;--col:736px;--wide:1180px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Crimson Pro",Georgia,serif;font-variant-numeric:oldstyle-nums;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+.wrap{max-width:var(--wide);margin:0 auto;padding-inline:max(5vw,16px)}
+.col{max-width:var(--col)}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.06em}
+.lnum{font-variant-numeric:lining-nums tabular-nums}
+video,img{display:block;width:100%}
+video{background:var(--soft)}
+
+/* masthead */
+.mast{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 56px;align-items:end;padding-top:clamp(40px,8vw,96px);padding-bottom:36px}
+.mast h1{font-weight:400;font-size:clamp(38px,5.6vw,68px);line-height:1.02;letter-spacing:-.015em;margin:0}
+.mast h1 em{font-style:normal;color:var(--green);font-weight:500}
+.meta{font-size:17px;line-height:1.45;border-left:1px solid var(--rule);padding-left:22px}
+.meta .who a{text-decoration:none}.meta .who a:hover{text-decoration:underline}
+.meta .aff{color:var(--mute);margin:8px 0 12px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.meta .aff img{height:20px;width:auto}
+.lab{font-family:Georgia,serif;font-weight:900;font-size:17px;color:#000;letter-spacing:-.02em}.lab span{color:#054d5c}
+.links a{margin-right:14px}
+
+/* hero */
+.bleed{width:100%;max-width:1600px;margin:0 auto}
+.bleed video{aspect-ratio:16/9}
+.deck{font-size:clamp(22px,2.4vw,27px);line-height:1.35;max-width:820px;margin:28px 0 0;font-weight:400}
+
+/* section heads */
+section{padding-top:clamp(64px,9vw,120px)}
+.kick{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px;margin-bottom:10px;font-size:17px;color:var(--mute)}
+.kick b{font-weight:500;color:var(--green)}
+h2{font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0 0 28px;max-width:900px}
+h3.sub{font-weight:500;font-size:17px;margin:34px 0 12px;color:var(--mute)}
+.fig{font-size:15px;line-height:1.4;margin:8px 0 0}
+.fig .n{color:var(--mute);margin-right:6px}
+.fails{color:var(--red)}.passes{color:var(--green)}
+
+/* tests */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+.tgrid .big{grid-column:span 2;grid-row:span 2}
+.tgrid video{aspect-ratio:16/9;object-fit:cover}
+
+/* method */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+.notes div{border-top:1px solid var(--rule);padding-top:8px;font-size:17px;line-height:1.45}
+.notes .n{display:block;font-size:30px;line-height:1;color:var(--green);margin-bottom:6px}
+
+/* before / after wipe */
+.wipes{display:grid;gap:34px}
+.wrow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.wrow .lbl{font-size:17px;line-height:1.35}
+.wrow .lbl b{display:block;font-weight:500;color:var(--green);font-size:22px}
+.wipe{position:relative;max-width:520px;aspect-ratio:702/720;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.wipe video{position:absolute;inset:0;height:100%;object-fit:cover}
+.wipe .after{clip-path:inset(0 0 0 var(--x,50%))}
+.wipe .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.wends{display:flex;justify-content:space-between;max-width:520px;font-size:15px;margin-top:6px}
+
+/* dataset */
+.bignum{font-weight:300;font-size:clamp(72px,12vw,150px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:lining-nums;color:var(--greendeep)}
+.gloss{font-size:17px;color:var(--mute);margin:10px 0 34px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px 10px;margin:46px 0 26px}
+.thumbs button{all:unset;cursor:pointer;font-size:14px;line-height:1.2;text-align:center;padding-bottom:5px;border-bottom:2px solid transparent}
+.thumbs button img{aspect-ratio:1;object-fit:cover;margin-bottom:5px}
+.thumbs button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+.spec{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:start}
+.spec video{aspect-ratio:16/9;object-fit:cover}
+.sheet h3{font-weight:400;font-size:30px;margin:0;line-height:1.1}
+.sheet .cls{color:var(--mute);font-size:16px;margin:4px 0 16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:12px}
+.nums b{display:block;font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.nums span{font-size:14px;color:var(--mute)}
+.sheet table{border-collapse:collapse;width:100%;font-size:16px}
+.sheet td{padding:3px 0;border-bottom:1px solid var(--rule)}
+.sheet td:last-child{text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.pass{margin:12px 0 0;font-size:16px}
+.tl{columns:2;column-gap:18px;font-size:15px;color:var(--mute);margin-top:6px}
+
+/* apps */
+.app{display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 28px;margin-top:56px}
+.app:first-of-type{margin-top:0}
+.app .no{font-size:44px;line-height:1;color:var(--green);font-weight:300;font-variant-numeric:lining-nums}
+.app h3{font-weight:400;font-size:26px;margin:0 0 6px}
+.app p.t{margin:0 0 18px;max-width:var(--col)}
+.pairs{display:grid;grid-template-columns:130px repeat(2,minmax(0,1fr));gap:12px 14px;align-items:start}
+.pairs .rl{font-size:15px;color:var(--mute);padding-top:4px}
+.pairs video{aspect-ratio:16/9;object-fit:cover}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.three video{aspect-ratio:1280/556;object-fit:cover}
+table.bt{border-collapse:collapse;width:100%;font-size:17px;font-variant-numeric:lining-nums tabular-nums}
+table.bt th,table.bt td{padding:5px 0 5px 14px;text-align:right}
+table.bt th:first-child,table.bt td:first-child{text-align:left;padding-left:0}
+table.bt thead tr:first-child th{border-top:2px solid var(--ink)}
+table.bt thead th{font-weight:400;color:var(--mute);font-size:15px;border-bottom:1px solid var(--ink)}
+table.bt tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+table.bt tr.ours td{color:var(--green);font-weight:500}
+
+/* cite */
+pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:14px 0;overflow-x:auto;margin:0}
+.copy{font-size:15px;margin-top:6px;background:none;border:0;padding:0;font-family:inherit;color:var(--mute);cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+footer{padding-block:80px 36px;color:var(--mute);font-size:15px}
+
+@media(max-width:900px){.mast,.spec{grid-template-columns:minmax(0,1fr)}.meta{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:12px}
+ .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrow{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.app .no{font-size:30px;margin-bottom:4px}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.tgrid .big{grid-column:auto;grid-row:auto}.notes{grid-template-columns:minmax(0,1fr)}.pairs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pairs .rl{grid-column:1/-1}.tl{columns:1}}
+</style>
+</head><body>
+
+<header class="wrap mast">
+  <h1><em>SimSure</em>: Towards Behavior Guarantees for Interactive 3D Assets</h1>
+  <div class="meta">
+    <div class="who"><a href="https://sjauhri.github.io/">Snehal Jauhri</a>, Katharina Schmid, <a href="https://niessnerlab.org/">Matthias Nießner</a>, <a href="https://www.3dunderstanding.org/">Angela Dai</a></div>
+    <div class="aff"><img src="img/tum_logo.svg" alt="">Technical University of Munich <span class="lab">3d ai<span>.</span></span>3D AI Lab</div>
+    <div class="links"><a href="#">Paper</a><a href="#">arXiv</a><a href="#">Video</a><a href="#">Dataset</a><a href="#">Code</a></div>
+  </div>
+</header>
+
+<div class="bleed"><video src="media/intro.mp4" poster="img/intro_b.jpg" autoplay muted loop playsinline></video></div>
+<div class="wrap"><p class="deck">We test 3D assets in simulation against a behavior specification, refine the ones that fail, and release 104,904 verified assets for image-to-3D generation and robot learning.</p></div>
+
+<section class="wrap" id="tests">
+  <div class="kick"><b>1</b><span class="sc">Tests</span></div>
+  <h2>Large 3D dataset assets fail SimSure simulatability tests</h2>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
+<section class="wrap" id="method">
+  <div class="kick"><b>2</b><span class="sc">Method</span></div>
+  <h2>Classify, test, refine</h2>
+  <img src="img/spec_classify_test.jpg" alt="Specification classes and the tests each class must pass">
+  <p class="fig"><span class="n sc">Figure 2</span>The SimSure specification: six classes and the tests each must pass.</p>
+  <div class="notes">
+    <div><span class="n">1</span><span class="sc">Classify.</span> A vision-language model assigns each asset a class: rigid or articulated; standing, unposed or mounted.</div>
+    <div><span class="n">2</span><span class="sc">Test.</span> The class decides which tests apply. Each runs in simulation, with gravity and contact.</div>
+    <div><span class="n">3</span><span class="sc">Refine.</span> Each failed test triggers a targeted refinement, and the asset is tested again.</div>
+  </div>
+</section>
+
+<section class="wrap" id="refine">
+  <div class="kick"><b>3</b><span class="sc">Refinements</span></div>
+  <h2>SimSure asset refinements</h2>
+  <div class="wipes" id="wipes"></div>
+</section>
+
+<section class="wrap" id="dataset">
+  <div class="kick"><b>4</b><span class="sc">Dataset</span></div>
+  <h2>SimSure-100K</h2>
+  <div class="bignum">104,904</div>
+  <p class="gloss"><span class="sc">verified assets from eight public datasets</span></p>
+  <img src="img/dataset_overview_hi.jpg" alt="SimSure-100K overview">
+  <div class="thumbs" id="thumbs"></div>
+  <div class="spec"><video id="exVid" autoplay muted loop playsinline></video><div class="sheet" id="sheet"></div></div>
+</section>
+
+<section class="wrap" id="apps">
+  <div class="kick"><b>5</b><span class="sc">Applications</span></div>
+  <h2>What verified assets enable</h2>
+
+  <div class="app"><div class="no">01</div><div>
+    <h3>Image to simulatable 3D</h3>
+    <p class="t">Trained on SimSure-100K, our model turns one image into an articulated asset ready for simulation: parts, joints, masses, materials and colliders. It gets every joint right on 19% of held-out objects, against 8% for the best baseline, and 117 of its outputs pass our tests, against at most 50.</p>
+    <video src="media/app_gen.mp4" autoplay muted loop playsinline></video>
+  </div></div>
+
+  <div class="app"><div class="no">02</div><div>
+    <h3>Robot task generation</h3>
+    <p class="t">Picking objects by category finds out too late that a fridge is too stiff to pull or a vase too heavy to lift. We pick by interaction profile: force, width and mass within what the robot can do.</p>
+    <div class="pairs">
+      <div></div><div class="sc" style="font-size:15px;color:var(--mute)">By category</div><div class="sc" style="font-size:15px;color:var(--mute)">By interaction profile</div>
+      <div class="rl">Mobile opening, RBY1, pull limit 119 N</div>
+      <div><video src="media/tg_fridge_fail.mp4" autoplay muted loop playsinline></video><p class="fig"><span class="fails sc">Fails</span> needs 270 N</p></div>
+      <div><video src="media/tg_fridge_ok.mp4" autoplay muted loop playsinline></video><p class="fig"><span class="passes sc">Works</span> needs 50 N</p></div>
+      <div class="rl">Pick and place, Franka, payload 6 kg</div>
+      <div><video src="media/tg_vase_fail.mp4" autoplay muted loop playsinline></video><p class="fig"><span class="fails sc">Fails</span> 9.1 kg</p></div>
+      <div><video src="media/tg_vase_ok.mp4" autoplay muted loop playsinline></video><p class="fig"><span class="passes sc">Works</span> 3.6 kg</p></div>
+    </div>
+  </div></div>
+
+  <div class="app"><div class="no">03</div><div>
+    <h3>Policy learning</h3>
+    <p class="t">Same budget per task, 300 objects × 20 expert tries. Objects picked by interaction profile give more feasible tasks and better policies on every task.</p>
+    <div style="overflow-x:auto"><table class="bt">
+      <thead><tr><th></th><th colspan="2">Pick and place</th><th colspan="2">Open, Franka</th><th colspan="2">Mobile open, RBY1</th></tr>
+      <tr><th>Assets, sampling</th><th>feasible</th><th>policy</th><th>feasible</th><th>policy</th><th>feasible</th><th>policy</th></tr></thead>
+      <tbody>
+      <tr><td>UniPhys-40K, category</td><td>52</td><td>23</td><td>7</td><td>3</td><td>38</td><td>5</td></tr>
+      <tr><td>SimSure-100K, category</td><td>79</td><td>23</td><td>39</td><td>9</td><td>55</td><td>4</td></tr>
+      <tr class="ours"><td>SimSure-100K, interaction profile</td><td>95</td><td>45</td><td>64</td><td>18</td><td>99</td><td>11</td></tr>
+      </tbody></table></div>
+    <p class="fig">Percent. Feasible: tasks the robot can physically do. Policy: task success of the learned policy on 30 held-out objects.</p>
+    <div class="three">
+      <div><video src="media/pol_pick.mp4" autoplay muted loop playsinline></video><p class="fig">Pick and place, Franka</p></div>
+      <div><video src="media/pol_open.mp4" autoplay muted loop playsinline></video><p class="fig">Opening, Franka</p></div>
+      <div><video src="media/pol_rby1.mp4" autoplay muted loop playsinline></video><p class="fig">Mobile opening, RBY1</p></div>
+    </div>
+    <p class="fig" style="color:var(--mute)">Learned-policy rollouts: successes on top, failures below.</p>
+  </div></div>
+</section>
+
+<section class="wrap" id="cite">
+  <div class="kick"><b>6</b><span class="sc">Citation</span></div>
+<pre id="bib">@article{jauhri2027simsure,
+  title   = {SimSure: Towards Behavior Guarantees for Interactive 3D Assets},
+  author  = {Jauhri, Snehal and Schmid, Katharina and Nie{\ss}ner, Matthias and Dai, Angela},
+  journal = {arXiv preprint},
+  year    = {2027}
+}</pre>
+  <button class="copy" id="copy">copy</button>
+  <p class="fig" style="color:var(--mute)">Each asset, with our annotations for it, is released under the license of its source dataset.</p>
+</section>
+<footer class="wrap">SimSure · Technical University of Munich · 3D AI Lab</footer>
+
+<script>
+{
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const vtag=(src,extra='')=>`<video data-src="${src}" muted loop playsinline preload="none" ${extra}></video>`;
+
+// 1 tests (first one is set large)
+const CL=[
+ {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"Does not come to rest: falls over (92°)."},
+ {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"Door falls fully open by itself (90°)."},
+ {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 3,566 N (16× its 223 N reference force)."},
+ {f:"p_a8_fridge_7e46ed",v:"pass",t:"Opens sufficiently",c:"Opens 99% at 43 N, stays upright."},
+ {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"Tips over at 3.1°; needs 10°."},
+ {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"Holds up to 22° before tipping."},
+ {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"A 5 cm lemon weighing 23.4 kg."},
+ {f:"p_m_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg."},
+ {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"The lid's declared opening goes into the body."}];
+const L='abcdefghi';
+document.getElementById('tgrid').innerHTML=CL.map((c,i)=>`<div class="${i===0?'big':''}">${vtag('media/'+c.f+'.mp4')}<p class="fig"><span class="n sc">1${L[i]}</span><span class="sc ${c.v==='pass'?'passes':'fails'}">${c.v==='pass'?'Passes':'Fails'}</span> ${esc(c.t.toLowerCase())}. ${esc(c.c)}</p></div>`).join('');
+
+// 3 refinements: wipe
+const PAIRS=[
+ {k:"display",fix:"Joint friction",fail:"The display slides down by itself."},
+ {k:"drone",fix:"Rest pose",fail:"The drone falls upside down."},
+ {k:"coffee",fix:"Joint range",fail:"The lid is blocked."},
+ {k:"laptop",fix:"Authored joint",fail:"The lid has no hinge."}];
+document.getElementById('wipes').innerHTML=PAIRS.map(p=>`<div class="wrow"><div class="lbl"><b>+ ${esc(p.fix.toLowerCase())}</b>${esc(p.fail)}</div><div><div class="wipe">${vtag('media/'+p.k+'_before.mp4','class="before"')}${vtag('media/'+p.k+'_after.mp4','class="after"')}<div class="bar"></div></div><div class="wends sc"><span class="fails">before</span><span class="passes">after</span></div></div></div>`).join('');
+document.querySelectorAll('.wipe').forEach(w=>{
+ const set=e=>{const r=w.getBoundingClientRect();const x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));w.style.setProperty('--x',x+'%');};
+ w.addEventListener('pointermove',set);w.addEventListener('pointerdown',set);
+ const [b,a]=w.querySelectorAll('video');setInterval(()=>{if(!b.paused&&Math.abs(a.currentTime-b.currentTime)>.15)a.currentTime=b.currentTime;},500);});
+
+// 4 explorer as a spec sheet
+const TESTS=[["Colliders maintain shape","core"],["No paper-thin or stray colliders","core"],["No collider overlap at rest","core"],["Settles","floor"],["Stays upright, resists tipping","standing"],["Plausible friction with floor","floor"],["Plausible metric size","core"],["Plausible mass","core"],["Authored joints are plausible","artic"],["Joints move in correct direction","artic"],["No floating parts","artic"],["No auto-opening","artic_not_unposed"],["Full range, no jams","artic"],["Independent joint movement","artic"],["Opens sufficiently","artic"],["Stable simulation","core"]];
+function applies(rule,cls){const art=cls.startsWith('Articulated'),g=cls.includes('standing')?'S':cls.includes('unposed')?'U':'M';
+ return rule==='core'||(rule==='floor'&&g!=='M')||(rule==='standing'&&g==='S')||(rule==='artic'&&art)||(rule==='artic_not_unposed'&&art&&g!=='U');}
+const th=document.getElementById('thumbs'),sh=document.getElementById('sheet'),ev=document.getElementById('exVid');let AS=[];
+const num=(v,u,l)=>`<div><b>${v}</b><span class="sc">${u?u+' · ':''}${l}</span></div>`;
+function show(i){const a=AS[i];ev.src=`media/${a.hid}.mp4`;const t=TESTS.filter(x=>applies(x[1],a.cls)).map(x=>x[0]);
+ const big=[num(a.mass,'kg','mass')];
+ if(a.force!=null)big.push(num(a.force,'N','opens with'));else if(a.tip!=null)big.push(num(a.tip,'°','tips at'));
+ big.push(a.joints==='none'?num(a.parts,'','parts'):num(String(a.joints).split(' ')[0]==='none'?0:a.joints.match(/\d+/g).reduce((s,x)=>s+ +x,0),'','verified joints'));
+ const row=(k,v)=>v==null?'':`<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
+ sh.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)}, from ${esc(a.source)}</p><div class="nums">${big.join('')}</div>
+ <table>${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${a.joints==='none'?'':row('Joints',a.joints)}${row('Opening travel',a.travel)}${row('Interaction height',a.height==null?null:a.height.toFixed(2)+' m')}${(a.materials||[]).map(m=>row(cap(m.m),`${m.mass} kg · μ ${m.mu.join('–')}`)).join('')}</table>
+ <p class="pass"><span class="passes sc">Passes</span> all ${t.length} applicable tests.</p><div class="tl">${t.map(x=>`<div>${x}</div>`).join('')}</div>`;
+ th.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));}
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+fetch('data/assets.json').then(r=>r.json()).then(d=>{AS=d.filter(a=>a.clip);th.innerHTML=AS.map((a,i)=>`<button data-i="${i}" aria-pressed="false"><img src="img/${a.hid}_t.jpg" alt="">${esc(cap(a.name))}</button>`).join('');if(AS.length)show(0);}).catch(()=>{sh.textContent='Asset data could not be loaded.';});
+
+// play only videos on screen; lazy-load sources
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.dataset.src&&!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}),{rootMargin:'200px'});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
+
+document.getElementById('copy').addEventListener('click',e=>{navigator.clipboard?.writeText(document.getElementById('bib').textContent).then(()=>{e.target.textContent='copied';setTimeout(()=>e.target.textContent='copy',1500);}).catch(()=>{});});
+}
+</script>
+</body></html>
