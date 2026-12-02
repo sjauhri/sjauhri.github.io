@@ -65,7 +65,8 @@ table.mats td{text-align:right}table.mats td:first-child{text-align:left}
 .tests div{break-inside:avoid;padding:1px 0}
 .tests i{font-style:normal;color:var(--green);margin-right:6px}
 .app + .app{margin-top:44px}
-.app > p{max-width:780px;margin:6px 0 0}
+.app > p{max-width:780px;margin:6px 0 16px}
+.app > h3:first-child{margin-top:0}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
 .res{margin-top:14px;font-size:16px}
 .res th{font-weight:600;border-bottom:1px solid var(--ink);vertical-align:bottom}
@@ -122,30 +123,30 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   <h2>What verified assets enable</h2>
 
   <div class="app">
-    <video src="media/app_gen.mp4" autoplay muted loop playsinline></video>
     <h3>Image to simulatable 3D</h3>
     <p>Trained on SimSure-100K, our model generates an articulated asset ready for simulation from a single image: parts, joints, per-part masses and materials, and colliders. From an image alone, it predicts every joint correctly on 19% of held-out objects, against 8% for the best baseline. With its own colliders and joints, 117 of its outputs pass our tests, against at most 50 for the baselines.</p>
+    <video src="media/app_gen.mp4" autoplay muted loop playsinline></video>
   </div>
 
   <div class="app">
+    <h3>Robot task generation</h3>
+    <p>Task generators usually pick objects by category, so a fridge door too stiff to pull or a jar wider than the gripper only shows up when the robot fails. We pick objects by their interaction profile instead: force to open within what the arm can pull, width within the gripper's jaw, mass within the payload.</p>
     <div class="four">
       <div><video src="media/tg_fridge_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">✕ 270 N &gt; 119 N</span><small>Fridge picked by category: too stiff for the RBY1</small></p></div>
       <div><video src="media/tg_fridge_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">✓ 50 N ≤ 119 N</span><small>Fridge picked by interaction profile</small></p></div>
       <div><video src="media/tg_vase_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">✕ 9.1 kg &gt; 6 kg</span><small>Vase picked by category: above the Franka's payload</small></p></div>
       <div><video src="media/tg_vase_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">✓ 3.6 kg ≤ 6 kg</span><small>Vase picked by interaction profile</small></p></div>
     </div>
-    <h3>Robot task generation</h3>
-    <p>Task generators usually pick objects by category, so a fridge door too stiff to pull or a jar wider than the gripper only shows up when the robot fails. We pick objects by their interaction profile instead: force to open within what the arm can pull, width within the gripper's jaw, mass within the payload.</p>
   </div>
 
   <div class="app">
+    <h3>Policy learning</h3>
+    <p>With the same budget of 300 objects × 20 expert tries per task, picking SimSure-100K objects by interaction profile yields more feasible tasks, more demonstrations and better policies on every task.</p>
     <div class="grid">
       <div><video src="media/pol_pick.mp4" autoplay muted loop playsinline></video><p class="cap">Tabletop pick and place<small>Franka</small></p></div>
       <div><video src="media/pol_open.mp4" autoplay muted loop playsinline></video><p class="cap">Tabletop opening<small>Franka</small></p></div>
       <div><video src="media/pol_rby1.mp4" autoplay muted loop playsinline></video><p class="cap">Mobile opening<small>RBY1</small></p></div>
     </div>
-    <h3>Policy learning</h3>
-    <p>With the same budget of 300 objects × 20 expert tries per task, picking SimSure-100K objects by interaction profile yields more feasible tasks, more demonstrations and better policies on every task.</p>
     <div class="scroll"><table class="res">
       <tr><th>Assets · sampling</th><th>Pick &amp; place<br>feasible / task</th><th>Open (Franka)<br>feasible / task</th><th>Mobile open (RBY1)<br>feasible / task</th></tr>
       <tr><td>UniPhys-40K · category</td><td>52% / 23%</td><td>7% / 3%</td><td>38% / 5%</td></tr>
