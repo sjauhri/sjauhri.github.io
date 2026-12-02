@@ -151,84 +151,6 @@
   "clip": true
  },
  {
-  "hid": "H08",
-  "name": "stand mixer",
-  "source": "PhysX-Mobility",
-  "cls": "Articulated, standing",
-  "tier": "verified_articulated",
-  "mass": 7.89,
-  "extent": [
-   0.24,
-   0.37,
-   0.45
-  ],
-  "parts": 8,
-  "joints": "5 revolute",
-  "travel": "46\u00b0",
-  "force": null,
-  "height": 0.42,
-  "tip": 18,
-  "materials": [
-   {
-    "m": "steel",
-    "parts": 1,
-    "mass": 2.55,
-    "mu": [
-     0.6
-    ],
-    "rho": [
-     7800.0
-    ]
-   },
-   {
-    "m": "aluminium",
-    "parts": 1,
-    "mass": 2.51,
-    "mu": [
-     0.6
-    ],
-    "rho": [
-     2700.0
-    ]
-   },
-   {
-    "m": "stainless steel",
-    "parts": 1,
-    "mass": 2.33,
-    "mu": [
-     0.55
-    ],
-    "rho": [
-     8000.0
-    ]
-   },
-   {
-    "m": "plastic",
-    "parts": 2,
-    "mass": 0.33,
-    "mu": [
-     0.5
-    ],
-    "rho": [
-     1100.0,
-     1200.0
-    ]
-   },
-   {
-    "m": "rubber",
-    "parts": 3,
-    "mass": 0.17,
-    "mu": [
-     1.2
-    ],
-    "rho": [
-     1500.0
-    ]
-   }
-  ],
-  "clip": true
- },
- {
   "hid": "H09",
   "name": "Espresso Coffee Machine",
   "source": "UniPhys-40K",
@@ -313,51 +235,8 @@
   "clip": true
  },
  {
-  "hid": "H10",
-  "name": "Wardrobe with Side Workstation",
-  "source": "UniPhys-40K",
-  "cls": "Articulated, standing",
-  "tier": "verified_articulated",
-  "mass": 95.0,
-  "extent": [
-   0.64,
-   2.1,
-   2.0
-  ],
-  "parts": 32,
-  "joints": "3 prismatic, 2 revolute",
-  "travel": "0.31 m",
-  "force": null,
-  "height": 0.02,
-  "tip": 17,
-  "materials": [
-   {
-    "m": "MDF",
-    "parts": 32,
-    "mass": 94.55,
-    "mu": [
-     0.36,
-     0.38,
-     0.4,
-     0.42,
-     0.43,
-     0.44,
-     0.45,
-     0.46,
-     0.47,
-     0.48,
-     0.5
-    ],
-    "rho": [
-     740.0
-    ]
-   }
-  ],
-  "clip": true
- },
- {
   "hid": "H11",
-  "name": "Office corner desk with drawer pedestal and raised shelving",
+  "name": "Office corner desk",
   "source": "Objaverse",
   "cls": "Articulated, standing",
   "tier": "verified_articulated",
@@ -383,39 +262,6 @@
     ],
     "rho": [
      650.0
-    ]
-   }
-  ],
-  "clip": true
- },
- {
-  "hid": "H12",
-  "name": "jeep",
-  "source": "Objaverse",
-  "cls": "Articulated, standing",
-  "tier": "verified_articulated",
-  "mass": 445.66,
-  "extent": [
-   1.6,
-   3.87,
-   1.8
-  ],
-  "parts": 21,
-  "joints": "3 revolute",
-  "travel": "360\u00b0",
-  "force": null,
-  "height": 0.43,
-  "tip": 42,
-  "materials": [
-   {
-    "m": "steel",
-    "parts": 21,
-    "mass": 445.66,
-    "mu": [
-     1.0
-    ],
-    "rho": [
-     7850.0
     ]
    }
   ],
@@ -639,39 +485,6 @@
     ],
     "rho": [
      8730.0
-    ]
-   }
-  ],
-  "clip": true
- },
- {
-  "hid": "R02",
-  "name": "Cup with saucer",
-  "source": "PhysXVerse",
-  "cls": "Rigid, standing",
-  "tier": "verified_rigid",
-  "mass": 1.4,
-  "extent": [
-   0.16,
-   0.16,
-   0.08
-  ],
-  "parts": 3,
-  "joints": "none",
-  "travel": null,
-  "force": null,
-  "height": null,
-  "tip": 44,
-  "materials": [
-   {
-    "m": "ceramic",
-    "parts": 3,
-    "mass": 1.4,
-    "mu": [
-     0.5
-    ],
-    "rho": [
-     2400.0
     ]
    }
   ],

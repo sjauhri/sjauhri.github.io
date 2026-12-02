@@ -11,21 +11,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* COLOUR white ground, black ink, warm greys; paper green #166534 = SimSure (headings, selection, passes); blog red #8b1a2b = links, hovers, fails.
-   Green bands break up the white (user 12-02). Light only. Short captions. Phones get cropped figures (.desk/.mob). */
-:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#787168;--rule:#d0ccc8;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greensoft:#e7f4ec;--greendeep:#0b3d1f;--bar1:#cfc9c1;--bar2:#8f887f}
+/* COLOUR white ground, black ink, warm greys; paper green #166534 = SimSure; blog red #8b1a2b = links, hovers, fails.
+   Green bands: tests, applications (user 12-02; refinements merged into Classify, test, refine). Light only. Short captions.
+   Fig 2 and the test table of Fig 3 are HTML (sharp on phones); Fig 3 step 1 is an image. */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#787168;--rule:#d0ccc8;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greensoft:#e7f4ec;--greendeep:#0b3d1f;--bar1:#cfc9c1;--bar2:#8f887f;
+ --c-contact:#2F6CA3;--c-mass:#7A4FA0;--c-artic:#B8741A;--c-num:#5B6B7F;--p-direct:#b9bec7;--p-col:#8dcfa0;--p-ref:#3d9b5f;--p-track:#eef1f5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 a:hover{color:var(--red)}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
-section.band{background:var(--greensoft);border-bottom:0}
+section{padding-block:clamp(36px,5vw,64px)}
+section.band{background:var(--greensoft)}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.01em;margin:40px 0 14px;font-weight:600;text-align:center}
 h1 .ss{color:var(--green)}
-h2{font-size:30px;line-height:1.15;margin:0 0 18px;font-weight:600;color:var(--greendeep)}
-h2::before{content:"";display:block;width:40px;height:3px;background:var(--green);margin-bottom:12px}
+h2{font-size:30px;line-height:1.15;margin:0 0 20px;font-weight:600;color:var(--greendeep)}
 h3{font-size:22px;font-weight:600;margin:0 0 4px}
+h4.step{font-size:20px;font-weight:600;margin:0 0 10px;color:var(--greendeep)}
+h4.step b{color:var(--green)}
 .authors{font-size:20px;margin:0;text-align:center}
 .authors a{text-decoration:none}.authors a:hover{text-decoration:underline}
 .aff{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin:10px 0 18px;color:var(--mute);font-size:17px}
@@ -38,9 +41,9 @@ h3{font-size:22px;font-weight:600;margin:0 0 4px}
 .btns a:hover{background:var(--green);color:var(--bg)}
 video,img.fig{display:block;width:100%;background:var(--soft)}
 a.zoom{display:block;cursor:zoom-in}
-.hero video{aspect-ratio:16/9}
-.tldr{max-width:860px;margin:22px auto 0;text-align:center;font-size:21px;line-height:1.4}
-.tldr b{color:var(--green)}
+.hero video{aspect-ratio:16/9;background:#000}
+.tldr{max-width:900px;margin:22px auto 0;text-align:center;font-size:21px;line-height:1.45}
+.tldr b{font-weight:600}.tldr b.g{color:var(--green)}
 .cap{margin:5px 0 0;font-size:16px;line-height:1.3}
 .cap small{display:block;color:var(--mute);font-size:14px}
 .v{font-weight:600}.v.f{color:var(--red)}.v.p{color:var(--green)}
@@ -48,9 +51,36 @@ a.zoom{display:block;cursor:zoom-in}
 .grid video{aspect-ratio:4/3;object-fit:cover}
 .refine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
 .refine .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
-.refine .ba video{border-bottom:3px solid var(--red)}.refine .ba video.ok{border-bottom-color:var(--green)}
+/* Fig 3: step 1 image + step 2 table */
+.spec{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:28px 36px;align-items:start}
+table.tests{border-collapse:collapse;width:100%;font-size:15px;line-height:1.2}
+table.tests th{font-weight:500;font-size:13px;color:var(--mute);padding:0 1px 3px;text-align:center;white-space:nowrap}
+table.tests th.grp{font-size:15px;color:var(--ink);border-bottom:1px solid var(--rule)}
+table.tests td{padding:2px 0;text-align:center}
+table.tests td.n{text-align:left;padding-left:8px;border-left:3px solid var(--fc)}
+table.tests tr.fam td{text-align:left;font-weight:600;color:var(--fc);padding-top:8px;border:0}
+table.tests i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fc)}
+table.tests i.no{width:3px;height:3px;background:#cfd6de}
+/* Fig 2 as a table */
+table.src{border-collapse:collapse;width:100%;font-size:17px}
+table.src td{padding:4px 0;vertical-align:middle;border-bottom:1px solid var(--rule)}
+table.src tr.g td{border:0;padding-top:14px;color:var(--mute);font-size:16px}
+table.src td.ic{width:96px}table.src td.ic img{width:88px;display:block}
+table.src td.nm{font-weight:600;padding-right:14px;white-space:nowrap}
+table.src td.pb{width:44%}
+.pbar{display:flex;height:16px;background:var(--p-track);border-radius:0 4px 4px 0;overflow:hidden}
+.pbar span{display:block;height:100%}
+table.src td.pn{white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums;color:var(--mute);font-size:16px}
+table.src td.pn b{color:var(--green)}
+.plegend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mute);margin:0 0 6px}
+.plegend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:22px;padding:16px 20px;background:var(--greensoft)}
+.total .name{font-size:30px;font-weight:600;color:var(--green)}
+.total .num{font-size:clamp(40px,6vw,60px);font-weight:600;line-height:1;color:var(--greendeep);font-variant-numeric:lining-nums}
+.total .lbl{font-size:18px;color:var(--mute)}
+/* explorer */
 .explorer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
-.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:30px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:36px}
 .picker button{display:grid;gap:4px;text-align:center;font:inherit;font-size:14px;line-height:1.2;background:#fff;border:1px solid var(--rule);padding:4px;cursor:pointer;color:var(--ink)}
 .picker button img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
 .picker button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
@@ -59,14 +89,14 @@ a.zoom{display:block;cursor:zoom-in}
 .card .cls{color:var(--mute);font-size:16px;margin:0 0 10px}
 .verdict{display:inline-block;background:var(--greensoft);color:var(--green);font-weight:600;font-size:15px;padding:1px 8px}
 .fams{font-size:15px;color:var(--mute);margin:4px 0 10px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.kv{border-collapse:collapse;width:100%;font-size:16px}
+table.kv td{padding:4px 0;border-bottom:1px solid var(--rule)}
+table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* apps */
 .app + .app{margin-top:48px}
 .app > p{max-width:780px;margin:4px 0 16px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
 .stack{display:grid;gap:22px}
-/* bar charts: three series, greys for baselines, green for ours */
 .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:26px}
 .chart h4{font-size:18px;font-weight:600;margin:0 0 8px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:22px}
@@ -77,14 +107,13 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .bar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .bar span{display:block;height:11px;border-radius:0 4px 4px 0;min-width:2px}
 .bar.o{color:var(--ink);font-weight:600}
-pre{overflow-x:auto;background:#fff;border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
-footer{padding-block:28px;color:var(--mute);font-size:15px}
-.mob{display:none}
-.hint{font-size:13px;color:var(--mute);margin:4px 0 14px}
-@media(max-width:900px){.explorer{grid-template-columns:minmax(0,1fr)}.refine{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.desk,a.zoom.desk{display:none}.mob{display:block}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.grid .cap{font-size:14px}.grid .cap small{font-size:13px}
- h2{font-size:26px}.tldr{font-size:18px}}
+pre{overflow-x:auto;background:var(--soft);border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
+footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.explorer,.spec{grid-template-columns:minmax(0,1fr)}.refine{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.grid .cap{font-size:14px}.grid .cap small{font-size:13px}
+ h2{font-size:26px}.tldr{font-size:18px}h4.step{font-size:18px}
+ table.tests{font-size:13px}table.tests th{font-size:11px}
+ table.src{font-size:15px}table.src td.ic{width:62px}table.src td.ic img{width:58px}table.src td.pb{width:34%}table.src td.pn{font-size:13px;padding-left:6px}table.src td.nm{white-space:normal;padding-right:8px}}
 </style>
 </head><body>
 
@@ -97,40 +126,31 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   </div>
   <div class="btns"><a href="#">Paper</a><a href="#">arXiv</a><a href="#">Video</a><a href="#">Dataset</a><a href="#">Code</a></div>
 </header>
-<div class="wrap hero"><video src="media/intro.mp4" poster="img/intro_b.jpg" autoplay muted loop playsinline controls></video>
-  <p class="tldr"><b>TL;DR</b>&ensp;Test and refine 3D assets in simulation against a behavior specification ⇢ SimSure-100K dataset ⇢ image to simulatable 3D and robot task generation &amp; learning</p>
+<div class="wrap hero"><video id="intro" src="media/intro.mp4" poster="img/intro_b.jpg" autoplay loop playsinline controls></video>
+  <p class="tldr"><b class="g">TL;DR</b>&ensp;Test and refine 3D assets in simulation against a <b>behavior specification</b> ⇢ <b>SimSure-100K dataset</b> ⇢ <b>image to simulatable 3D</b> and <b>robot task generation &amp; learning</b></p>
 </div>
 
-<section id="tests" style="margin-top:36px;border-top:1px solid var(--rule)"><div class="wrap">
+<section id="tests" class="band" style="margin-top:40px"><div class="wrap">
   <h2>SimSure simulatability tests</h2>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="method"><div class="wrap">
   <h2>Classify, test, refine</h2>
-  <a class="zoom desk" href="img/spec_classify_test.jpg" target="_blank"><img class="fig" src="img/spec_classify_test.jpg" alt="SimSure specification: classes and the tests each class must pass"></a>
-  <div class="mob">
-    <a class="zoom" href="img/spec_m_classify.jpg" target="_blank"><img class="fig" src="img/spec_m_classify.jpg" alt="Step 1: classify each asset"></a>
-    <a class="zoom" href="img/spec_m_tests.jpg" target="_blank" style="margin-top:14px"><img class="fig" src="img/spec_m_tests.jpg" alt="Step 2: tests per class"></a>
-    <p class="hint">Tap a figure to zoom.</p>
+  <div class="spec">
+    <div><h4 class="step"><b>1.</b> Classify each asset to a specification class (VLM)</h4>
+      <a class="zoom" href="img/spec_classify_test.jpg" target="_blank"><img class="fig" src="img/spec_m_classify.jpg" alt="Six specification classes: rigid or articulated, standing, unposed or mounted" style="background:#fff"></a></div>
+    <div><h4 class="step"><b>2.</b> Test with SimSure</h4><table class="tests" id="spectab"></table></div>
   </div>
-</div></section>
-
-<section id="refine"><div class="wrap">
-  <h2>SimSure asset refinements</h2>
+  <h4 class="step" style="margin-top:40px"><b>3.</b> Refine assets that fail</h4>
   <div class="refine" id="pairs"></div>
 </div></section>
 
 <section id="dataset"><div class="wrap">
   <h2>SimSure-100K</h2>
-  <a class="zoom desk" href="img/dataset_overview_hi.jpg" target="_blank"><img class="fig" src="img/dataset_overview_hi.jpg" alt="SimSure-100K overview"></a>
-  <div class="mob">
-    <a class="zoom" href="img/ds_m_pass.jpg" target="_blank"><img class="fig" src="img/ds_m_pass.jpg" alt="Pass rate per source dataset"></a>
-    <a class="zoom" href="img/ds_m_features.jpg" target="_blank" style="margin-top:14px"><img class="fig" src="img/ds_m_features.jpg" alt="Asset features per source dataset"></a>
-    <a class="zoom" href="img/ds_m_footer.jpg" target="_blank" style="margin-top:6px"><img class="fig" src="img/ds_m_footer.jpg" alt="SimSure-100K: 104,904 verified assets"></a>
-    <a class="zoom" href="img/ds_m_examples.jpg" target="_blank" style="margin-top:14px"><img class="fig" src="img/ds_m_examples.jpg" alt="Tested examples"></a>
-    <p class="hint">Tap a figure to zoom.</p>
-  </div>
+  <div class="plegend"><span><i style="background:var(--p-direct)"></i>passes directly</span><span><i style="background:var(--p-col)"></i>+ colliders &amp; mass</span><span><i style="background:var(--p-ref)"></i>+ SimSure refinement</span></div>
+  <table class="src" id="srctab"></table>
+  <div class="total"><span class="name">SimSure-100K</span><span class="num">104,904</span><span class="lbl">verified assets</span></div>
   <div class="picker" id="picker"></div>
   <div class="explorer">
     <video id="exVid" autoplay muted loop playsinline></video>
@@ -171,7 +191,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   </div>
 </div></section>
 
-<section id="cite" class="band"><div class="wrap">
+<section id="cite"><div class="wrap">
   <h2>Citation</h2>
 <pre>@article{jauhri2027simsure,
   title   = {SimSure: Towards Behavior Guarantees for Interactive 3D Assets},
@@ -179,7 +199,6 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   journal = {arXiv preprint},
   year    = {2027}
 }</pre>
-  <p class="cap"><small>Each asset, with our annotations for it, is released under the license of its source dataset.</small></p>
 </div></section>
 <footer class="wrap">SimSure · Technical University of Munich · 3D AI Lab<br>Music: “Inspire Action” by Yuri Megis (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</footer>
 
@@ -188,43 +207,72 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 
+// intro: sound on by default. Browsers block autoplay with sound until the visitor interacts,
+// so start muted if needed and unmute on the first click, tap or key press.
+const iv=document.getElementById('intro');
+iv.muted=false;
+iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});
+ const on=()=>{iv.muted=false;['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,on));};
+ ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,on,{once:true}));});
+
 // tests: supp_video web/spec/render/clips (final Blender renders 12-02)
 const CL=[
  {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"door falls open"},
- {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"stuck even at 3,566 N"},
- {f:"p_a8_nightstand_d028dd",v:"pass",t:"Opens sufficiently",c:"opens 95% at 39 N"},
- {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"falls over"},
- {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"tips at 3°"},
- {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"holds 22°"},
- {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"5 cm lemon, 23 kg"},
- {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"12.7 kg, opens at 3.8 N"},
- {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"lid opens into the body"}];
-document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap">${esc(c.t)}? <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
+ {f:"f_a8_chest_afe184",v:"fail",t:"Joint opening",c:"stuck even at 3,566 N"},
+ {f:"p_a8_nightstand_d028dd",v:"pass",t:"Joint opening",c:"opens 95% at 39 N"},
+ {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settling",c:"falls over"},
+ {f:"f_g6_chair_UP33544",v:"fail",t:"Tipping",c:"tips at 3°"},
+ {f:"p_g6_armchair_UP12347",v:"pass",t:"Tipping",c:"holds 22°"},
+ {f:"f_m_lemon",v:"fail",t:"Mass plausibility",c:"5 cm lemon, 23 kg"},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Mass and force plausibility",c:"12.7 kg, opens at 3.8 N"},
+ {f:"f_s1_coffee_D00155",v:"fail",t:"Joint direction",c:"lid opens into the body"}];
+document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap">Test: ${esc(c.t)}. Verdict: <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
 
-// refinements: before and after side by side
+// Fig 3 step 2 as a table: tests, the classes they apply to and their family (paper Fig. 3, spec_figure_v13.py ROWS, variant e)
+const TESTS=[["Colliders maintain shape","core","C"],["No paper-thin or stray colliders","core","C"],["No collider overlap at rest","core","C"],["Settles","floor","C"],["Stays upright and resists tipping","standing","C"],["Plausible friction with floor","floor","C"],["Plausible metric size","core","S"],["Plausible mass","core","S"],["Authored joints are plausible","artic","A"],["Joints move in correct direction","artic","A"],["No floating parts","artic","A"],["No auto-opening","artic_not_unposed","A"],["Full range, no jams","artic","A"],["Independent joint movement","artic","A"],["Opens sufficiently","artic","A"],["Stable simulation","core","N"]];
+const FAM={C:["Contact and rest","var(--c-contact)"],S:["Scale and mass","var(--c-mass)"],A:["Articulation","var(--c-artic)"],N:["Numerical stability","var(--c-num)"]};
+function applies(rule,cls){const art=cls.startsWith('Articulated'),g=cls.includes('standing')?'S':cls.includes('unposed')?'U':'M';
+ return rule==='core'||(rule==='floor'&&g!=='M')||(rule==='standing'&&g==='S')||(rule==='artic'&&art)||(rule==='artic_not_unposed'&&art&&g!=='U');}
+const COLS=["Rigid, standing","Rigid, unposed","Rigid, mounted","Articulated, standing","Articulated, unposed","Articulated, mounted"];
+{let h=`<thead><tr><th></th><th class="grp" colspan="3">rigid</th><th class="grp" colspan="3">articulated</th></tr><tr><th></th>${COLS.map(c=>`<th>${c.split(', ')[1]}</th>`).join('')}</tr></thead><tbody>`,last='';
+ for(const [name,rule,f] of TESTS){if(f!==last){h+=`<tr class="fam" style="--fc:${FAM[f][1]}"><td colspan="7">${FAM[f][0]}</td></tr>`;last=f;}
+  h+=`<tr style="--fc:${FAM[f][1]}"><td class="n">${name}</td>${COLS.map(c=>`<td><i class="${applies(rule,c)?'':'no'}"></i></td>`).join('')}</tr>`;}
+ document.getElementById('spectab').innerHTML=h+'</tbody>';}
+
+// refinements: before and after side by side, caption under each
 const PAIRS=[
  {k:"display",fail:"Slides down",fix:"joint friction"},
  {k:"drone",fail:"Falls upside down",fix:"rest pose"},
  {k:"coffee",fail:"Lid blocked",fix:"joint range"},
  {k:"laptop",fail:"No lid hinge",fix:"authored joint"}];
-document.getElementById('pairs').innerHTML=PAIRS.map(p=>`<div><div class="ba"><video src="media/${p.k}_before.mp4" autoplay muted loop playsinline></video><video class="ok" src="media/${p.k}_after.mp4" autoplay muted loop playsinline></video></div><p class="cap"><span class="v f">${esc(p.fail)}</span> → <span class="v p">+ ${esc(p.fix)}</span></p></div>`).join('');
+document.getElementById('pairs').innerHTML=PAIRS.map(p=>`<div class="ba"><div><video src="media/${p.k}_before.mp4" autoplay muted loop playsinline></video><p class="cap v f">${esc(p.fail)}</p></div><div><video src="media/${p.k}_after.mp4" autoplay muted loop playsinline></video><p class="cap v p">+ ${esc(p.fix)}</p></div></div>`).join('');
+
+// Fig 2 as a table: paper Fig. 2 (dataset_overview_v8e), pass rate as released / + colliders & mass / + SimSure refinement
+const SRC=[
+ ["General 3D"],
+ ["Objaverse (rigid)",0,54,77],["Objaverse (articulated)",0,7,67],
+ ["“Simulation” assets, untested"],
+ ["Artiverse",0,5,86],["GRScenes",0,51,86],
+ ["VLM-judged physics"],
+ ["PhysX-Mobility",0,13,85],["PhysXVerse",0,38,73],
+ ["Released as sim-ready"],
+ ["UniPhys-40K",0,58,85],["SimReadyCentral",71,null,90],["Palatial",86,null,97]];
+{let k=0;document.getElementById('srctab').innerHTML=SRC.map(r=>{if(r.length===1)return `<tr class="g"><td colspan="4">${r[0]}</td></tr>`;
+ const [n,d,c,f]=r,cc=c??d,segs=[[d,'var(--p-direct)'],[cc-d,'var(--p-col)'],[f-cc,'var(--p-ref)']];
+ const nums=c==null?`${d} → <b>${f}%</b>`:`${d} → ${c} → <b>${f}%</b>`;
+ return `<tr><td class="ic"><img src="img/src_${k++}.jpg" alt=""></td><td class="nm">${n}</td><td class="pb"><div class="pbar">${segs.map(([w,col])=>w>0?`<span style="width:${w}%;background:${col}"></span>`:'').join('')}</div></td><td class="pn">${nums}</td></tr>`;}).join('');}
 
 // explorer. data/assets.json: built by simsure-website/tools/build_assets.py from dataset-export's hero_assets.json
 const pk=document.getElementById('picker'),card=document.getElementById('card'),vid=document.getElementById('exVid');
-// tests, the classes they apply to and their family: paper Fig. 3 (spec_figure_v13.py ROWS, variant e)
-const TESTS=[["core","C"],["core","C"],["core","C"],["floor","C"],["standing","C"],["floor","C"],["core","S"],["core","S"],["artic","A"],["artic","A"],["artic","A"],["artic_not_unposed","A"],["artic","A"],["artic","A"],["artic","A"],["core","N"]];
-const FAM={C:"Contact and rest",S:"Scale and mass",A:"Articulation",N:"Numerical stability"};
-function applies(rule,cls){const art=cls.startsWith('Articulated'),g=cls.includes('standing')?'S':cls.includes('unposed')?'U':'M';
- return rule==='core'||(rule==='floor'&&g!=='M')||(rule==='standing'&&g==='S')||(rule==='artic'&&art)||(rule==='artic_not_unposed'&&art&&g!=='U');}
 let AS=[];
 function show(i){const a=AS[i];vid.src=`media/${a.hid}.mp4`;
- const t=TESTS.filter(x=>applies(x[0],a.cls)),fams=[...new Set(t.map(x=>x[1]))].map(k=>FAM[k]);
+ const t=TESTS.filter(x=>applies(x[1],a.cls)),fams=[...new Set(t.map(x=>x[2]))].map(k=>FAM[k][0]);
  const row=(k,v)=>v==null?'':`<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
  card.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)} · ${esc(a.source)}</p><span class="verdict">${t.length}/${t.length} tests pass</span><p class="fams">${fams.join(' · ')}</p>
- <table>${row('Mass',a.mass+' kg')}${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${a.joints==='none'?row('Parts',a.parts):row('Verified joints',a.joints)}${row('Opens with',a.force==null?null:a.force+' N')}${row('Tips at',a.tip==null?null:a.tip+'°')}</table>`;
+ <table class="kv">${row('Mass',a.mass+' kg')}${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${a.joints==='none'?row('Parts',a.parts):row('Verified joints',a.joints)}${row('Opens with',a.force==null?null:a.force+' N')}${row('Tips at',a.tip==null?null:a.tip+'°')}</table>`;
  pk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));}
 pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-fetch('data/assets.json').then(r=>r.json()).then(d=>{AS=d.filter(a=>a.clip);
+fetch('data/assets.json').then(r=>r.json()).then(d=>{AS=d.filter(a=>a.clip&&a.hid!=='H15');   // H15 piano: only the pedals move (suppl-video 12-02)
  pk.innerHTML=AS.map((a,i)=>`<button data-i="${i}" aria-pressed="false"><img src="img/${a.hid}_t.jpg" alt="">${esc(cap(a.name))}</button>`).join('');
  if(AS.length)show(0);}).catch(()=>{card.textContent='Asset data could not be loaded.';});
 
