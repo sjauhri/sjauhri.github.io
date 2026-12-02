@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
+<script>try{if(localStorage.getItem("pref-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SimSure: Towards Behavior Guarantees for Interactive 3D Assets</title>
@@ -25,6 +26,7 @@ a:hover{color:var(--red)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;font-size:16px}
 nav .brand{font-weight:700;font-size:18px;margin-right:auto}
 nav a{text-decoration:none}
+nav .theme{font:inherit;background:none;border:0;color:var(--mute);cursor:pointer;padding:0 2px}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .text{max-width:736px}
 section{padding-block:clamp(32px,5vw,64px);border-bottom:1px solid var(--rule)}
@@ -87,7 +89,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 </style>
 </head><body>
 
-<nav><span class="brand">SimSure</span><span class="links"><a href="#explore">Explore assets</a> · <a href="#tests">Tests</a> · <a href="#method">Method</a> · <a href="#dataset">Dataset</a> · <a href="#apps">Applications</a> · <a href="#cite">Cite</a></span></nav>
+<nav><span class="brand">SimSure</span><span class="links"><a href="#explore">Explore assets</a> · <a href="#tests">Tests</a> · <a href="#method">Method</a> · <a href="#dataset">Dataset</a> · <a href="#apps">Applications</a> · <a href="#cite">Cite</a></span><button class="theme" id="theme" aria-label="Toggle dark mode">◐</button></nav>
 
 <header class="wrap">
   <h1>SimSure: Towards Behavior Guarantees for Interactive 3D Assets</h1>
@@ -234,4 +236,5 @@ function grid(n){gr.innerHTML=CL.filter(c=>n==="All"||c.t===n).map(c=>`<div clas
 ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid(b.textContent)});grid("All");
 }
 </script>
+<script>document.getElementById("theme").addEventListener("click",()=>{const r=document.documentElement,d=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=d;try{localStorage.setItem("pref-theme",d)}catch(e){}});</script>
 </body></html>
