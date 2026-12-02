@@ -143,13 +143,13 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 
   <div class="app">
     <h3>Image to simulatable 3D</h3>
-    <p>One image in, a simulation-ready articulated asset out. Trained on SimSure-100K, our model gets every joint right 2.4× as often as the best baseline.</p>
+    <p>We train an image-to-3D model that turns a single image into an asset ready for simulation: parts, joints, masses, materials and colliders. Trained on SimSure-100K, it gets every joint right 2.4× as often as the best baseline.</p>
     <video src="media/app_gen.mp4" autoplay muted loop playsinline></video>
   </div>
 
   <div class="app">
     <h3>Robot task generation</h3>
-    <p>Pick objects by interaction profile, not category, so every task fits the robot.</p>
+    <p>Task generators usually pick objects by category, so a fridge door too stiff to pull or a vase too heavy to lift only shows up when the robot fails. We pick objects by their interaction profile instead: opening force, width and mass within what the robot can do.</p>
     <div class="four">
       <div><video src="media/tg_fridge_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">By category</span><small>needs 270 N, robot pulls 119 N</small></p></div>
       <div><video src="media/tg_fridge_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">By profile</span><small>needs 50 N</small></p></div>
@@ -160,7 +160,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 
   <div class="app">
     <h3>Policy learning</h3>
-    <p>Same budget per task. Picking by interaction profile doubles policy success on every task.</p>
+    <p>We generate demonstrations for three tasks and train a policy on them, with the same budget per task. Picking objects by interaction profile yields more feasible tasks and doubles policy success on every task.</p>
     <div class="stack">
       <div><video src="media/pol_pick.mp4" autoplay muted loop playsinline></video><p class="cap">Pick and place · Franka</p></div>
       <div><video src="media/pol_open.mp4" autoplay muted loop playsinline></video><p class="cap">Opening · Franka</p></div>
