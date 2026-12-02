@@ -12,10 +12,10 @@
 /* VOICE work: a research project page, same voice as the author's blog
    IDEA a lab notebook of tested assets: every object shown with its verdict and measured numbers
    PICTURE the asset explorer: a test video beside the asset's interaction-profile card
-   COLOUR white ground, black ink, warm greys, the blog's deep red #8b1a2b for fails; green for passes
+   COLOUR white ground, black ink, warm greys; paper green #166534 = SimSure (brand, headings, stats, selected controls, passes); blog red #8b1a2b = links, hovers, fails
    TYPE Crimson Pro throughout (the blog's face), system mono for numbers in tables
    LAYOUT hero video full width under the title; below, bands of max 1080px; phone stacks every pair */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#000,#f6f5f4);--mute:light-dark(#787168,#979087);--rule:light-dark(#d0ccc8,#413e38);--soft:light-dark(#f6f5f4,#1c1b19);--red:light-dark(#8b1a2b,#d9707e);--redsoft:light-dark(#f5e6e8,#3b2327);--green:light-dark(#166534,#6fc391);--greensoft:light-dark(#e7f4ec,#1d3326)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#000,#f6f5f4);--mute:light-dark(#787168,#979087);--rule:light-dark(#d0ccc8,#413e38);--soft:light-dark(#f6f5f4,#1c1b19);--red:light-dark(#8b1a2b,#d9707e);--redsoft:light-dark(#f5e6e8,#3b2327);--green:light-dark(#166534,#6fc391);--greensoft:light-dark(#e7f4ec,#1d3326);--greendeep:light-dark(#0b3d1f,#b9e3c8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow-x:clip}
@@ -24,23 +24,26 @@ a:hover{color:var(--red)}
 .unused-mock{background:var(--soft);border-bottom:1px solid var(--rule);font-size:15px;padding:8px max(5vw,16px);display:flex;gap:16px;flex-wrap:wrap}
 .mock b{font-weight:600}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;font-size:16px}
-nav .brand{font-weight:700;font-size:18px;margin-right:auto}
+nav .brand{font-weight:700;font-size:18px;margin-right:auto;color:var(--green)}
+nav{border-bottom:2px solid var(--green)}
 nav a{text-decoration:none}
 nav .theme{font:inherit;background:none;border:0;color:var(--mute);cursor:pointer;padding:0 2px}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .text{max-width:736px}
 section{padding-block:clamp(32px,5vw,64px);border-bottom:1px solid var(--rule)}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.01em;margin:28px 0 10px;font-weight:600}
-h2{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:600}
+h2{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:600;color:var(--greendeep)}
+h2::before{content:"";display:block;width:40px;height:3px;background:var(--green);margin-bottom:12px}
+h1 .ss{color:var(--green)}
 .lede{color:var(--mute);margin:0 0 22px;max-width:736px}
 .authors{font-size:19px;margin:0}.aff{color:var(--mute);font-size:16px;margin:2px 0 16px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.btns a{border:1px solid var(--ink);padding:5px 14px;text-decoration:none;font-size:16px}
-.btns a:hover{background:var(--ink);color:var(--bg)}
+.btns a{border:1px solid var(--green);color:var(--green);padding:5px 14px;text-decoration:none;font-size:16px}
+.btns a:hover{background:var(--green);color:var(--bg)}
 video,img.fig{display:block;width:100%;background:var(--soft)}
 .hero video{aspect-ratio:16/9;object-fit:cover}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 24px;margin-top:26px;border-top:1px solid var(--ink);padding-top:14px}
-.stats b{display:block;font-size:34px;font-weight:600;line-height:1.1;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 24px;margin-top:26px;border-top:2px solid var(--green);padding-top:14px}
+.stats b{display:block;font-size:34px;font-weight:600;line-height:1.1;white-space:nowrap;color:var(--green)}
 .stats span{color:var(--mute);font-size:16px}
 .pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .pair .vid{position:relative}
@@ -50,12 +53,14 @@ video,img.fig{display:block;width:100%;background:var(--soft)}
 .pair .fix{color:var(--mute)}
 .toggle{display:flex;border:1px solid var(--rule);margin-top:6px}
 .toggle button{flex:1;font:inherit;font-size:15px;background:none;border:0;padding:6px;color:var(--ink);cursor:pointer}
-.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toggle button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.toggle button[data-s=after][aria-pressed=true]{background:var(--green)}
 .explorer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .picker button{display:grid;gap:4px;text-align:center;font:inherit;font-size:14px;line-height:1.2;background:none;border:1px solid var(--rule);padding:4px;cursor:pointer;color:var(--ink)}
 .picker button img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
-.picker button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.picker button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+.card{border-top:3px solid var(--green);padding-top:10px}
 .card h3{font-size:24px;margin:0;font-weight:600}
 .card .cls{color:var(--mute);font-size:16px;margin:0 0 10px}
 .verdict{display:inline-block;background:var(--greensoft);color:var(--green);font-weight:600;font-size:15px;padding:1px 8px;margin-bottom:10px}
@@ -71,7 +76,8 @@ table.mats td:first-child{text-align:left}
 .caption{color:var(--mute);font-size:15px;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chips button{font:inherit;font-size:15px;border:1px solid var(--rule);background:none;padding:3px 12px;cursor:pointer;color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.chips button:hover{border-color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .grid .item p{margin:6px 0 0;font-size:16px;line-height:1.35}
 .grid .item small{display:block;color:var(--mute);font-size:14px}
@@ -82,7 +88,7 @@ h3.sub{font-size:22px;font-weight:600;margin:28px 0 10px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
 .gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;display:block}
 .gal figcaption{font-size:14px;line-height:1.25;margin-top:3px}.gal figcaption small{display:block;color:var(--mute);font-size:13px}
-pre{overflow-x:auto;background:var(--soft);padding:14px;font-size:14px;line-height:1.45}
+pre{overflow-x:auto;background:var(--greensoft);border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
 footer{padding-block:28px;color:var(--mute);font-size:15px}
 @media(max-width:900px){.explorer{grid-template-columns:minmax(0,1fr)}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.two,.grid,.apps{grid-template-columns:minmax(0,1fr)}.tests{columns:1}nav .links{display:none}}
@@ -92,7 +98,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 <nav><span class="brand">SimSure</span><span class="links"><a href="#explore">Explore assets</a> · <a href="#tests">Tests</a> · <a href="#method">Method</a> · <a href="#dataset">Dataset</a> · <a href="#apps">Applications</a> · <a href="#cite">Cite</a></span><button class="theme" id="theme" aria-label="Toggle dark mode">◐</button></nav>
 
 <header class="wrap">
-  <h1>SimSure: Towards Behavior Guarantees for Interactive 3D Assets</h1>
+  <h1><span class="ss">SimSure</span>: Towards Behavior Guarantees for Interactive 3D Assets</h1>
   <p class="authors">Snehal Jauhri · Katharina Schmid · Matthias Nießner · Angela Dai</p>
   <p class="aff">Technical University of Munich</p>
   <div class="btns"><a href="#">Paper</a><a href="#">arXiv</a><a href="#">Video</a><a href="#">Dataset access</a><a href="#">Code</a></div>
