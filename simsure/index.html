@@ -152,7 +152,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
       <tr><td>SimSure-100K · category</td><td>79% / 23%</td><td>39% / 9%</td><td>55% / 4%</td></tr>
       <tr class="ours"><td>SimSure-100K · interaction profile</td><td>95% / 45%</td><td>64% / 18%</td><td>99% / 11%</td></tr>
     </table></div>
-    <p class="cap"><small>Feasible: share of tasks the robot can physically do. Task: success rate of the learned policy on 30 held-out objects.</small></p>
+    <p class="cap"><small>Videos: learned-policy rollouts, successes on top, failures below. Feasible: share of tasks the robot can physically do. Task: success rate of the learned policy on 30 held-out objects.</small></p>
   </div>
 </div></section>
 
@@ -176,7 +176,7 @@ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 // test clips: supp_video/spec/labels.json (curated by the user 12-02; final Blender renders requested from suppl-video)
 const CL=[
  {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"Door falls fully open by itself (90°)"},
- {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 16× the plausible pull force"},
+ {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 3,566 N (16× its 223 N reference force)"},
  {f:"p_a8_fridge_7e46ed",v:"pass",t:"Opens sufficiently",c:"Opens 99% at 43 N, stays upright"},
  {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"Does not come to rest: falls over (92°)"},
  {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"Tips over at 3.1° (needs 10°)"},
