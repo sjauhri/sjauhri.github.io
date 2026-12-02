@@ -74,10 +74,12 @@ table.src td.pn{white-space:nowrap;padding-left:12px;font-variant-numeric:tabula
 table.src td.pn b{color:var(--green)}
 .plegend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mute);margin:0 0 6px}
 .plegend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
-.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:22px;padding:16px 20px;background:var(--greensoft)}
-.total .name{font-size:30px;font-weight:600;color:var(--green)}
-.total .num{font-size:clamp(40px,6vw,60px);font-weight:600;line-height:1;color:var(--greendeep);font-variant-numeric:lining-nums}
-.total .lbl{font-size:18px;color:var(--mute)}
+table.src thead th{font-weight:600;font-size:18px;text-align:left;padding:0 0 4px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+table.src thead .plegend{margin:2px 0 0;font-weight:400}
+table.src tfoot td{border-top:2px solid var(--ink);border-bottom:0;padding:12px 0 4px;font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--green);line-height:1.15}
+table.src tfoot td.tl{color:var(--greendeep);text-align:left}
+table.src tfoot td.tl span{font-weight:400;color:var(--mute)}
+table.src tfoot td{background:var(--greensoft)}
 /* explorer */
 .explorer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:36px}
@@ -148,9 +150,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid 
 
 <section id="dataset"><div class="wrap">
   <h2>SimSure-100K</h2>
-  <div class="plegend"><span><i style="background:var(--p-direct)"></i>passes directly</span><span><i style="background:var(--p-col)"></i>+ colliders &amp; mass</span><span><i style="background:var(--p-ref)"></i>+ SimSure refinement</span></div>
   <table class="src" id="srctab"></table>
-  <div class="total"><span class="name">SimSure-100K</span><span class="num">104,904</span><span class="lbl">verified assets</span></div>
   <div class="picker" id="picker"></div>
   <div class="explorer">
     <video id="exVid" autoplay muted loop playsinline></video>
@@ -224,9 +224,9 @@ const CL=[
  {f:"f_g6_chair_UP33544",v:"fail",t:"Tipping",c:"tips at 3°"},
  {f:"p_g6_armchair_UP12347",v:"pass",t:"Tipping",c:"holds 22°"},
  {f:"f_m_lemon",v:"fail",t:"Mass plausibility",c:"5 cm lemon, 23 kg"},
- {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Mass and force plausibility",c:"12.7 kg, opens at 3.8 N"},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Force plausibility",c:"Opens at 3.8 N"},
  {f:"f_s1_coffee_D00155",v:"fail",t:"Joint direction",c:"lid opens into the body"}];
-document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap">Test: ${esc(c.t)}. Verdict: <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
+document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><b>Test:</b> ${esc(c.t)}. <b>Verdict:</b> <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
 
 // Fig 3 step 2 as a table: tests, the classes they apply to and their family (paper Fig. 3, spec_figure_v13.py ROWS, variant e)
 const TESTS=[["Colliders maintain shape","core","C"],["No paper-thin or stray colliders","core","C"],["No collider overlap at rest","core","C"],["Settles","floor","C"],["Stays upright and resists tipping","standing","C"],["Plausible friction with floor","floor","C"],["Plausible metric size","core","S"],["Plausible mass","core","S"],["Authored joints are plausible","artic","A"],["Joints move in correct direction","artic","A"],["No floating parts","artic","A"],["No auto-opening","artic_not_unposed","A"],["Full range, no jams","artic","A"],["Independent joint movement","artic","A"],["Opens sufficiently","artic","A"],["Stable simulation","core","N"]];
@@ -257,10 +257,10 @@ const SRC=[
  ["PhysX-Mobility",0,13,85],["PhysXVerse",0,38,73],
  ["Released as sim-ready"],
  ["UniPhys-40K",0,58,85],["SimReadyCentral",71,null,90],["Palatial",86,null,97]];
-{let k=0;document.getElementById('srctab').innerHTML=SRC.map(r=>{if(r.length===1)return `<tr class="g"><td colspan="4">${r[0]}</td></tr>`;
+{let k=0;document.getElementById('srctab').innerHTML=`<thead><tr><th colspan="2">Source dataset</th><th colspan="2">Passes our verification tests<div class="plegend"><span><i style="background:var(--p-direct)"></i>directly</span><span><i style="background:var(--p-col)"></i>+ colliders &amp; mass</span><span><i style="background:var(--p-ref)"></i>+ SimSure refinement</span></div></th></tr></thead><tbody>`+SRC.map(r=>{if(r.length===1)return `<tr class="g"><td colspan="4">${r[0]}</td></tr>`;
  const [n,d,c,f]=r,cc=c??d,segs=[[d,'var(--p-direct)'],[cc-d,'var(--p-col)'],[f-cc,'var(--p-ref)']];
  const nums=c==null?`${d} → <b>${f}%</b>`:`${d} → ${c} → <b>${f}%</b>`;
- return `<tr><td class="ic"><img src="img/src_${k++}.jpg" alt=""></td><td class="nm">${n}</td><td class="pb"><div class="pbar">${segs.map(([w,col])=>w>0?`<span style="width:${w}%;background:${col}"></span>`:'').join('')}</div></td><td class="pn">${nums}</td></tr>`;}).join('');}
+ return `<tr><td class="ic"><img src="img/src_${k++}.jpg" alt=""></td><td class="nm">${n}</td><td class="pb"><div class="pbar">${segs.map(([w,col])=>w>0?`<span style="width:${w}%;background:${col}"></span>`:'').join('')}</div></td><td class="pn">${nums}</td></tr>`;}).join('')+`</tbody><tfoot><tr><td></td><td style="padding-left:10px">SimSure-100K</td><td class="tl" colspan="2"><span>verified assets:</span> 104,904</td></tr></tfoot>`;}
 
 // explorer. data/assets.json: built by simsure-website/tools/build_assets.py from dataset-export's hero_assets.json
 const pk=document.getElementById('picker'),card=document.getElementById('card'),vid=document.getElementById('exVid');
