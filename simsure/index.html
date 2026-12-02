@@ -75,9 +75,9 @@ table.src td.pn b{color:var(--green)}
 .plegend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--mute);margin:0 0 6px}
 .plegend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 table.src thead th{font-weight:600;font-size:18px;text-align:left;padding:0 0 4px;border-bottom:2px solid var(--ink);vertical-align:bottom}
-table.src thead .plegend{margin:2px 0 0;font-weight:400}
+table.src tr.g .plegend{margin:0;font-size:14px}
 table.src tfoot td{border-top:2px solid var(--ink);border-bottom:0;padding:12px 0 4px;font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--green);line-height:1.15}
-table.src tfoot td.tl{color:var(--greendeep);text-align:left}
+table.src tfoot td.tl{color:var(--green);text-align:left}
 table.src tfoot td.tl span{font-weight:400;color:var(--mute)}
 table.src tfoot td{background:var(--greensoft)}
 /* explorer */
@@ -193,11 +193,11 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid 
 
 <section id="cite"><div class="wrap">
   <h2>Citation</h2>
-<pre>@article{jauhri2027simsure,
+<pre>@article{jauhri2026simsure,
   title   = {SimSure: Towards Behavior Guarantees for Interactive 3D Assets},
   author  = {Jauhri, Snehal and Schmid, Katharina and Nie{\ss}ner, Matthias and Dai, Angela},
   journal = {arXiv preprint},
-  year    = {2027}
+  year    = {2026}
 }</pre>
 </div></section>
 <footer class="wrap">SimSure · Technical University of Munich · 3D AI Lab<br>Music: “Inspire Action” by Yuri Megis (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</footer>
@@ -257,7 +257,7 @@ const SRC=[
  ["PhysX-Mobility",0,13,85],["PhysXVerse",0,38,73],
  ["Released as sim-ready"],
  ["UniPhys-40K",0,58,85],["SimReadyCentral",71,null,90],["Palatial",86,null,97]];
-{let k=0;document.getElementById('srctab').innerHTML=`<thead><tr><th colspan="2">Source dataset</th><th colspan="2">Passes our verification tests<div class="plegend"><span><i style="background:var(--p-direct)"></i>directly</span><span><i style="background:var(--p-col)"></i>+ colliders &amp; mass</span><span><i style="background:var(--p-ref)"></i>+ SimSure refinement</span></div></th></tr></thead><tbody>`+SRC.map(r=>{if(r.length===1)return `<tr class="g"><td colspan="4">${r[0]}</td></tr>`;
+{let k=0;document.getElementById('srctab').innerHTML=`<thead><tr><th colspan="2">Source dataset</th><th colspan="2">Passes our verification tests</th></tr></thead><tbody>`+SRC.map(r=>{if(r.length===1)return k===0?`<tr class="g"><td colspan="2">${r[0]}</td><td colspan="2"><div class="plegend"><span><i style="background:var(--p-direct)"></i>directly</span><span><i style="background:var(--p-col)"></i>+ colliders &amp; mass</span><span><i style="background:var(--p-ref)"></i>+ SimSure refinement</span></div></td></tr>`:`<tr class="g"><td colspan="4">${r[0]}</td></tr>`;
  const [n,d,c,f]=r,cc=c??d,segs=[[d,'var(--p-direct)'],[cc-d,'var(--p-col)'],[f-cc,'var(--p-ref)']];
  const nums=c==null?`${d} → <b>${f}%</b>`:`${d} → ${c} → <b>${f}%</b>`;
  return `<tr><td class="ic"><img src="img/src_${k++}.jpg" alt=""></td><td class="nm">${n}</td><td class="pb"><div class="pbar">${segs.map(([w,col])=>w>0?`<span style="width:${w}%;background:${col}"></span>`:'').join('')}</div></td><td class="pn">${nums}</td></tr>`;}).join('')+`</tbody><tfoot><tr><td></td><td style="padding-left:10px">SimSure-100K</td><td class="tl" colspan="2"><span>verified assets:</span> 104,904</td></tr></tfoot>`;}
