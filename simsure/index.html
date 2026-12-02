@@ -199,7 +199,7 @@ const CL=[
  {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"5 cm lemon, 23 kg"},
  {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"12.7 kg, opens at 3.8 N"},
  {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"lid opens into the body"}];
-document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passes':'Fails'}</span> · ${esc(c.t)}<small>${esc(c.c)}</small></p></div>`).join('');
+document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap">${esc(c.t)}? <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
 
 // refinements: before and after side by side
 const PAIRS=[
