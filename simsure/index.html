@@ -12,19 +12,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* COLOUR white ground, black ink, warm greys; paper green #166534 = SimSure (headings, selection, passes); blog red #8b1a2b = links, hovers, fails.
-   No text above images or videos (user 12-02): captions and verdicts go below. Light only. */
-:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#787168;--rule:#d0ccc8;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greensoft:#e7f4ec;--greendeep:#0b3d1f}
+   Green bands break up the white (user 12-02). Light only. Short captions. Phones get cropped figures (.desk/.mob). */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#787168;--rule:#d0ccc8;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greensoft:#e7f4ec;--greendeep:#0b3d1f;--bar1:#cfc9c1;--bar2:#8f887f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 a:hover{color:var(--red)}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(32px,5vw,64px);border-bottom:1px solid var(--rule)}
+section{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+section.band{background:var(--greensoft);border-bottom:0}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.01em;margin:40px 0 14px;font-weight:600;text-align:center}
 h1 .ss{color:var(--green)}
 h2{font-size:30px;line-height:1.15;margin:0 0 18px;font-weight:600;color:var(--greendeep)}
 h2::before{content:"";display:block;width:40px;height:3px;background:var(--green);margin-bottom:12px}
-h3{font-size:22px;font-weight:600;margin:16px 0 4px}
+h3{font-size:22px;font-weight:600;margin:0 0 4px}
 .authors{font-size:20px;margin:0;text-align:center}
 .authors a{text-decoration:none}.authors a:hover{text-decoration:underline}
 .aff{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin:10px 0 18px;color:var(--mute);font-size:17px}
@@ -36,52 +37,61 @@ h3{font-size:22px;font-weight:600;margin:16px 0 4px}
 .btns a{border:1px solid var(--green);color:var(--green);padding:5px 16px;text-decoration:none;font-size:17px}
 .btns a:hover{background:var(--green);color:var(--bg)}
 video,img.fig{display:block;width:100%;background:var(--soft)}
+a.zoom{display:block;cursor:zoom-in}
 .hero video{aspect-ratio:16/9}
 .tldr{max-width:860px;margin:22px auto 0;text-align:center;font-size:21px;line-height:1.4}
 .tldr b{color:var(--green)}
-.cap{margin:6px 0 0;font-size:16px;line-height:1.35}
+.cap{margin:5px 0 0;font-size:16px;line-height:1.3}
 .cap small{display:block;color:var(--mute);font-size:14px}
 .v{font-weight:600}.v.f{color:var(--red)}.v.p{color:var(--green)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
-.below{color:var(--mute);margin:14px 0 0;max-width:780px}
+.grid video{aspect-ratio:4/3;object-fit:cover}
 .refine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
 .refine .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .refine .ba video{border-bottom:3px solid var(--red)}.refine .ba video.ok{border-bottom-color:var(--green)}
 .explorer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:30px}
-.picker button{display:grid;gap:4px;text-align:center;font:inherit;font-size:14px;line-height:1.2;background:none;border:1px solid var(--rule);padding:4px;cursor:pointer;color:var(--ink)}
+.picker button{display:grid;gap:4px;text-align:center;font:inherit;font-size:14px;line-height:1.2;background:#fff;border:1px solid var(--rule);padding:4px;cursor:pointer;color:var(--ink)}
 .picker button img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
 .picker button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
 .card{border-top:3px solid var(--green);padding-top:10px}
 .card h3{font-size:24px;margin:0}
 .card .cls{color:var(--mute);font-size:16px;margin:0 0 10px}
-.verdict{display:inline-block;background:var(--greensoft);color:var(--green);font-weight:600;font-size:15px;padding:1px 8px;margin-bottom:10px}
+.verdict{display:inline-block;background:var(--greensoft);color:var(--green);font-weight:600;font-size:15px;padding:1px 8px}
+.fams{font-size:15px;color:var(--mute);margin:4px 0 10px}
 table{border-collapse:collapse;width:100%;font-size:16px}
-td,th{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+td{padding:4px 0;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
 td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.mats{margin-top:12px;font-size:15px}
-table.mats td{text-align:right}table.mats td:first-child{text-align:left}
-.tests{margin-top:14px;font-size:15px;columns:2;column-gap:16px}
-.tests div{break-inside:avoid;padding:1px 0}
-.tests i{font-style:normal;color:var(--green);margin-right:6px}
-.app + .app{margin-top:44px}
-.app > p{max-width:780px;margin:6px 0 16px}
-.app > h3:first-child{margin-top:0}
+.app + .app{margin-top:48px}
+.app > p{max-width:780px;margin:4px 0 16px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
-.res{margin-top:14px;font-size:16px}
-.res th{font-weight:600;border-bottom:1px solid var(--ink);vertical-align:bottom}
-.res th:not(:first-child),.res td:not(:first-child){text-align:right;padding-left:12px}
-.res tr.ours td{color:var(--green);font-weight:600}
-.scroll{overflow-x:auto}
+.stack{display:grid;gap:22px}
+/* bar charts: three series, greys for baselines, green for ours */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:26px}
+.chart h4{font-size:18px;font-weight:600;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:22px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.task{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 10px;align-items:center;margin-bottom:10px;font-size:15px}
+.task .lbl{line-height:1.2}
+.bars{display:grid;gap:2px}
+.bar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar span{display:block;height:11px;border-radius:0 4px 4px 0;min-width:2px}
+.bar.o{color:var(--ink);font-weight:600}
 pre{overflow-x:auto;background:var(--greensoft);border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
 footer{padding-block:28px;color:var(--mute);font-size:15px}
-@media(max-width:900px){.explorer{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.refine{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.tests{columns:1}}
+.mob{display:none}
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hscroll img{width:760px;max-width:none}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 14px}
+@media(max-width:900px){.explorer{grid-template-columns:minmax(0,1fr)}.refine{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.desk{display:none}.mob{display:block}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.grid .cap{font-size:14px}.grid .cap small{font-size:13px}
+ h2{font-size:26px}.tldr{font-size:18px}}
 </style>
 </head><body>
 
 <header class="wrap">
-  <h1><span class="ss">SimSure</span>: Towards Behavior Guarantees for Interactive 3D Assets</h1>
+  <h1>Sim<span class="ss">Sure</span>: Towards Behavior Guarantees for Interactive 3D Assets</h1>
   <p class="authors"><a href="https://sjauhri.github.io/">Snehal Jauhri</a> · <a href="https://niessnerlab.org/members/katharina_schmid/profile.html">Katharina Schmid</a> · <a href="https://niessnerlab.org/members/matthias_niessner/profile.html">Matthias Nießner</a> · <a href="https://www.3dunderstanding.org/team.html">Angela Dai</a></p>
   <div class="aff">
     <a href="https://www.tum.de/"><img src="img/tum_logo.svg" alt="">Technical University of Munich</a>
@@ -93,15 +103,19 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   <p class="tldr"><b>TL;DR</b>&ensp;Test and refine 3D assets in simulation against a behavior specification ⇢ SimSure-100K dataset ⇢ image to simulatable 3D and robot task generation &amp; learning</p>
 </div>
 
-<section id="tests"><div class="wrap">
-  <h2>Large 3D dataset assets fail SimSure simulatability tests</h2>
+<section id="tests" style="margin-top:36px;border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>SimSure simulatability tests</h2>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="method"><div class="wrap">
+<section id="method" class="band"><div class="wrap">
   <h2>Classify, test, refine</h2>
-  <img class="fig" src="img/spec_classify_test.jpg" alt="SimSure specification: classes and the tests each class must pass">
-  <p class="below">A vision-language model assigns each asset a specification class. The class decides which tests apply. Each failed test triggers a targeted refinement, and the asset is tested again.</p>
+  <a class="zoom desk" href="img/spec_classify_test.jpg" target="_blank"><img class="fig" src="img/spec_classify_test.jpg" alt="SimSure specification: classes and the tests each class must pass"></a>
+  <div class="mob">
+    <a class="zoom" href="img/spec_m_classify.jpg" target="_blank"><img class="fig" src="img/spec_m_classify.jpg" alt="Step 1: classify each asset"></a>
+    <div class="hscroll" style="margin-top:14px"><a class="zoom" href="img/spec_m_tests.jpg" target="_blank"><img class="fig" src="img/spec_m_tests.jpg" alt="Step 2: tests per class"></a></div>
+    <p class="hint">Swipe or tap to zoom.</p>
+  </div>
 </div></section>
 
 <section id="refine"><div class="wrap">
@@ -111,7 +125,12 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 
 <section id="dataset"><div class="wrap">
   <h2>SimSure-100K</h2>
-  <img class="fig" src="img/dataset_overview_hi.jpg" alt="SimSure-100K overview">
+  <a class="zoom desk" href="img/dataset_overview_hi.jpg" target="_blank"><img class="fig" src="img/dataset_overview_hi.jpg" alt="SimSure-100K overview"></a>
+  <div class="mob">
+    <div class="hscroll"><a class="zoom" href="img/ds_m_table.jpg" target="_blank"><img class="fig" src="img/ds_m_table.jpg" alt="Source datasets and pass rates"></a></div>
+    <p class="hint">Swipe or tap to zoom.</p>
+    <a class="zoom" href="img/ds_m_examples.jpg" target="_blank"><img class="fig" src="img/ds_m_examples.jpg" alt="Tested examples"></a>
+  </div>
   <div class="picker" id="picker"></div>
   <div class="explorer">
     <video id="exVid" autoplay muted loop playsinline></video>
@@ -119,41 +138,36 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
   </div>
 </div></section>
 
-<section id="apps"><div class="wrap">
+<section id="apps" class="band"><div class="wrap">
   <h2>What verified assets enable</h2>
 
   <div class="app">
     <h3>Image to simulatable 3D</h3>
-    <p>Trained on SimSure-100K, our model generates an articulated asset ready for simulation from a single image: parts, joints, per-part masses and materials, and colliders. From an image alone, it predicts every joint correctly on 19% of held-out objects, against 8% for the best baseline. With its own colliders and joints, 117 of its outputs pass our tests, against at most 50 for the baselines.</p>
+    <p>One image in, a simulation-ready articulated asset out. Trained on SimSure-100K, our model gets every joint right 2.4× as often as the best baseline.</p>
     <video src="media/app_gen.mp4" autoplay muted loop playsinline></video>
   </div>
 
   <div class="app">
     <h3>Robot task generation</h3>
-    <p>Task generators usually pick objects by category, so a fridge door too stiff to pull or a jar wider than the gripper only shows up when the robot fails. We pick objects by their interaction profile instead: force to open within what the arm can pull, width within the gripper's jaw, mass within the payload.</p>
+    <p>Pick objects by interaction profile, not category, so every task fits the robot.</p>
     <div class="four">
-      <div><video src="media/tg_fridge_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">✕ 270 N &gt; 119 N</span><small>Fridge picked by category: too stiff for the RBY1</small></p></div>
-      <div><video src="media/tg_fridge_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">✓ 50 N ≤ 119 N</span><small>Fridge picked by interaction profile</small></p></div>
-      <div><video src="media/tg_vase_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">✕ 9.1 kg &gt; 6 kg</span><small>Vase picked by category: above the Franka's payload</small></p></div>
-      <div><video src="media/tg_vase_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">✓ 3.6 kg ≤ 6 kg</span><small>Vase picked by interaction profile</small></p></div>
+      <div><video src="media/tg_fridge_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">By category</span><small>needs 270 N, robot pulls 119 N</small></p></div>
+      <div><video src="media/tg_fridge_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">By profile</span><small>needs 50 N</small></p></div>
+      <div><video src="media/tg_vase_fail.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v f">By category</span><small>9.1 kg, payload 6 kg</small></p></div>
+      <div><video src="media/tg_vase_ok.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v p">By profile</span><small>3.6 kg</small></p></div>
     </div>
   </div>
 
   <div class="app">
     <h3>Policy learning</h3>
-    <p>With the same budget of 300 objects × 20 expert tries per task, picking SimSure-100K objects by interaction profile yields more feasible tasks, more demonstrations and better policies on every task.</p>
-    <div class="grid">
-      <div><video src="media/pol_pick.mp4" autoplay muted loop playsinline></video><p class="cap">Tabletop pick and place<small>Franka</small></p></div>
-      <div><video src="media/pol_open.mp4" autoplay muted loop playsinline></video><p class="cap">Tabletop opening<small>Franka</small></p></div>
-      <div><video src="media/pol_rby1.mp4" autoplay muted loop playsinline></video><p class="cap">Mobile opening<small>RBY1</small></p></div>
+    <p>Same budget per task. Picking by interaction profile doubles policy success on every task.</p>
+    <div class="stack">
+      <div><video src="media/pol_pick.mp4" autoplay muted loop playsinline></video><p class="cap">Pick and place · Franka</p></div>
+      <div><video src="media/pol_open.mp4" autoplay muted loop playsinline></video><p class="cap">Opening · Franka</p></div>
+      <div><video src="media/pol_rby1.mp4" autoplay muted loop playsinline></video><p class="cap">Mobile opening · RBY1</p></div>
     </div>
-    <div class="scroll"><table class="res">
-      <tr><th>Assets · sampling</th><th>Pick &amp; place<br>feasible / task</th><th>Open (Franka)<br>feasible / task</th><th>Mobile open (RBY1)<br>feasible / task</th></tr>
-      <tr><td>UniPhys-40K · category</td><td>52% / 23%</td><td>7% / 3%</td><td>38% / 5%</td></tr>
-      <tr><td>SimSure-100K · category</td><td>79% / 23%</td><td>39% / 9%</td><td>55% / 4%</td></tr>
-      <tr class="ours"><td>SimSure-100K · interaction profile</td><td>95% / 45%</td><td>64% / 18%</td><td>99% / 11%</td></tr>
-    </table></div>
-    <p class="cap"><small>Videos: learned-policy rollouts, successes on top, failures below. Feasible: share of tasks the robot can physically do. Task: success rate of the learned policy on 30 held-out objects.</small></p>
+    <div class="legend" id="legend"></div>
+    <div class="charts" id="charts"></div>
   </div>
 </div></section>
 
@@ -174,46 +188,53 @@ footer{padding-block:28px;color:var(--mute);font-size:15px}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 
-// test clips: supp_video/spec/labels.json (curated by the user 12-02; final Blender renders requested from suppl-video)
+// tests: supp_video web/spec/render/clips (final Blender renders 12-02)
 const CL=[
- {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"Door falls fully open by itself (90°)"},
- {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"Drawer does not open, even at 3,566 N (16× its 223 N reference force)"},
- {f:"p_a8_fridge_e8d1c6",v:"pass",t:"Opens sufficiently",c:"Opens fully at 42 N, stays upright"},
- {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"Does not come to rest: falls over (92°)"},
- {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"Tips over at 3.1° (needs 10°)"},
- {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"Holds up to 22° before tipping"},
- {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"A 5 cm lemon weighing 23.4 kg"},
- {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"41 cm tall, 12.7 kg; the door opens 88% at 3.8 N"},
- {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"Lid's declared opening goes into the body"}];
-document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'✓ Passes':'✕ Fails'}</span> · ${esc(c.t)}<small>${esc(c.c)}</small></p></div>`).join('');
+ {f:"f_a3_oven_96adb5",v:"fail",t:"No auto-opening",c:"door falls open"},
+ {f:"f_a8_chest_afe184",v:"fail",t:"Opens sufficiently",c:"stuck even at 3,566 N"},
+ {f:"p_a8_fridge_e8d1c6",v:"pass",t:"Opens sufficiently",c:"opens at 42 N"},
+ {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settles",c:"falls over"},
+ {f:"f_g6_chair_UP33544",v:"fail",t:"Resists tipping",c:"tips at 3°"},
+ {f:"p_g6_armchair_UP12347",v:"pass",t:"Resists tipping",c:"holds 22°"},
+ {f:"f_m_lemon",v:"fail",t:"Plausible mass",c:"5 cm lemon, 23 kg"},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Plausible mass",c:"12.7 kg, opens at 3.8 N"},
+ {f:"f_s1_coffee_D00155",v:"fail",t:"Correct direction",c:"lid opens into the body"}];
+document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passes':'Fails'}</span> · ${esc(c.t)}<small>${esc(c.c)}</small></p></div>`).join('');
 
 // refinements: before and after side by side
 const PAIRS=[
- {k:"display",fail:"Slides down by itself",fix:"joint friction"},
+ {k:"display",fail:"Slides down",fix:"joint friction"},
  {k:"drone",fail:"Falls upside down",fix:"rest pose"},
- {k:"coffee",fail:"Lid is blocked",fix:"joint range"},
+ {k:"coffee",fail:"Lid blocked",fix:"joint range"},
  {k:"laptop",fail:"No lid hinge",fix:"authored joint"}];
-document.getElementById('pairs').innerHTML=PAIRS.map(p=>`<div><div class="ba"><video src="media/${p.k}_before.mp4" autoplay muted loop playsinline></video><video class="ok" src="media/${p.k}_after.mp4" autoplay muted loop playsinline></video></div><p class="cap"><span class="v f">✕ ${esc(p.fail)}</span> → <span class="v p">+ ${esc(p.fix)} ✓</span></p></div>`).join('');
+document.getElementById('pairs').innerHTML=PAIRS.map(p=>`<div><div class="ba"><video src="media/${p.k}_before.mp4" autoplay muted loop playsinline></video><video class="ok" src="media/${p.k}_after.mp4" autoplay muted loop playsinline></video></div><p class="cap"><span class="v f">${esc(p.fail)}</span> → <span class="v p">+ ${esc(p.fix)}</span></p></div>`).join('');
 
 // explorer. data/assets.json: built by simsure-website/tools/build_assets.py from dataset-export's hero_assets.json
 const pk=document.getElementById('picker'),card=document.getElementById('card'),vid=document.getElementById('exVid');
-// tests and the classes they apply to: paper Fig. 3 (spec_figure_v13.py ROWS, variant e)
-const TESTS=[["Colliders maintain shape","core"],["No paper-thin or stray colliders","core"],["No collider overlap at rest","core"],["Settles","floor"],["Stays upright, resists tipping","standing"],["Plausible friction with floor","floor"],["Plausible metric size","core"],["Plausible mass","core"],["Authored joints are plausible","artic"],["Joints move in correct direction","artic"],["No floating parts","artic"],["No auto-opening","artic_not_unposed"],["Full range, no jams","artic"],["Independent joint movement","artic"],["Opens sufficiently","artic"],["Stable simulation","core"]];
+// tests, the classes they apply to and their family: paper Fig. 3 (spec_figure_v13.py ROWS, variant e)
+const TESTS=[["core","C"],["core","C"],["core","C"],["floor","C"],["standing","C"],["floor","C"],["core","S"],["core","S"],["artic","A"],["artic","A"],["artic","A"],["artic_not_unposed","A"],["artic","A"],["artic","A"],["artic","A"],["core","N"]];
+const FAM={C:"Contact and rest",S:"Scale and mass",A:"Articulation",N:"Numerical stability"};
 function applies(rule,cls){const art=cls.startsWith('Articulated'),g=cls.includes('standing')?'S':cls.includes('unposed')?'U':'M';
  return rule==='core'||(rule==='floor'&&g!=='M')||(rule==='standing'&&g==='S')||(rule==='artic'&&art)||(rule==='artic_not_unposed'&&art&&g!=='U');}
 let AS=[];
 function show(i){const a=AS[i];vid.src=`media/${a.hid}.mp4`;
- const t=TESTS.filter(x=>applies(x[1],a.cls)).map(x=>x[0]);
+ const t=TESTS.filter(x=>applies(x[0],a.cls)),fams=[...new Set(t.map(x=>x[1]))].map(k=>FAM[k]);
  const row=(k,v)=>v==null?'':`<tr><td>${k}</td><td>${esc(v)}</td></tr>`;
- card.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)} · from ${esc(a.source)}</p><span class="verdict">Verified · ${t.length}/${t.length} tests pass</span>
- <table>${row('Mass',a.mass+' kg')}${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${a.joints==='none'?row('Parts',a.parts):row('Parts · verified joints',a.parts+' · '+a.joints)}${row('Opening travel',a.travel)}${row('Opens with',a.force==null?null:a.force+' N')}${row('Interaction height',a.height==null?null:a.height.toFixed(2)+' m')}${row('Tips at',a.tip==null?null:a.tip+'°')}</table>
- ${(a.materials||[]).length?`<table class="mats"><tr><td><b>Material</b></td><td><b>Parts</b></td><td><b>Mass</b></td><td><b>μ</b></td></tr>${a.materials.map(m=>`<tr><td>${esc(m.m)}</td><td>${m.parts}</td><td>${m.mass} kg</td><td>${m.mu.join('–')}</td></tr>`).join('')}</table>`:''}
- <div class="tests">${t.map(x=>`<div><i>●</i>${x}</div>`).join('')}</div>`;
+ card.innerHTML=`<h3>${esc(cap(a.name))}</h3><p class="cls">${esc(a.cls)} · ${esc(a.source)}</p><span class="verdict">${t.length}/${t.length} tests pass</span><p class="fams">${fams.join(' · ')}</p>
+ <table>${row('Mass',a.mass+' kg')}${row('Size',a.extent.map(x=>x.toFixed(2)).join(' × ')+' m')}${a.joints==='none'?row('Parts',a.parts):row('Verified joints',a.joints)}${row('Opens with',a.force==null?null:a.force+' N')}${row('Tips at',a.tip==null?null:a.tip+'°')}</table>`;
  pk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));}
 pk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 fetch('data/assets.json').then(r=>r.json()).then(d=>{AS=d.filter(a=>a.clip);
  pk.innerHTML=AS.map((a,i)=>`<button data-i="${i}" aria-pressed="false"><img src="img/${a.hid}_t.jpg" alt="">${esc(cap(a.name))}</button>`).join('');
  if(AS.length)show(0);}).catch(()=>{card.textContent='Asset data could not be loaded.';});
+
+// policy bar charts: paper Table 4 (tab:taskgen)
+const SER=[["UniPhys-40K, by category","var(--bar1)"],["SimSure-100K, by category","var(--bar2)"],["SimSure-100K, by interaction profile (ours)","var(--green)"]];
+const TASKS=["Pick and place","Opening, Franka","Mobile opening, RBY1"];
+const DATA={"Feasible tasks (%)":[[52,79,95],[7,39,64],[38,55,99]],"Policy success (%)":[[23,23,45],[3,9,18],[5,4,11]]};
+document.getElementById('legend').innerHTML=SER.map(s=>`<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join('');
+document.getElementById('charts').innerHTML=Object.entries(DATA).map(([title,rows])=>{const mx=Math.max(...rows.flat());
+ return `<div class="chart"><h4>${title}</h4>${rows.map((r,ti)=>`<div class="task"><div class="lbl">${TASKS[ti]}</div><div class="bars">${r.map((v,si)=>`<div class="bar${si===2?' o':''}" title="${SER[si][0]}: ${v}%"><span style="width:${v/mx*85}%;background:${SER[si][1]}"></span>${v}</div>`).join('')}</div></div>`).join('')}</div>`;}).join('');
 }
 </script>
 </body></html>

@@ -1,770 +1,770 @@
 [
-{
-"hid": "H02",
-"name": "microwave",
-"source": "GRScenes",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 8.74,
-"extent": [
-0.39,
-0.51,
-0.32
-],
-"parts": 4,
-"joints": "3 revolute",
-"travel": "90°",
-"force": 8.2,
-"height": 0.28,
-"tip": 30,
-"materials": [
-{
-"m": "plastic",
-"parts": 4,
-"mass": 8.74,
-"mu": [
-0.6
-],
-"rho": [
-1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H04",
-"name": "Fiat Panda 1984",
-"source": "PhysXVerse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 309.25,
-"extent": [
-1.45,
-3.36,
-1.44
-],
-"parts": 9,
-"joints": "6 revolute",
-"travel": "108°",
-"force": 72.5,
-"height": 0.92,
-"tip": 50,
-"materials": [
-{
-"m": "steel",
-"parts": 8,
-"mass": 306.95,
-"mu": [
-0.6
-],
-"rho": [
-1100.0,
-7800.0
-]
-},
-{
-"m": "plastic",
-"parts": 1,
-"mass": 2.3,
-"mu": [
-0.5
-],
-"rho": [
-1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H06",
-"name": "oven",
-"source": "Artiverse",
-"cls": "Articulated, mounted",
-"tier": "verified_articulated",
-"mass": 125.7,
-"extent": [
-0.7,
-0.74,
-0.85
-],
-"parts": 9,
-"joints": "2 prismatic, 1 revolute",
-"travel": "0.57 m",
-"force": null,
-"height": 0.7,
-"tip": null,
-"materials": [
-{
-"m": "steel",
-"parts": 9,
-"mass": 125.7,
-"mu": [
-0.6
-],
-"rho": [
-7658.04,
-7779.3,
-7850.0,
-7941.12
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H07",
-"name": "locker",
-"source": "Artiverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 377.96,
-"extent": [
-0.85,
-0.66,
-1.8
-],
-"parts": 25,
-"joints": "6 revolute",
-"travel": "90°",
-"force": 80.5,
-"height": 0.47,
-"tip": 12,
-"materials": [
-{
-"m": "steel",
-"parts": 25,
-"mass": 377.96,
-"mu": [
-0.6
-],
-"rho": [
-7483.92,
-7710.61,
-7925.68,
-8439.72,
-8849.56
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H08",
-"name": "stand mixer",
-"source": "PhysX-Mobility",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 7.89,
-"extent": [
-0.24,
-0.37,
-0.45
-],
-"parts": 8,
-"joints": "5 revolute",
-"travel": "46°",
-"force": null,
-"height": 0.42,
-"tip": 18,
-"materials": [
-{
-"m": "steel",
-"parts": 1,
-"mass": 2.55,
-"mu": [
-0.6
-],
-"rho": [
-7800.0
-]
-},
-{
-"m": "aluminium",
-"parts": 1,
-"mass": 2.51,
-"mu": [
-0.6
-],
-"rho": [
-2700.0
-]
-},
-{
-"m": "stainless steel",
-"parts": 1,
-"mass": 2.33,
-"mu": [
-0.55
-],
-"rho": [
-8000.0
-]
-},
-{
-"m": "plastic",
-"parts": 2,
-"mass": 0.33,
-"mu": [
-0.5
-],
-"rho": [
-1100.0,
-1200.0
-]
-},
-{
-"m": "rubber",
-"parts": 3,
-"mass": 0.17,
-"mu": [
-1.2
-],
-"rho": [
-1500.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H09",
-"name": "Espresso Coffee Machine",
-"source": "UniPhys-40K",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 4.8,
-"extent": [
-0.29,
-0.21,
-0.32
-],
-"parts": 23,
-"joints": "3 prismatic, 1 revolute",
-"travel": "90°",
-"force": 0.8,
-"height": 0.14,
-"tip": 21,
-"materials": [
-{
-"m": "plastic",
-"parts": 11,
-"mass": 3.1,
-"mu": [
-0.45,
-0.5,
-0.52,
-0.55,
-0.6
-],
-"rho": [
-900.0,
-1050.0
-]
-},
-{
-"m": "stainless steel",
-"parts": 4,
-"mass": 1.65,
-"mu": [
-0.4,
-0.45,
-0.5
-],
-"rho": [
-7950.0
-]
-},
-{
-"m": "steel",
-"parts": 2,
-"mass": 0.02,
-"mu": [
-0.4
-],
-"rho": [
-7850.0
-]
-},
-{
-"m": "rubber",
-"parts": 4,
-"mass": 0.01,
-"mu": [
-0.7
-],
-"rho": [
-1000.0
-]
-},
-{
-"m": "acrylic",
-"parts": 2,
-"mass": 0.0,
-"mu": [
-0.4
-],
-"rho": [
-1180.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H10",
-"name": "Wardrobe with Side Workstation",
-"source": "UniPhys-40K",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 95.0,
-"extent": [
-0.64,
-2.1,
-2.0
-],
-"parts": 32,
-"joints": "3 prismatic, 2 revolute",
-"travel": "0.31 m",
-"force": 49.2,
-"height": 0.02,
-"tip": 17,
-"materials": [
-{
-"m": "MDF",
-"parts": 32,
-"mass": 94.55,
-"mu": [
-0.36,
-0.38,
-0.4,
-0.42,
-0.43,
-0.44,
-0.45,
-0.46,
-0.47,
-0.48,
-0.5
-],
-"rho": [
-740.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H11",
-"name": "Office corner desk with drawer pedestal and raised shelving",
-"source": "Objaverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 103.36,
-"extent": [
-2.01,
-1.55,
-1.4
-],
-"parts": 14,
-"joints": "3 prismatic",
-"travel": "0.30 m",
-"force": 119.0,
-"height": 0.29,
-"tip": 36,
-"materials": [
-{
-"m": "wood panel",
-"parts": 14,
-"mass": 103.36,
-"mu": [
-1.0
-],
-"rho": [
-650.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H12",
-"name": "jeep",
-"source": "Objaverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 445.66,
-"extent": [
-1.6,
-3.87,
-1.8
-],
-"parts": 21,
-"joints": "3 revolute",
-"travel": "360°",
-"force": 20.3,
-"height": 0.43,
-"tip": 42,
-"materials": [
-{
-"m": "steel",
-"parts": 21,
-"mass": 445.66,
-"mu": [
-1.0
-],
-"rho": [
-7850.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H13",
-"name": "Safe",
-"source": "PhysX-Mobility",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 59.92,
-"extent": [
-0.49,
-0.86,
-0.6
-],
-"parts": 4,
-"joints": "3 revolute",
-"travel": "104°",
-"force": 40.2,
-"height": 0.36,
-"tip": 29,
-"materials": [
-{
-"m": "steel",
-"parts": 4,
-"mass": 59.92,
-"mu": [
-0.6
-],
-"rho": [
-7850.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H14",
-"name": "armoire",
-"source": "Artiverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 141.02,
-"extent": [
-1.85,
-0.51,
-1.81
-],
-"parts": 12,
-"joints": "3 revolute",
-"travel": "90°",
-"force": 16.7,
-"height": 1.18,
-"tip": 14,
-"materials": [
-{
-"m": "wood panel",
-"parts": 9,
-"mass": 134.57,
-"mu": [
-0.9
-],
-"rho": [
-393.41,
-650.0,
-690.62
-]
-},
-{
-"m": "aluminium",
-"parts": 3,
-"mass": 6.44,
-"mu": [
-0.6
-],
-"rho": [
-2906.99
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H15",
-"name": "Grand Piano",
-"source": "UniPhys-40K",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 310.0,
-"extent": [
-1.4,
-1.92,
-1.0
-],
-"parts": 27,
-"joints": "2 revolute",
-"travel": "30°",
-"force": 10.6,
-"height": 0.03,
-"tip": 37,
-"materials": [
-{
-"m": "solid wood",
-"parts": 18,
-"mass": 305.37,
-"mu": [
-0.9
-],
-"rho": [
-620.0,
-670.0
-]
-},
-{
-"m": "softwood",
-"parts": 1,
-"mass": 2.52,
-"mu": [
-0.9
-],
-"rho": [
-400.0
-]
-},
-{
-"m": "steel",
-"parts": 3,
-"mass": 1.98,
-"mu": [
-0.6
-],
-"rho": [
-8400.0
-]
-},
-{
-"m": "fabric",
-"parts": 2,
-"mass": 0.07,
-"mu": [
-0.8
-],
-"rho": [
-120.0
-]
-},
-{
-"m": "plastic",
-"parts": 3,
-"mass": 0.06,
-"mu": [
-0.5
-],
-"rho": [
-1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "H16",
-"name": "cash register",
-"source": "Objaverse",
-"cls": "Articulated, standing",
-"tier": "verified_articulated",
-"mass": 4.56,
-"extent": [
-0.45,
-0.43,
-0.45
-],
-"parts": 11,
-"joints": "1 prismatic",
-"travel": "0.09 m",
-"force": 10.4,
-"height": 0.06,
-"tip": 36,
-"materials": [
-{
-"m": "plastic",
-"parts": 11,
-"mass": 4.56,
-"mu": [
-1.0
-],
-"rho": [
-1050.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "R01",
-"name": "Brass barrel",
-"source": "PhysXVerse",
-"cls": "Rigid, standing",
-"tier": "verified_rigid",
-"mass": 58.24,
-"extent": [
-0.38,
-0.47,
-0.5
-],
-"parts": 3,
-"joints": "none",
-"travel": null,
-"force": null,
-"height": null,
-"tip": 27,
-"materials": [
-{
-"m": "steel",
-"parts": 3,
-"mass": 58.24,
-"mu": [
-0.6
-],
-"rho": [
-8730.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "R02",
-"name": "Cup with saucer",
-"source": "PhysXVerse",
-"cls": "Rigid, standing",
-"tier": "verified_rigid",
-"mass": 1.4,
-"extent": [
-0.16,
-0.16,
-0.08
-],
-"parts": 3,
-"joints": "none",
-"travel": null,
-"force": null,
-"height": null,
-"tip": 44,
-"materials": [
-{
-"m": "ceramic",
-"parts": 3,
-"mass": 1.4,
-"mu": [
-0.5
-],
-"rho": [
-2400.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "R03",
-"name": "Viking axe",
-"source": "PhysXVerse",
-"cls": "Rigid, unposed",
-"tier": "verified_rigid",
-"mass": 7.32,
-"extent": [
-0.08,
-0.35,
-0.7
-],
-"parts": 5,
-"joints": "none",
-"travel": null,
-"force": null,
-"height": null,
-"tip": 79,
-"materials": [
-{
-"m": "steel",
-"parts": 3,
-"mass": 5.12,
-"mu": [
-0.6
-],
-"rho": [
-7850.0
-]
-},
-{
-"m": "fabric",
-"parts": 2,
-"mass": 2.2,
-"mu": [
-0.8
-],
-"rho": [
-750.0,
-950.0
-]
-}
-],
-"clip": true
-},
-{
-"hid": "R04",
-"name": "Lantern",
-"source": "PhysXVerse",
-"cls": "Rigid, mounted",
-"tier": "verified_rigid",
-"mass": 8.63,
-"extent": [
-0.15,
-0.25,
-0.4
-],
-"parts": 3,
-"joints": "none",
-"travel": null,
-"force": null,
-"height": null,
-"tip": null,
-"materials": [
-{
-"m": "steel",
-"parts": 2,
-"mass": 7.47,
-"mu": [
-0.6
-],
-"rho": [
-7200.0,
-7800.0
-]
-},
-{
-"m": "glass",
-"parts": 1,
-"mass": 1.16,
-"mu": [
-0.4
-],
-"rho": [
-2500.0
-]
-}
-],
-"clip": true
-}
+ {
+  "hid": "H02",
+  "name": "microwave",
+  "source": "GRScenes",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 8.74,
+  "extent": [
+   0.39,
+   0.51,
+   0.32
+  ],
+  "parts": 4,
+  "joints": "3 revolute",
+  "travel": "90\u00b0",
+  "force": 8.2,
+  "height": 0.28,
+  "tip": 30,
+  "materials": [
+   {
+    "m": "plastic",
+    "parts": 4,
+    "mass": 8.74,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     1050.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H04",
+  "name": "Fiat Panda 1984",
+  "source": "PhysXVerse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 309.25,
+  "extent": [
+   1.45,
+   3.36,
+   1.44
+  ],
+  "parts": 9,
+  "joints": "6 revolute",
+  "travel": "108\u00b0",
+  "force": 72.5,
+  "height": 0.92,
+  "tip": 50,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 8,
+    "mass": 306.95,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     1100.0,
+     7800.0
+    ]
+   },
+   {
+    "m": "plastic",
+    "parts": 1,
+    "mass": 2.3,
+    "mu": [
+     0.5
+    ],
+    "rho": [
+     1050.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H06",
+  "name": "oven",
+  "source": "Artiverse",
+  "cls": "Articulated, mounted",
+  "tier": "verified_articulated",
+  "mass": 125.7,
+  "extent": [
+   0.7,
+   0.74,
+   0.85
+  ],
+  "parts": 9,
+  "joints": "2 prismatic, 1 revolute",
+  "travel": "0.57 m",
+  "force": null,
+  "height": 0.7,
+  "tip": null,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 9,
+    "mass": 125.7,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7658.04,
+     7779.3,
+     7850.0,
+     7941.12
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H07",
+  "name": "locker",
+  "source": "Artiverse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 377.96,
+  "extent": [
+   0.85,
+   0.66,
+   1.8
+  ],
+  "parts": 25,
+  "joints": "6 revolute",
+  "travel": "90\u00b0",
+  "force": 80.5,
+  "height": 0.47,
+  "tip": 12,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 25,
+    "mass": 377.96,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7483.92,
+     7710.61,
+     7925.68,
+     8439.72,
+     8849.56
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H08",
+  "name": "stand mixer",
+  "source": "PhysX-Mobility",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 7.89,
+  "extent": [
+   0.24,
+   0.37,
+   0.45
+  ],
+  "parts": 8,
+  "joints": "5 revolute",
+  "travel": "46\u00b0",
+  "force": null,
+  "height": 0.42,
+  "tip": 18,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 1,
+    "mass": 2.55,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7800.0
+    ]
+   },
+   {
+    "m": "aluminium",
+    "parts": 1,
+    "mass": 2.51,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     2700.0
+    ]
+   },
+   {
+    "m": "stainless steel",
+    "parts": 1,
+    "mass": 2.33,
+    "mu": [
+     0.55
+    ],
+    "rho": [
+     8000.0
+    ]
+   },
+   {
+    "m": "plastic",
+    "parts": 2,
+    "mass": 0.33,
+    "mu": [
+     0.5
+    ],
+    "rho": [
+     1100.0,
+     1200.0
+    ]
+   },
+   {
+    "m": "rubber",
+    "parts": 3,
+    "mass": 0.17,
+    "mu": [
+     1.2
+    ],
+    "rho": [
+     1500.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H09",
+  "name": "Espresso Coffee Machine",
+  "source": "UniPhys-40K",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 4.8,
+  "extent": [
+   0.29,
+   0.21,
+   0.32
+  ],
+  "parts": 23,
+  "joints": "3 prismatic, 1 revolute",
+  "travel": "90\u00b0",
+  "force": null,
+  "height": 0.14,
+  "tip": 21,
+  "materials": [
+   {
+    "m": "plastic",
+    "parts": 11,
+    "mass": 3.1,
+    "mu": [
+     0.45,
+     0.5,
+     0.52,
+     0.55,
+     0.6
+    ],
+    "rho": [
+     900.0,
+     1050.0
+    ]
+   },
+   {
+    "m": "stainless steel",
+    "parts": 4,
+    "mass": 1.65,
+    "mu": [
+     0.4,
+     0.45,
+     0.5
+    ],
+    "rho": [
+     7950.0
+    ]
+   },
+   {
+    "m": "steel",
+    "parts": 2,
+    "mass": 0.02,
+    "mu": [
+     0.4
+    ],
+    "rho": [
+     7850.0
+    ]
+   },
+   {
+    "m": "rubber",
+    "parts": 4,
+    "mass": 0.01,
+    "mu": [
+     0.7
+    ],
+    "rho": [
+     1000.0
+    ]
+   },
+   {
+    "m": "acrylic",
+    "parts": 2,
+    "mass": 0.0,
+    "mu": [
+     0.4
+    ],
+    "rho": [
+     1180.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H10",
+  "name": "Wardrobe with Side Workstation",
+  "source": "UniPhys-40K",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 95.0,
+  "extent": [
+   0.64,
+   2.1,
+   2.0
+  ],
+  "parts": 32,
+  "joints": "3 prismatic, 2 revolute",
+  "travel": "0.31 m",
+  "force": null,
+  "height": 0.02,
+  "tip": 17,
+  "materials": [
+   {
+    "m": "MDF",
+    "parts": 32,
+    "mass": 94.55,
+    "mu": [
+     0.36,
+     0.38,
+     0.4,
+     0.42,
+     0.43,
+     0.44,
+     0.45,
+     0.46,
+     0.47,
+     0.48,
+     0.5
+    ],
+    "rho": [
+     740.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H11",
+  "name": "Office corner desk with drawer pedestal and raised shelving",
+  "source": "Objaverse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 103.36,
+  "extent": [
+   2.01,
+   1.55,
+   1.4
+  ],
+  "parts": 14,
+  "joints": "3 prismatic",
+  "travel": "0.30 m",
+  "force": 119.0,
+  "height": 0.29,
+  "tip": 36,
+  "materials": [
+   {
+    "m": "wood panel",
+    "parts": 14,
+    "mass": 103.36,
+    "mu": [
+     1.0
+    ],
+    "rho": [
+     650.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H12",
+  "name": "jeep",
+  "source": "Objaverse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 445.66,
+  "extent": [
+   1.6,
+   3.87,
+   1.8
+  ],
+  "parts": 21,
+  "joints": "3 revolute",
+  "travel": "360\u00b0",
+  "force": null,
+  "height": 0.43,
+  "tip": 42,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 21,
+    "mass": 445.66,
+    "mu": [
+     1.0
+    ],
+    "rho": [
+     7850.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H13",
+  "name": "Safe",
+  "source": "PhysX-Mobility",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 59.92,
+  "extent": [
+   0.49,
+   0.86,
+   0.6
+  ],
+  "parts": 4,
+  "joints": "3 revolute",
+  "travel": "104\u00b0",
+  "force": null,
+  "height": 0.36,
+  "tip": 29,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 4,
+    "mass": 59.92,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7850.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H14",
+  "name": "armoire",
+  "source": "Artiverse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 141.02,
+  "extent": [
+   1.85,
+   0.51,
+   1.81
+  ],
+  "parts": 12,
+  "joints": "3 revolute",
+  "travel": "90\u00b0",
+  "force": 16.7,
+  "height": 1.18,
+  "tip": 14,
+  "materials": [
+   {
+    "m": "wood panel",
+    "parts": 9,
+    "mass": 134.57,
+    "mu": [
+     0.9
+    ],
+    "rho": [
+     393.41,
+     650.0,
+     690.62
+    ]
+   },
+   {
+    "m": "aluminium",
+    "parts": 3,
+    "mass": 6.44,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     2906.99
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H15",
+  "name": "Grand Piano",
+  "source": "UniPhys-40K",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 310.0,
+  "extent": [
+   1.4,
+   1.92,
+   1.0
+  ],
+  "parts": 27,
+  "joints": "2 revolute",
+  "travel": "30\u00b0",
+  "force": null,
+  "height": 0.03,
+  "tip": 37,
+  "materials": [
+   {
+    "m": "solid wood",
+    "parts": 18,
+    "mass": 305.37,
+    "mu": [
+     0.9
+    ],
+    "rho": [
+     620.0,
+     670.0
+    ]
+   },
+   {
+    "m": "softwood",
+    "parts": 1,
+    "mass": 2.52,
+    "mu": [
+     0.9
+    ],
+    "rho": [
+     400.0
+    ]
+   },
+   {
+    "m": "steel",
+    "parts": 3,
+    "mass": 1.98,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     8400.0
+    ]
+   },
+   {
+    "m": "fabric",
+    "parts": 2,
+    "mass": 0.07,
+    "mu": [
+     0.8
+    ],
+    "rho": [
+     120.0
+    ]
+   },
+   {
+    "m": "plastic",
+    "parts": 3,
+    "mass": 0.06,
+    "mu": [
+     0.5
+    ],
+    "rho": [
+     1050.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "H16",
+  "name": "cash register",
+  "source": "Objaverse",
+  "cls": "Articulated, standing",
+  "tier": "verified_articulated",
+  "mass": 4.56,
+  "extent": [
+   0.45,
+   0.43,
+   0.45
+  ],
+  "parts": 11,
+  "joints": "1 prismatic",
+  "travel": "0.09 m",
+  "force": 10.4,
+  "height": 0.06,
+  "tip": 36,
+  "materials": [
+   {
+    "m": "plastic",
+    "parts": 11,
+    "mass": 4.56,
+    "mu": [
+     1.0
+    ],
+    "rho": [
+     1050.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "R01",
+  "name": "Brass barrel",
+  "source": "PhysXVerse",
+  "cls": "Rigid, standing",
+  "tier": "verified_rigid",
+  "mass": 58.24,
+  "extent": [
+   0.38,
+   0.47,
+   0.5
+  ],
+  "parts": 3,
+  "joints": "none",
+  "travel": null,
+  "force": null,
+  "height": null,
+  "tip": 27,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 3,
+    "mass": 58.24,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     8730.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "R02",
+  "name": "Cup with saucer",
+  "source": "PhysXVerse",
+  "cls": "Rigid, standing",
+  "tier": "verified_rigid",
+  "mass": 1.4,
+  "extent": [
+   0.16,
+   0.16,
+   0.08
+  ],
+  "parts": 3,
+  "joints": "none",
+  "travel": null,
+  "force": null,
+  "height": null,
+  "tip": 44,
+  "materials": [
+   {
+    "m": "ceramic",
+    "parts": 3,
+    "mass": 1.4,
+    "mu": [
+     0.5
+    ],
+    "rho": [
+     2400.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "R03",
+  "name": "Viking axe",
+  "source": "PhysXVerse",
+  "cls": "Rigid, unposed",
+  "tier": "verified_rigid",
+  "mass": 7.32,
+  "extent": [
+   0.08,
+   0.35,
+   0.7
+  ],
+  "parts": 5,
+  "joints": "none",
+  "travel": null,
+  "force": null,
+  "height": null,
+  "tip": 79,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 3,
+    "mass": 5.12,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7850.0
+    ]
+   },
+   {
+    "m": "fabric",
+    "parts": 2,
+    "mass": 2.2,
+    "mu": [
+     0.8
+    ],
+    "rho": [
+     750.0,
+     950.0
+    ]
+   }
+  ],
+  "clip": true
+ },
+ {
+  "hid": "R04",
+  "name": "Lantern",
+  "source": "PhysXVerse",
+  "cls": "Rigid, mounted",
+  "tier": "verified_rigid",
+  "mass": 8.63,
+  "extent": [
+   0.15,
+   0.25,
+   0.4
+  ],
+  "parts": 3,
+  "joints": "none",
+  "travel": null,
+  "force": null,
+  "height": null,
+  "tip": null,
+  "materials": [
+   {
+    "m": "steel",
+    "parts": 2,
+    "mass": 7.47,
+    "mu": [
+     0.6
+    ],
+    "rho": [
+     7200.0,
+     7800.0
+    ]
+   },
+   {
+    "m": "glass",
+    "parts": 1,
+    "mass": 1.16,
+    "mu": [
+     0.4
+    ],
+    "rho": [
+     2500.0
+    ]
+   }
+  ],
+  "clip": true
+ }
 ]
