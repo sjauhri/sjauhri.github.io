@@ -92,7 +92,7 @@
   "parts": 9,
   "joints": "2 prismatic, 1 revolute",
   "travel": "0.57 m",
-  "force": null,
+  "force": 65.1,
   "height": 0.7,
   "tip": null,
   "materials": [
