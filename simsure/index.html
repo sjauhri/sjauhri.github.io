@@ -223,8 +223,8 @@ const CL=[
  {f:"f_g1_figurine_b8c40c",v:"fail",t:"Settling",c:"falls over"},
  {f:"f_g6_chair_UP33544",v:"fail",t:"Tipping",c:"tips at 3°"},
  {f:"p_g6_armchair_UP12347",v:"pass",t:"Tipping",c:"holds 22°"},
- {f:"f_m_lemon",v:"fail",t:"Mass plausibility",c:"5 cm lemon, 23 kg"},
- {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Force plausibility",c:"Opens at 3.8 N"},
+ {f:"f_m_lemon",v:"fail",t:"Mass plausibility",c:"5 cm lemon, 23.4 kg"},
+ {f:"p_a8_microwave_6cf4a2",v:"pass",t:"Force plausibility",c:"Opens at 6.75 N"},
  {f:"f_s1_coffee_D00155",v:"fail",t:"Joint direction",c:"lid opens into the body"}];
 document.getElementById('grid').innerHTML=CL.map(c=>`<div><video src="media/${c.f}.mp4" autoplay muted loop playsinline></video><p class="cap"><b>Test:</b> ${esc(c.t)}. <b>Verdict:</b> <span class="v ${c.v==='pass'?'p':'f'}">${c.v==='pass'?'Passed':'Failed'}</span><small>${esc(c.c)}</small></p></div>`).join('');
 
