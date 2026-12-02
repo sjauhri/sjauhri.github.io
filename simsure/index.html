@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* COLOUR white ground, black ink, warm greys; paper green #166534 = SimSure; blog red #8b1a2b = links, hovers, fails.
-   Green bands: tests, applications (user 12-02; refinements merged into Classify, test, refine). Light only. Short captions.
+   Green bands: tests, SimSure-100K, citation (user 12-02; refinements merged into Classify, test, refine). Light only. Short captions.
    Fig 2 and the test table of Fig 3 are HTML (sharp on phones); Fig 3 step 1 is an image. */
 :root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#787168;--rule:#d0ccc8;--soft:#f6f5f4;--red:#8b1a2b;--green:#166534;--greensoft:#e7f4ec;--greendeep:#0b3d1f;--bar1:#cfc9c1;--bar2:#8f887f;
  --c-contact:#2F6CA3;--c-mass:#7A4FA0;--c-artic:#B8741A;--c-num:#5B6B7F;--p-direct:#b9bec7;--p-col:#8dcfa0;--p-ref:#3d9b5f;--p-track:#eef1f5}
@@ -79,7 +79,7 @@ table.src thead .plegend{margin:2px 0 0;font-weight:400;font-size:14px}
 table.src tfoot td{border-top:2px solid var(--ink);border-bottom:0;padding:12px 0 4px;font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--green);line-height:1.15}
 table.src tfoot td.tl{color:var(--green);text-align:left}
 table.src tfoot td.tl span{font-weight:400;color:var(--mute)}
-table.src tfoot td{background:var(--greensoft)}
+table.src tfoot td{background:#fff}
 /* explorer */
 .explorer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:36px}
@@ -109,7 +109,7 @@ table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-
 .bar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .bar span{display:block;height:11px;border-radius:0 4px 4px 0;min-width:2px}
 .bar.o{color:var(--ink);font-weight:600}
-pre{overflow-x:auto;background:var(--soft);border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
+pre{overflow-x:auto;background:#fff;border-left:3px solid var(--green);padding:14px;font-size:14px;line-height:1.45}
 footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 @media(max-width:900px){.explorer,.spec{grid-template-columns:minmax(0,1fr)}.refine{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.grid .cap{font-size:14px}.grid .cap small{font-size:13px}
@@ -148,7 +148,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid 
   <div class="refine" id="pairs"></div>
 </div></section>
 
-<section id="dataset"><div class="wrap">
+<section id="dataset" class="band"><div class="wrap">
   <h2>SimSure-100K</h2>
   <table class="src" id="srctab"></table>
   <div class="picker" id="picker"></div>
@@ -158,7 +158,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid 
   </div>
 </div></section>
 
-<section id="apps" class="band"><div class="wrap">
+<section id="apps"><div class="wrap">
   <h2>What verified assets enable</h2>
 
   <div class="app">
@@ -191,7 +191,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;border-top:1px solid 
   </div>
 </div></section>
 
-<section id="cite"><div class="wrap">
+<section id="cite" class="band"><div class="wrap">
   <h2>Citation</h2>
 <pre>@article{jauhri2026simsure,
   title   = {SimSure: Towards Behavior Guarantees for Interactive 3D Assets},
