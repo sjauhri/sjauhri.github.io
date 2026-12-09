@@ -1,0 +1,1 @@
+var e=`/simulate-everything/logos/tum_logo.svg`,t=`/simulate-everything/logos/ai2.png`,n=`/simulate-everything/logos/pearl.png`,r=`/simulate-everything/logos/tud_logo.svg`;export{e as i,n,t as r,r as t};

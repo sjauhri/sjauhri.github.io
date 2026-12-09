@@ -1,0 +1,1 @@
+var e=`/simulate-everything/assets/eng_seq16-CxLqO3PF.jpg`;export{e as t};

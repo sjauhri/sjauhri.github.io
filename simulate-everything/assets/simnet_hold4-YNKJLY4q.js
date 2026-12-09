@@ -1,0 +1,1 @@
+var e=`/simulate-everything/assets/simnet_hold4-DRle0YBW.mp4`;export{e as t};
