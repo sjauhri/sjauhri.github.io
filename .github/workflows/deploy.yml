@@ -112,7 +112,7 @@ jobs:
           # skips dotfiles, so .git/ .github/ .gitmodules are excluded already.
           for item in *; do
             case "$item" in
-              blog|_site|docs|tools) continue ;;
+              blog|_site) continue ;;
             esac
             cp -r "$item" _site/
           done
