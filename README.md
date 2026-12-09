@@ -14,6 +14,8 @@ index.html        # the portfolio: header, news, research interests, publication
 stylesheet.css    # typography + a couple of helpers
 images/           # headshot (snehal.jpg) + one GIF thumbnail per paper
 data/             # CV PDF (and bibtex if added later)
+docs/NEW_PAPER.md # checklist for a new paper: entry, news item, GIF, CV
+tools/            # make_gif.sh (thumbnails), build_cv.sh (CV PDF)
 blog/             # Hugo site published at /blog/
   content/posts/  # one Markdown file per post
   assets/diagrams/# SVGs inlined by the figure-svg shortcode
@@ -54,6 +56,8 @@ hugo --source blog --minify --baseURL "http://localhost:8765/blog/" --destinatio
 ```
 
 ## Editing the portfolio
+
+For a new paper or talk, follow [docs/NEW_PAPER.md](docs/NEW_PAPER.md).
 
 Everything lives in `index.html`. Three editable sections, marked by `<!-- ============ ... ============ -->` banners:
 
