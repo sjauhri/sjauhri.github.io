@@ -5,19 +5,21 @@ draft: true
 ShowToc: false
 description: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
 summary: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
-# Share-card image for X/LinkedIn: a 1200x630 still.
-# socialImage: "/images/hybrid-era-card.jpg"
-# cover:
-#   image: "/images/hybrid-era.gif"
-#   alt: "TODO"
-#   caption: 'TODO'
-#   relative: false
+# Share card for X/LinkedIn and the cover on the blog index: 2400x1260 (1.91:1).
+socialImage: "/images/hybrid-era-card.jpg"
+cover:
+  image: "/images/hybrid-era-card.jpg"
+  alt: "Two comic panels. 2016: a human engineer hand-tunes a crude 3D scene into a blurry video while a Bitter Lesson Bro says end-to-end is the only way. 2026: an AI agent builds a clean 3D scene and a crisp video, and the stunned Bro is knocked off his feet."
+  # The post itself opens with the same two panels, larger, so the cover is shown only on the index.
+  hiddenInSingle: true
+  relative: false
 ---
-
-When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went. For the next decade, the answer was that you could not have your cake and eat it too. That is finally changing.
 
 {{< figure-svg-pair left="hybrid-comic-before.svg" right="hybrid-comic-now.svg"
     caption="Then: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that. Now: the agent does the engineering, and it scales." >}}
+
+When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went. For the next decade, the answer was that you could not have your cake and eat it too. That is finally changing.
+
 
 ## The First Hybrid Era
 
@@ -92,7 +94,13 @@ In the next few years, I expect the field to develop rich hybrid approaches that
 
 **Do we still need neural generative models at all?** Yes. Not so fast! To get video that looks real, we still need renderers that work in high-dimensional spaces, so data-driven generative AI is still very much needed, just further down the chain. The previs sets the camera and the blocking, and the video model makes it look like the real world. Similarly, in robotics, learned skills trained on data will still be needed for anything beyond pick and place: dexterous in-hand manipulation <a class="cite" href="#ref-25">[25]</a>, folding laundry <a class="cite" href="#ref-10">[10]</a>, and the long tail of contact-rich tasks nobody can script.
 
-<!-- FIGURE: dexterous learned skill example(s). TODO pick clips. -->
+<figure>
+  <video src="/images/hybrid-rubiks-dexterous.mp4" autoplay muted loop playsinline preload="metadata"
+         aria-label="A robot hand solving a Rubik's cube in its palm, shown sped up."></video>
+  <figcaption>
+    <p>A learned in-hand manipulation policy solving a Rubik's cube, sped up 12× <a class="cite" href="#ref-25">[25]</a>: the kind of contact-rich skill that is learned from data, not scripted.</p>
+  </figcaption>
+</figure>
 
 **If we just fine-tune LLM-style architectures, do we still need two stages?** π1 <a class="cite" href="#ref-26">[26]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-27">[27]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because a frontier model will always be a good idea to babysit your robot policy, or to give a second, high-level opinion.
 
