@@ -1,77 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" style="font-family: inherit" aria-labelledby="t0 d0">
-<title id="t0">Before: the first hybrid era</title><desc id="d0">A stressed human engineer makes tool calls by hand to build a crude, lopsided 3D scene, which a neural renderer turns into a blurry, glitchy video frame. A Bitter Lesson Bro with crossed arms says: End-to-end is the only way, bro. Hybrid approaches will never generalize.</desc>
-<rect x="3" y="3" width="1194" height="654" rx="22" fill="#fbf8f2" stroke="#1f2430" stroke-width="5"/>
-<rect x="26" y="24" width="92" height="40" rx="20" fill="#1f2430"/>
-<text x="46" y="51" font-size="21" font-weight="800" fill="#fbf8f2" text-anchor="start">2016</text>
-<text x="136" y="51" font-size="22" font-weight="600" fill="#1f2430" text-anchor="start">The first hybrid era</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" style="font-family: inherit" aria-labelledby="t0 d0">
+<title id="t0">2016: the first hybrid era</title><desc id="d0">A stressed human engineer hand-tunes a crude, lopsided 3D scene, which a neural renderer turns into a blurry, glitchy video. A Bitter Lesson Bro with crossed arms says: End-to-end is the only way, bro. Hybrids won't generalize.</desc>
+<rect x="3" y="3" width="794" height="714" rx="22" fill="#fbf8f2" stroke="#1f2430" stroke-width="5"/>
+<rect x="24" y="22" width="92" height="44" rx="22" fill="#1f2430"/>
+<text x="70" y="52" font-size="25" font-weight="800" fill="#fbf8f2" text-anchor="middle">2016</text>
+<text x="132" y="53" font-size="27" font-weight="600" fill="#1f2430" text-anchor="start">The first hybrid era</text>
+<g transform="translate(112,150) scale(0.64)">
 <g>
-<rect x="45" y="283" width="250" height="16" rx="4" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
-<rect x="65" y="299" width="14" height="70" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
-<rect x="261" y="299" width="14" height="70" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
-<path d="M113 283 q0 -70 52 -70 q52 0 52 70 z" fill="#4a6fa5" stroke="#1f2430" stroke-width="3"/>
-<circle cx="165" cy="175" r="34" fill="#f1c7a3" stroke="#1f2430" stroke-width="3"/>
-<path d="M131 171 q-2 -40 34 -38 q38 -2 34 34 q-14 -18 -34 -16 q-20 -2 -34 20z" fill="#3b2a20" stroke="#1f2430" stroke-width="2.5"/>
-<path d="M147 177 l10 4 M183 177 l-10 4" stroke="#1f2430" stroke-width="3" stroke-linecap="round"/>
-<path d="M155 195 q10 -7 20 0" stroke="#1f2430" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M207 153 q8 12 0 18 q-8 -6 0 -18z" fill="#6cb4ee" stroke="#1f2430" stroke-width="2"/>
-<path d="M219 173 q7 10 0 15 q-7 -5 0 -15z" fill="#6cb4ee" stroke="#1f2430" stroke-width="2"/>
-<path d="M125 253 q20 20 58 22" stroke="#1f2430" stroke-width="12" stroke-linecap="round" fill="none"/>
-<path d="M125 253 q20 20 58 22" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M175 283 l20 -54 h78 l-14 54 z" fill="#9aa3b2" stroke="#1f2430" stroke-width="3"/>
-<circle cx="227" cy="256" r="6" fill="#ffffff"/>
-</g>
-<text x="165" y="400" font-size="20" font-weight="700" fill="#1f2430" text-anchor="middle">Human engineer</text>
-<rect x="40" y="430" width="262" height="30" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/><text x="50" y="451" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1f2430">add_mesh('chair')</text>
-<rect x="40" y="470" width="262" height="30" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/><text x="50" y="491" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1f2430">set_light(??)</text><path d="M279 478 l13 14 M292 478 l-13 14" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
-<rect x="40" y="510" width="262" height="30" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/><text x="50" y="531" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1f2430">tune(lam=0.7)  # again</text><path d="M279 518 l13 14 M292 518 l-13 14" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
-<rect x="40" y="550" width="262" height="30" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/><text x="50" y="571" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1f2430">works on 1 scene</text><path d="M279 558 l13 14 M292 558 l-13 14" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
-<line x1="318" y1="250" x2="358" y2="250" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M372 250 l-20 -12 v24 z" fill="#1f2430"/>
-<polygon points="396.1,285.0 500.0,345.0 500.0,345.0 396.1,285.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="603.9,285.0 500.0,345.0 500.0,345.0 603.9,285.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="500.0,225.0 603.9,285.0 500.0,345.0 396.1,285.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="475.8,269.0 482.7,273.0 482.7,237.0 475.8,229.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="489.6,269.0 482.7,273.0 482.7,237.0 489.6,229.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="482.7,221.0 489.6,229.0 482.7,237.0 475.8,229.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="517.3,293.0 524.2,297.0 524.2,260.0 517.3,259.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="531.2,293.0 524.2,297.0 524.2,260.0 531.2,259.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="524.2,258.0 531.2,259.0 524.2,260.0 517.3,259.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="441.1,289.0 448.0,293.0 448.0,254.0 441.1,245.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="455.0,289.0 448.0,293.0 448.0,254.0 455.0,245.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="448.0,236.0 455.0,245.0 448.0,254.0 441.1,245.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="482.7,313.0 489.6,317.0 489.6,279.0 482.7,275.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="496.5,313.0 489.6,317.0 489.6,279.0 496.5,275.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="489.6,271.0 496.5,275.0 489.6,279.0 482.7,275.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="434.2,249.0 489.6,281.0 489.6,282.0 434.2,241.0" fill="#a69d8e" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="538.1,253.0 489.6,281.0 489.6,282.0 538.1,245.0" fill="#b5ac9c" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="482.7,204.0 538.1,245.0 489.6,282.0 434.2,241.0" fill="#c9c1b3" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="434.2,241.0 441.1,245.0 441.1,199.0 434.2,181.0" fill="#a69d8e" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="489.6,217.0 441.1,245.0 441.1,199.0 489.6,157.0" fill="#b5ac9c" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="482.7,139.0 489.6,157.0 441.1,199.0 434.2,181.0" fill="#c9c1b3" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><circle cx="570" cy="175" r="14" fill="#fff59d" stroke="#1f2430" stroke-width="2.5"/><rect x="564" y="188" width="12" height="8" fill="#999" stroke="#1f2430" stroke-width="2"/><text x="420" y="215" font-size="34" font-weight="900" fill="#c0392b" text-anchor="middle">?</text><text x="604" y="245" font-size="28" font-weight="900" fill="#c0392b" text-anchor="middle">?</text>
-<text x="505" y="395" font-size="19" font-weight="700" fill="#1f2430" text-anchor="middle">intermediate 3D</text>
-<line x1="622" y1="250" x2="648" y2="250" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M662 250 l-20 -12 v24 z" fill="#1f2430"/>
-<rect x="668" y="185" width="118" height="130" rx="16" fill="#efe9ff" stroke="#1f2430" stroke-width="3"/><line x1="692" y1="220" x2="727.0" y2="213" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="220" x2="727.0" y2="237" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="220" x2="727.0" y2="263" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="220" x2="727.0" y2="287" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="250" x2="727.0" y2="213" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="250" x2="727.0" y2="237" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="250" x2="727.0" y2="263" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="250" x2="727.0" y2="287" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="280" x2="727.0" y2="213" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="280" x2="727.0" y2="237" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="280" x2="727.0" y2="263" stroke="#8a7fb8" stroke-width="1.4"/><line x1="692" y1="280" x2="727.0" y2="287" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="213" x2="762" y2="235" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="213" x2="762" y2="265" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="237" x2="762" y2="235" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="237" x2="762" y2="265" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="263" x2="762" y2="235" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="263" x2="762" y2="265" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="287" x2="762" y2="235" stroke="#8a7fb8" stroke-width="1.4"/><line x1="727.0" y1="287" x2="762" y2="265" stroke="#8a7fb8" stroke-width="1.4"/><circle cx="692" cy="220" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="692" cy="250" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="692" cy="280" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="727.0" cy="213" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="727.0" cy="237" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="727.0" cy="263" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="727.0" cy="287" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="762" cy="235" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="762" cy="265" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/>
-<text x="727" y="345" font-size="19" font-weight="700" fill="#1f2430" text-anchor="middle">neural renderer</text>
-<line x1="792" y1="250" x2="816" y2="250" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M830 250 l-20 -12 v24 z" fill="#1f2430"/>
-<rect x="834" y="159" width="242" height="182" rx="10" fill="#1f2430"/><clipPath id="clip-840-165-0"><rect width="230" height="170"/></clipPath><g transform="translate(840,165)" clip-path="url(#clip-840-165-0)">
+<rect x="-120" y="108" width="250" height="16" rx="4" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
+<rect x="-100" y="124" width="14" height="70" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
+<rect x="96" y="124" width="14" height="70" fill="#a9825a" stroke="#1f2430" stroke-width="3"/>
+<path d="M-52 108 q0 -70 52 -70 q52 0 52 70 z" fill="#4a6fa5" stroke="#1f2430" stroke-width="3"/>
+<circle cx="0" cy="0" r="34" fill="#f1c7a3" stroke="#1f2430" stroke-width="3"/>
+<path d="M-34 -4 q-2 -40 34 -38 q38 -2 34 34 q-14 -18 -34 -16 q-20 -2 -34 20z" fill="#3b2a20" stroke="#1f2430" stroke-width="2.5"/>
+<path d="M-18 2 l10 4 M18 2 l-10 4" stroke="#1f2430" stroke-width="3" stroke-linecap="round"/>
+<path d="M-10 20 q10 -7 20 0" stroke="#1f2430" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M42 -22 q8 12 0 18 q-8 -6 0 -18z" fill="#6cb4ee" stroke="#1f2430" stroke-width="2"/>
+<path d="M54 -2 q7 10 0 15 q-7 -5 0 -15z" fill="#6cb4ee" stroke="#1f2430" stroke-width="2"/>
+<path d="M-40 78 q20 20 58 22" stroke="#1f2430" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M-40 78 q20 20 58 22" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M10 108 l20 -54 h78 l-14 54 z" fill="#9aa3b2" stroke="#1f2430" stroke-width="3"/>
+<circle cx="62" cy="81" r="6" fill="#ffffff"/>
+</g></g>
+<line x1="204" y1="225" x2="224" y2="225" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M238 225 l-20 -12 v24 z" fill="#1f2430"/>
+<g transform="translate(335,230) scale(0.66)"><polygon points="-103.9,30.0 0.0,90.0 0.0,90.0 -103.9,30.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="103.9,30.0 0.0,90.0 0.0,90.0 103.9,30.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="0.0,-30.0 103.9,30.0 0.0,90.0 -103.9,30.0" fill="#e3dccf" stroke="#1f2430" stroke-width="2" stroke-linejoin="round"/><polygon points="-24.2,14.0 -17.3,18.0 -17.3,-18.0 -24.2,-26.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-10.4,14.0 -17.3,18.0 -17.3,-18.0 -10.4,-26.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-17.3,-34.0 -10.4,-26.0 -17.3,-18.0 -24.2,-26.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="17.3,38.0 24.2,42.0 24.2,5.0 17.3,4.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="31.2,38.0 24.2,42.0 24.2,5.0 31.2,4.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="24.2,3.0 31.2,4.0 24.2,5.0 17.3,4.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-58.9,34.0 -52.0,38.0 -52.0,-1.0 -58.9,-10.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-45.0,34.0 -52.0,38.0 -52.0,-1.0 -45.0,-10.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-52.0,-19.0 -45.0,-10.0 -52.0,-1.0 -58.9,-10.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-17.3,58.0 -10.4,62.0 -10.4,24.0 -17.3,20.0" fill="#999" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-3.5,58.0 -10.4,62.0 -10.4,24.0 -3.5,20.0" fill="#aaa" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-10.4,16.0 -3.5,20.0 -10.4,24.0 -17.3,20.0" fill="#bbb" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-65.8,-6.0 -10.4,26.0 -10.4,27.0 -65.8,-14.0" fill="#a69d8e" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="38.1,-2.0 -10.4,26.0 -10.4,27.0 38.1,-10.0" fill="#b5ac9c" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-17.3,-51.0 38.1,-10.0 -10.4,27.0 -65.8,-14.0" fill="#c9c1b3" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-65.8,-14.0 -58.9,-10.0 -58.9,-56.0 -65.8,-74.0" fill="#a69d8e" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-10.4,-38.0 -58.9,-10.0 -58.9,-56.0 -10.4,-98.0" fill="#b5ac9c" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><polygon points="-17.3,-116.0 -10.4,-98.0 -58.9,-56.0 -65.8,-74.0" fill="#c9c1b3" stroke="#1f2430" stroke-width="2.2" stroke-linejoin="round"/><circle cx="70" cy="-80" r="14" fill="#fff59d" stroke="#1f2430" stroke-width="2.5"/><rect x="64" y="-67" width="12" height="8" fill="#999" stroke="#1f2430" stroke-width="2"/><text x="-80" y="-40" font-size="34" font-weight="900" fill="#c0392b" text-anchor="middle">?</text><text x="104" y="-10" font-size="28" font-weight="900" fill="#c0392b" text-anchor="middle">?</text></g>
+<text x="335" y="345" font-size="22" font-weight="700" fill="#1f2430" text-anchor="middle">3D scene</text>
+<line x1="430" y1="225" x2="448" y2="225" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M462 225 l-20 -12 v24 z" fill="#1f2430"/>
+<g transform="translate(466,186) scale(0.58)"><rect x="0" y="0" width="118" height="130" rx="16" fill="#efe9ff" stroke="#1f2430" stroke-width="3"/><line x1="24" y1="35" x2="59.0" y2="28" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="35" x2="59.0" y2="52" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="35" x2="59.0" y2="78" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="35" x2="59.0" y2="102" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="65" x2="59.0" y2="28" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="65" x2="59.0" y2="52" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="65" x2="59.0" y2="78" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="65" x2="59.0" y2="102" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="95" x2="59.0" y2="28" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="95" x2="59.0" y2="52" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="95" x2="59.0" y2="78" stroke="#8a7fb8" stroke-width="1.4"/><line x1="24" y1="95" x2="59.0" y2="102" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="28" x2="94" y2="50" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="28" x2="94" y2="80" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="52" x2="94" y2="50" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="52" x2="94" y2="80" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="78" x2="94" y2="50" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="78" x2="94" y2="80" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="102" x2="94" y2="50" stroke="#8a7fb8" stroke-width="1.4"/><line x1="59.0" y1="102" x2="94" y2="80" stroke="#8a7fb8" stroke-width="1.4"/><circle cx="24" cy="35" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="24" cy="65" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="24" cy="95" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="59.0" cy="28" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="59.0" cy="52" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="59.0" cy="78" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="59.0" cy="102" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="94" cy="50" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/><circle cx="94" cy="80" r="8" fill="#7b61c9" stroke="#1f2430" stroke-width="2"/></g>
+<line x1="538" y1="225" x2="552" y2="225" stroke="#1f2430" stroke-width="5" stroke-linecap="round"/><path d="M566 225 l-20 -12 v24 z" fill="#1f2430"/>
+<rect x="568" y="146" width="208" height="158" rx="10" fill="#1f2430"/><clipPath id="clip-574-152-0"><rect width="196" height="146"/></clipPath><g transform="translate(574,152)" clip-path="url(#clip-574-152-0)">
 <defs>
 <linearGradient id="bo-bg" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#8a8f80"/><stop offset="1" stop-color="#6d6a5c"/>
 </linearGradient>
 <filter id="bo-blur"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>
-<rect width="230" height="170" fill="url(#bo-bg)"/>
+<rect width="196" height="146" fill="url(#bo-bg)"/>
 <g filter="url(#bo-blur)">
-<rect x="69.0" y="59.49999999999999" width="80.5" height="20.4" fill="#4a3d33"/>
-<rect x="69.0" y="17.0" width="18.400000000000002" height="59.49999999999999" fill="#4a3d33"/>
-<rect x="78.2" y="76.5" width="11.5" height="59.49999999999999" fill="#3a2f28"/>
-<rect x="133.39999999999998" y="76.5" width="11.5" height="42.5" fill="#3a2f28"/>
-<circle cx="184.0" cy="34.0" r="20.4" fill="#d8d47a"/>
+<rect x="58.8" y="51.099999999999994" width="68.6" height="17.52" fill="#4a3d33"/>
+<rect x="58.8" y="14.600000000000001" width="15.68" height="51.099999999999994" fill="#4a3d33"/>
+<rect x="66.64" y="65.7" width="9.8" height="51.099999999999994" fill="#3a2f28"/>
+<rect x="113.67999999999999" y="65.7" width="9.8" height="36.5" fill="#3a2f28"/>
+<circle cx="156.8" cy="29.200000000000003" r="17.52" fill="#d8d47a"/>
 </g>
-<rect x="0" y="105.4" width="230" height="6" fill="#ff00aa" opacity="0.55"/>
-<rect x="46.0" y="47.6" width="138.0" height="4" fill="#00ffcc" opacity="0.5"/>
-<rect x="126.50000000000001" y="85.0" width="69.0" height="10" fill="#6d6a5c" opacity="0.9"/>
-<rect x="11.5" y="136.0" width="57.5" height="8" fill="#ff00aa" opacity="0.35"/></g><rect x="845.0" y="161" width="10" height="3" fill="#888"/><rect x="887.0" y="161" width="10" height="3" fill="#888"/><rect x="929.0" y="161" width="10" height="3" fill="#888"/><rect x="971.0" y="161" width="10" height="3" fill="#888"/><rect x="1013.0" y="161" width="10" height="3" fill="#888"/><rect x="1055.0" y="161" width="10" height="3" fill="#888"/><circle cx="1064" cy="171" r="20" fill="#c0392b" stroke="#1f2430" stroke-width="3"/><path d="M1056 163 l16 16 M1072 163 l-16 16" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
-<text x="955" y="372" font-size="19" font-weight="700" fill="#1f2430" text-anchor="middle">final video</text>
-<g>
-<path d="M1043 390 q-10 120 6 190 h112 q16 -70 6 -190 q-62 -24 -124 0z" fill="#d9d4cc" stroke="#1f2430" stroke-width="3"/>
-<text x="1105" y="516" font-size="15" font-weight="800" fill="#8b1a2b" text-anchor="middle" letter-spacing="0.5">BITTER</text>
-<text x="1105" y="535" font-size="15" font-weight="800" fill="#8b1a2b" text-anchor="middle" letter-spacing="0.5">LESSON</text>
-<rect x="1055" y="580" width="44" height="60" fill="#3d5a80" stroke="#1f2430" stroke-width="3"/>
-<rect x="1111" y="580" width="44" height="60" fill="#3d5a80" stroke="#1f2430" stroke-width="3"/>
-<circle cx="1105" cy="330" r="40" fill="#e8b48f" stroke="#1f2430" stroke-width="3"/>
-<path d="M1063 322 q0 -46 42 -46 q42 0 42 40 z" fill="#c0392b" stroke="#1f2430" stroke-width="3"/>
-<path d="M1065 320 q-26 2 -34 10 q14 6 36 2z" fill="#c0392b" stroke="#1f2430" stroke-width="3"/>
-<rect x="1071" y="324" width="30" height="14" rx="5" fill="#1f2430"/>
-<rect x="1109" y="324" width="30" height="14" rx="5" fill="#1f2430"/>
-<line x1="1101" y1="330" x2="1109" y2="330" stroke="#1f2430" stroke-width="3"/>
-<path d="M1099 354 q14 6 22 -6" stroke="#1f2430" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<path d="M1035 450 q70 30 140 0" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
-<path d="M1035 450 q70 30 140 0" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
-<path d="M1175 434 q-70 34 -140 4" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
-<path d="M1175 434 q-70 34 -140 4" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
-<path d="M1045 394 q-16 24 -10 56" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
-<path d="M1045 394 q-16 24 -10 56" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
-<path d="M1165 394 q16 20 10 40" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
-<path d="M1165 394 q16 20 10 40" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/></g>
-<path d="M878 442 L1040 360 L922 442 Z" fill="#ffffff" stroke="#1f2430" stroke-width="3.5" stroke-linejoin="round"/><rect x="330" y="440" width="610" height="140" rx="26" fill="#ffffff" stroke="#1f2430" stroke-width="3.5"/><path d="M878 442 L1040 360 L922 442 Z" fill="#ffffff" stroke="none" transform="translate(0,0)"/><text x="635.0" y="485.3" font-size="26" font-weight="600" fill="#1f2430" text-anchor="middle">End-to-end is the only way, bro.</text><text x="635.0" y="519.1" font-size="26" font-weight="600" fill="#1f2430" text-anchor="middle">Hybrid approaches will</text><text x="635.0" y="552.9" font-size="26" font-weight="600" fill="#1f2430" text-anchor="middle">never generalize.</text>
+<rect x="0" y="90.52" width="196" height="6" fill="#ff00aa" opacity="0.55"/>
+<rect x="39.2" y="40.88" width="117.6" height="4" fill="#00ffcc" opacity="0.5"/>
+<rect x="107.80000000000001" y="73.0" width="58.8" height="10" fill="#6d6a5c" opacity="0.9"/>
+<rect x="9.8" y="116.80000000000001" width="49.0" height="8" fill="#ff00aa" opacity="0.35"/></g><rect x="579.0" y="148" width="10" height="3" fill="#888"/><rect x="614.2" y="148" width="10" height="3" fill="#888"/><rect x="649.4" y="148" width="10" height="3" fill="#888"/><rect x="684.6" y="148" width="10" height="3" fill="#888"/><rect x="719.8" y="148" width="10" height="3" fill="#888"/><rect x="755.0" y="148" width="10" height="3" fill="#888"/><circle cx="764" cy="158" r="20" fill="#c0392b" stroke="#1f2430" stroke-width="3"/><path d="M756 150 l16 16 M772 150 l-16 16" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+<rect x="22" y="300" width="262" height="30" rx="7" fill="#ffffff" stroke="#1f2430" stroke-width="2"/><text x="32" y="321" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1f2430">tune(lam=0.7) # again</text><path d="M261 308 l13 14 M274 308 l-13 14" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
+<g transform="translate(690,410) scale(0.85)"><g>
+<path d="M-62 60 q-10 120 6 190 h112 q16 -70 6 -190 q-62 -24 -124 0z" fill="#d9d4cc" stroke="#1f2430" stroke-width="3"/>
+<text x="0" y="186" font-size="15" font-weight="800" fill="#8b1a2b" text-anchor="middle" letter-spacing="0.5">BITTER</text>
+<text x="0" y="205" font-size="15" font-weight="800" fill="#8b1a2b" text-anchor="middle" letter-spacing="0.5">LESSON</text>
+<rect x="-50" y="250" width="44" height="60" fill="#3d5a80" stroke="#1f2430" stroke-width="3"/>
+<rect x="6" y="250" width="44" height="60" fill="#3d5a80" stroke="#1f2430" stroke-width="3"/>
+<circle cx="0" cy="0" r="40" fill="#e8b48f" stroke="#1f2430" stroke-width="3"/>
+<path d="M-42 -8 q0 -46 42 -46 q42 0 42 40 z" fill="#c0392b" stroke="#1f2430" stroke-width="3"/>
+<path d="M-40 -10 q-26 2 -34 10 q14 6 36 2z" fill="#c0392b" stroke="#1f2430" stroke-width="3"/>
+<rect x="-34" y="-6" width="30" height="14" rx="5" fill="#1f2430"/>
+<rect x="4" y="-6" width="30" height="14" rx="5" fill="#1f2430"/>
+<line x1="-4" y1="0" x2="4" y2="0" stroke="#1f2430" stroke-width="3"/>
+<path d="M-6 24 q14 6 22 -6" stroke="#1f2430" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M-70 120 q70 30 140 0" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M-70 120 q70 30 140 0" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
+<path d="M70 104 q-70 34 -140 4" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M70 104 q-70 34 -140 4" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
+<path d="M-60 64 q-16 24 -10 56" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M-60 64 q-16 24 -10 56" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/>
+<path d="M60 64 q16 20 10 40" stroke="#1f2430" stroke-width="30" stroke-linecap="round" fill="none"/>
+<path d="M60 64 q16 20 10 40" stroke="#e8b48f" stroke-width="24" stroke-linecap="round" fill="none"/></g></g>
+<path d="M524 442 L642 425 L568 442 Z" fill="#ffffff" stroke="#1f2430" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="440" width="560" height="150" rx="26" fill="#ffffff" stroke="#1f2430" stroke-width="3.5"/><path d="M524 442 L642 425 L568 442 Z" fill="#ffffff" stroke="none" transform="translate(0,0)"/><text x="306.0" y="505.1" font-size="33" font-weight="700" fill="#1f2430" text-anchor="middle">End-to-end is the only way, bro.</text><text x="306.0" y="548.0" font-size="33" font-weight="700" fill="#1f2430" text-anchor="middle">Hybrids won't generalize.</text>
 </svg>

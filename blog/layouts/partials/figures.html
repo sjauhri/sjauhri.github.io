@@ -73,13 +73,13 @@
     height: auto;
   }
 
-  /* Side-by-side pair (figure-svg-pair): breaks out of the text column on
-     wide screens so each panel stays legible, stacks on narrow ones. */
+  /* Side-by-side pair (figure-svg-pair): a little wider than the text column
+     on desktop, within the column on tablets, stacked on phones. */
   .post-content figure.figure-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    width: min(1180px, 94vw);
+    gap: 14px;
+    width: min(960px, 94vw);
     position: relative;
     left: 50%;
     transform: translateX(-50%);
@@ -89,12 +89,17 @@
     grid-column: 1 / -1;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .post-content figure.figure-pair {
-      grid-template-columns: 1fr;
       width: 100%;
       left: 0;
       transform: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .post-content figure.figure-pair {
+      grid-template-columns: 1fr;
     }
   }
 
