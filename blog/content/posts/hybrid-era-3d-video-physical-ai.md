@@ -14,7 +14,7 @@ summary: "For a decade, end-to-end learning beat every half-engineered, half-lea
 #   relative: false
 ---
 
-When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand.
+When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went. For the next decade, the answer was that you could not have your cake and eat it too. That is finally changing.
 
 ## The First Hybrid Era
 
@@ -36,6 +36,14 @@ So, slowly, end-to-end became the default. Robot policies went from pixels to to
 
 Data and architecture were everything.
 
+## What End-to-End Asked of Us
+
+Philosophically, it was hard for the community to leave its prior work behind, because end-to-end deep learning asked a lot. Interpretability was hand-wavy for neural networks. Controllability was difficult. Editability was non-existent: you cannot ask the weights to change one thing, and making something different usually meant a whole new forward pass, or a whole new training run.
+
+Several researchers refused to let go of those nice properties, and talked about control, interpretability, guarantees and safety to anyone who would listen. Most people went end-to-end anyway, in search of performance. To be fair, not every problem needs interpretability or guarantees, and researchers tend to care less about reliability than industry does.
+
+Industry, and robotics in particular, cares a lot about control and interpretability. But neural networks were the way forward, so the impact of robot learning in industry stayed limited, and arguably this has held robotics back significantly. Deep learning also seemed to pit two camps against each other for no good reason: the people who needed reliability, and the people chasing the next gains through networks, data and architectures. That split kept learning-based methods from spreading as far, and having as much impact, as they could have.
+
 Until now.
 
 ## Welcome Back to the Hybrid Era
@@ -44,53 +52,61 @@ The current agentic revolution is a strange one, and it is making us rethink wha
 
 The reason is simple. **Agentic AI systems are essentially automating engineers.** The job of an engineer is to write code, check the output, tweak parameters until the output matches what was expected, and verify that it all works. That loop has improved immensely thanks to reinforcement learning with verifiable rewards (RLVR) <a class="cite" href="#ref-14">[14]</a>, <a class="cite" href="#ref-15">[15]</a>, where models are trained against outcomes that can be checked automatically, like unit tests passing. Coding agents now resolve a large fraction of real GitHub issues end to end <a class="cite" href="#ref-16">[16]</a>.
 
-If engineering can be automated, and the automated engineer can generalize, that flips the script for hybrids. The engineer babysitting the intermediate representation was exactly what made hybrids fail to scale.
+If engineering can be automated, and the automated engineer can generalize, that flips the script for hybrids. The engineer babysitting the intermediate representation was exactly what made hybrids fail to scale. Hand that job to an agent, and the hybrid is back.
 
-<!-- ===================== TO BE CONTINUED (waiting on rest of the gist) ===================== -->
+## Having Our Cake and Eating It Too
 
-TODO: rest of the post.
+And this time, we may actually get to have our cake and eat it too. Hybrid approaches driven by agents keep the properties end-to-end took away. The intermediate representation is code, a scene file or a plan written in words, so a person (or another agent) can read it, edit it, and steer it.
 
-<!-- EXAMPLES TO PLACE ONCE THE REST OF THE GIST IS IN -->
+**Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-17">[17]</a>. Code agents can now build those previs scenes in Blender themselves, from spatial blockouts all the way to articulated actions and part geometry <a class="cite" href="#ref-18">[18]</a>. Research systems go further and put a planner in the loop with the video model: one plans the next segment, renders it and checks the result <a class="cite" href="#ref-19">[19]</a>, another has a trained planner call physics tools around an unmodified video generator and improves physical plausibility for both open and closed models <a class="cite" href="#ref-20">[20]</a>.
 
-<!-- FIGURE: System-1 policy struggling where a System-2 planner on top would help.
-     Source: https://x.com/danialhasan/status/2133331469959401744 (Dec 16 2026, 25 s clip,
-     a π₁ robot slowly working open a plastic-lid container). Video not yet copied locally. -->
+<!-- FIGURE: Muse Video 2 previs-to-video example ("The Cliff Dive" or "Sparring" from Meta's blog,
+     https://research.meta.ai/blog/muse-video2-and-image2). Video URL not extracted yet. -->
 <figure>
-  <p><em>[Video placeholder]</em> A robot policy fighting a plastic-lid container (<a href="https://x.com/danialhasan/status/2133331469959401744">video</a>).</p>
+  <p><em>[Video placeholder]</em> Muse Video 2: rough 3D previs in, finished shot out.</p>
   <figcaption>
     <p>TODO caption <a class="cite" href="#ref-17">[17]</a>.</p>
   </figcaption>
 </figure>
 
-<!-- FIGURE: Hybrid approach for robotics, STARFlow Policy: one autoregressive model that
-     plans in words, then generates continuous actions conditioned on that plan.
-     Source: https://x.com/thoma_gu/status/2133699760267595830, project page
-     https://starflow-policy.github.io/ (overview video at
-     /static/supplementary/media/heroes/starflow-policy-overview.mp4). -->
+**3D.** In SimNet++ <a class="cite" href="#ref-21">[21]</a>, agents reconstruct real scans as editable, part-based scene programs. Each object agent writes a reusable Blender program for its object, with parts, joints and physical properties, and the result can be inspected and edited in place and loaded straight into a simulator.
+
+<!-- FIGURE: SimNet++ (https://kaldir.vc.cit.tum.de/simnetpp/, intro video https://youtu.be/8OmgbEpPqBw). -->
 <figure>
-  <p><em>[Video placeholder]</em> STARFlow Policy planning in words, then acting (<a href="https://starflow-policy.github.io/">project page</a>).</p>
+  <p><em>[Video placeholder]</em> SimNet++ scene programs.</p>
   <figcaption>
-    <p>TODO caption <a class="cite" href="#ref-18">[18]</a>.</p>
+    <p>TODO caption <a class="cite" href="#ref-21">[21]</a>.</p>
   </figcaption>
 </figure>
 
-<!-- 3D HYBRID EXAMPLE: SimNet++ (Meng, Jauhri, Dai; TUM), arXiv 2612.13621,
-     https://kaldir.vc.cit.tum.de/simnetpp/, intro video https://youtu.be/8OmgbEpPqBw
-     MLLM agents turn ScanNet++ captures into part-based scene/object programs with articulation
-     and physics, then physically refine. 1,006 scenes, 189k objects, 224k joints. -->
+**Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-22">[22]</a>. Coding agents tune controllers from numeric and natural-language feedback, and the tuned controllers hold up on held-out test cases <a class="cite" href="#ref-23">[23]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-24">[24]</a>. <!-- TODO: check these are the robotics examples you want; swap in others if you prefer. -->
 
-<!-- VIDEO: Muse Video 2 (Meta, Dec 16 2026): 4-30 s clips with synced sound, continuation from a
-     clip's last frame, video-to-video editing; reported #1 on the Arena text-to-video leaderboard.
-     CANDIDATES, video model + agent hybrids:
-     - ReGen (NeurIPS 2026), arXiv 2612.21024, https://chenguolin.github.io/projects/regen
-       VLM planner + causal diffusion video generator, sense-plan-act-verify loop.
-     - NEWTON, arXiv 2605.18396, https://Newton026.github.io/newton
-       Trained planner calls physics tools around a frozen video model (LTX-Video, Veo-3.1);
-       VideoPhy-2 joint accuracy 21.4->29.7 (LTX), 30.7->37.4 (Veo).
-     - StateStream, arXiv 2611.40451, https://colezwhy.github.io/statestream-page/
-       Agent keeps a persistent world-state program over a frozen video generator.
-     - Survey: Video Generation Meets Agent Harness, arXiv 2610.40191, https://agentic-videogen.github.io/
-       Engines/agent-written programs hold world state, video models render. -->
+There still are not quite any guarantees (sorry, safety researchers). But we are getting close to the original promise of deep learning, and it is an exciting time.
+
+## What Comes Next
+
+In the next few years, I expect the field to develop rich hybrid approaches that can finally be used in industry too. A few predictions.
+
+**Do we still need neural generative models at all?** Yes. Not so fast! To get video that looks real, we still need renderers that work in high-dimensional spaces, so data-driven generative AI is still very much needed, just further down the chain. The previs sets the camera and the blocking, and the video model makes it look like the real world. Similarly, in robotics, learned skills trained on data will still be needed for anything beyond pick and place: dexterous in-hand manipulation <a class="cite" href="#ref-25">[25]</a>, folding laundry <a class="cite" href="#ref-10">[10]</a>, and the long tail of contact-rich tasks nobody can script.
+
+<!-- FIGURE: dexterous learned skill example(s). TODO pick clips. -->
+
+**If we just fine-tune LLM-style architectures, do we still need two stages?** π1 <a class="cite" href="#ref-26">[26]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-27">[27]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because a frontier model will always be a good idea to babysit your robot policy, or to give a second, high-level opinion.
+
+Take the π1 clip below. The robot keeps working at the plastic container from the same spot and does get it open, but it takes a while. A high-level model choosing where to hold the plastic would likely get there much faster. A generalist expert on top will always be useful, so we are never going to be rid of it.
+
+<!-- FIGURE: System-1 policy struggling where a System-2 planner on top would help.
+     Source: https://x.com/danialhasan/status/2133331469959401744 (Dec 16 2026, 25 s clip). Video not yet copied locally. -->
+<figure>
+  <p><em>[Video placeholder]</em> A π1 robot working open a plastic container (<a href="https://x.com/danialhasan/status/2133331469959401744">video</a>).</p>
+  <figcaption>
+    <p>TODO caption <a class="cite" href="#ref-26">[26]</a>.</p>
+  </figcaption>
+</figure>
+
+That has a consequence for how we build models. **Every low-level generative policy now needs to be inherently steerable, and can assume it will be driven by an agent.** The same goes for video generation and 3D generation: they will always be driven by agents.
+
+This is all great news.
 
 <section class="references" aria-labelledby="references">
 <h2 id="references">References</h2>
@@ -111,7 +127,16 @@ TODO: rest of the post.
   <li id="ref-14">N. Lambert, J. Morrison, V. Pyatkin, et al. <a href="https://arxiv.org/abs/2411.15124">Tülu 3: Pushing Frontiers in Open Language Model Post-Training</a>. arXiv 2024.</li>
   <li id="ref-15">DeepSeek-AI. <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>. arXiv 2025.</li>
   <li id="ref-16">C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, K. Narasimhan. <a href="https://arxiv.org/abs/2310.06770">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>. ICLR 2024.</li>
-  <li id="ref-17">Physical Intelligence. π₁ (Dec 2026). TODO: link to official announcement. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a>.</li>
-  <li id="ref-18">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
+  <li id="ref-17">Meta. <a href="https://research.meta.ai/blog/muse-video2-and-image2">Introducing Muse Video 2 and Muse Image 2</a>. December 2026.</li>
+  <li id="ref-18">C. Jiang, Z. Yang, Z. Li, et al. <a href="https://arxiv.org/abs/2612.02018">PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization</a>. arXiv 2026.</li>
+  <li id="ref-19">C. Lin, Y. Tang, W. Zheng, et al. <a href="https://arxiv.org/abs/2612.21024">ReGen: Agentic Video World Modeling with Synergized Reasoning and Generation</a>. NeurIPS 2026.</li>
+  <li id="ref-20">Y. Feng, J. Wang, C. Xu, et al. <a href="https://arxiv.org/abs/2605.18396">NEWTON: Agentic Planning for Physically Grounded Video Generation</a>. arXiv 2026.</li>
+  <li id="ref-21">Q. Meng, S. Jauhri, A. Dai. <a href="https://arxiv.org/abs/2612.13621">SimNet++: From Real Captures to Physically Interactive Worlds</a>. arXiv 2026.</li>
+  <li id="ref-22">Z. Wang, Y. Dang, X. Shi, et al. <a href="https://arxiv.org/abs/2611.16009">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a>. arXiv 2026.</li>
+  <li id="ref-23">D. Risi, C. Brugnara, M. Mejari, M. Forgione, L. Roveda, D. Piga. <a href="https://arxiv.org/abs/2612.22550">Agentic Controller Design from Quantitative and Natural-Language Feedback</a>. arXiv 2026.</li>
+  <li id="ref-24">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv 2025.</li>
+  <li id="ref-25">OpenAI, I. Akkaya, M. Andrychowicz, et al. <a href="https://arxiv.org/abs/1910.07113">Solving Rubik's Cube with a Robot Hand</a>. arXiv 2019.</li>
+  <li id="ref-26">Physical Intelligence. π1 (December 2026). TODO: link to the official blog post / paper.</li>
+  <li id="ref-27">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
 </ol>
 </section>
