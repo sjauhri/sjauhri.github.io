@@ -60,24 +60,22 @@ And this time, we may actually get to have our cake and eat it too. Hybrid appro
 
 **Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-17">[17]</a>. Code agents can now build those previs scenes in Blender themselves, from spatial blockouts all the way to articulated actions and part geometry <a class="cite" href="#ref-18">[18]</a>. Research systems go further and put a planner in the loop with the video model: one plans the next segment, renders it and checks the result <a class="cite" href="#ref-19">[19]</a>, another has a trained planner call physics tools around an unmodified video generator and improves physical plausibility for both open and closed models <a class="cite" href="#ref-20">[20]</a>.
 
-<!-- FIGURE: Muse Video 2 previs-to-video example ("The Cliff Dive" or "Sparring" from Meta's blog,
-     https://research.meta.ai/blog/muse-video2-and-image2). Video URL not extracted yet. -->
 <figure>
-  <p><em>[Video placeholder]</em> Muse Video 2: rough 3D previs in, finished shot out.</p>
+  <video src="/images/hybrid-muse-previs.mp4" style="max-width:400px;display:block;margin:0 auto" autoplay muted loop playsinline preload="metadata"
+         aria-label="Top: a rough 3D previs of a wooden mannequin running across clay cliffs and diving into the sea. Bottom: the film Muse Video 2 made from it, a man diving off a limestone clifftop into the sea."></video>
   <figcaption>
-    <p>TODO caption <a class="cite" href="#ref-17">[17]</a>.</p>
+    <p>A rough 3D previs (top) and the shot Muse Video 2 renders from it (bottom), following its camera, blocking and timing <a class="cite" href="#ref-17">[17]</a>.</p>
   </figcaption>
 </figure>
 
 **3D.** In SimNet++ <a class="cite" href="#ref-21">[21]</a>, agents reconstruct real scans as editable, part-based scene programs. Each object agent writes a reusable Blender program for its object, with parts, joints and physical properties, and the result can be inspected and edited in place and loaded straight into a simulator.
 
-<!-- FIGURE: SimNet++ (https://kaldir.vc.cit.tum.de/simnetpp/, intro video https://youtu.be/8OmgbEpPqBw). -->
-<figure>
-  <p><em>[Video placeholder]</em> SimNet++ scene programs.</p>
-  <figcaption>
-    <p>TODO caption <a class="cite" href="#ref-21">[21]</a>.</p>
-  </figcaption>
-</figure>
+{{< tabs caption="SimNet++ reconstructs real captures as editable scene programs that load straight into a simulator <a class='cite' href='#ref-21'>[21]</a>." >}}
+  {{< tab title="Real capture to scene program" src="/images/hybrid-simnetpp-overview.mp4" >}}
+  {{< /tab >}}
+  {{< tab title="Robot opening a drawer" src="/images/hybrid-simnetpp-drawer.mp4" >}}
+  {{< /tab >}}
+{{< /tabs >}}
 
 **Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-22">[22]</a>. Coding agents tune controllers from numeric and natural-language feedback, and the tuned controllers hold up on held-out test cases <a class="cite" href="#ref-23">[23]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-24">[24]</a>. <!-- TODO: check these are the robotics examples you want; swap in others if you prefer. -->
 
@@ -95,12 +93,11 @@ In the next few years, I expect the field to develop rich hybrid approaches that
 
 Take the π1 clip below. The robot keeps working at the plastic container from the same spot and does get it open, but it takes a while. A high-level model choosing where to hold the plastic would likely get there much faster. A generalist expert on top will always be useful, so we are never going to be rid of it.
 
-<!-- FIGURE: System-1 policy struggling where a System-2 planner on top would help.
-     Source: https://x.com/danialhasan/status/2133331469959401744 (Dec 16 2026, 25 s clip). Video not yet copied locally. -->
 <figure>
-  <p><em>[Video placeholder]</em> A π1 robot working open a plastic container (<a href="https://x.com/danialhasan/status/2133331469959401744">video</a>).</p>
+  <video src="/images/hybrid-pi1-container.mp4" autoplay muted loop playsinline preload="metadata"
+         aria-label="A two-armed robot repeatedly working at the plastic lid of a container on a kitchen counter until it comes open."></video>
   <figcaption>
-    <p>TODO caption <a class="cite" href="#ref-26">[26]</a>.</p>
+    <p>A π1 robot working open a plastic container. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a> <a class="cite" href="#ref-26">[26]</a>.</p>
   </figcaption>
 </figure>
 
