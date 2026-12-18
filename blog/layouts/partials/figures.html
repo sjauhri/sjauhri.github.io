@@ -103,27 +103,6 @@
     }
   }
 
-  /* Wide image: same breakout as the pair, so wide comics stay readable. */
-  .post-content figure.figure-wide {
-    width: min(960px, 94vw);
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .post-content figure.figure-wide img {
-    width: 100%;
-    height: auto;
-  }
-
-  @media (max-width: 1000px) {
-    .post-content figure.figure-wide {
-      width: 100%;
-      left: 0;
-      transform: none;
-    }
-  }
-
   /* Light tokens are the default. */
   svg.diagram {
     --dg-ink: #0f172a;
