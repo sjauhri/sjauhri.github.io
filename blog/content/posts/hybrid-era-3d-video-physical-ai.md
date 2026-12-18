@@ -20,13 +20,45 @@ TODO: Opening paragraph.
 
 TODO
 
+<!-- FIGURE: System-1 policy struggling where a System-2 planner on top would help.
+     Source: https://x.com/danialhasan/status/2133331469959401744 (Dec 16 2026, 25 s clip,
+     a π₁ robot slowly working open a plastic-lid container). Video not yet copied locally. -->
+<figure>
+  <p><em>[Video placeholder]</em> A robot policy fighting a plastic-lid container (<a href="https://x.com/danialhasan/status/2133331469959401744">video</a>).</p>
+  <figcaption>
+    <p>TODO caption <a class="cite" href="#ref-1">[1]</a>.</p>
+  </figcaption>
+</figure>
+
 ## Section Two
 
 TODO
 
+<!-- FIGURE: Hybrid approach for robotics, STARFlow Policy: one autoregressive model that
+     plans in words, then generates continuous actions conditioned on that plan.
+     Source: https://x.com/thoma_gu/status/2133699760267595830, project page
+     https://starflow-policy.github.io/ (overview video at
+     /static/supplementary/media/heroes/starflow-policy-overview.mp4). -->
+<figure>
+  <p><em>[Video placeholder]</em> STARFlow Policy planning in words, then acting (<a href="https://starflow-policy.github.io/">project page</a>).</p>
+  <figcaption>
+    <p>TODO caption <a class="cite" href="#ref-2">[2]</a>.</p>
+  </figcaption>
+</figure>
+
 ## Section Three
 
-TODO
+TODO: video models. Meta released Muse Video 2 on Dec 16 2026 (4-30 s clips with synced
+sound, continuation from a clip's last frame, video-to-video editing; reported #1 on the
+Arena text-to-video leaderboard).
+
+<!-- FIGURE: Muse Video 2 example clip. Source TBD (Meta's launch page). -->
+<figure>
+  <p><em>[Video placeholder]</em> Muse Video 2 example.</p>
+  <figcaption>
+    <p>TODO caption <a class="cite" href="#ref-3">[3]</a>.</p>
+  </figcaption>
+</figure>
 
 ---
 
@@ -35,6 +67,8 @@ TODO: closing note.
 <section class="references" aria-labelledby="references">
 <h2 id="references">References</h2>
 <ol>
-  <li id="ref-1">TODO</li>
+  <li id="ref-1">Physical Intelligence. π₁ (Dec 2026). TODO: link to official announcement. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a>.</li>
+  <li id="ref-2">TODO: Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
+  <li id="ref-3">Meta. Muse Video 2 (Dec 2026). TODO: link to Meta's launch page.</li>
 </ol>
 </section>
