@@ -36,6 +36,9 @@ So, slowly, end-to-end became the default. Robot policies went from pixels to to
 
 Data and architecture were everything.
 
+{{< figure-svg src="hybrid-comic-before.svg"
+    caption="The first hybrid era: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that." >}}
+
 ## What End-to-End Asked of Us
 
 Philosophically, it was hard for the community to leave its prior work behind, because end-to-end deep learning asked a lot. Interpretability was hand-wavy for neural networks. Controllability was difficult. Editability was non-existent: you cannot ask the weights to change one thing, and making something different usually meant a whole new forward pass, or a whole new training run.
@@ -53,6 +56,11 @@ The current agentic revolution is a strange one, and it is making us rethink wha
 The reason is simple. **Agentic AI systems are essentially automating engineers.** The job of an engineer is to write code, check the output, tweak parameters until the output matches what was expected, and verify that it all works. That loop has improved immensely thanks to reinforcement learning with verifiable rewards (RLVR) <a class="cite" href="#ref-14">[14]</a>, <a class="cite" href="#ref-15">[15]</a>, where models are trained against outcomes that can be checked automatically, like unit tests passing. Coding agents now resolve a large fraction of real GitHub issues end to end <a class="cite" href="#ref-16">[16]</a>.
 
 If engineering can be automated, and the automated engineer can generalize, that flips the script for hybrids. The engineer babysitting the intermediate representation was exactly what made hybrids fail to scale. Hand that job to an agent, and the hybrid is back.
+
+This is also where the bitter lesson comes back in, from the other side. For a decade, its practical reading was simple: do everything end-to-end, because end-to-end was the only thing that scaled with data and compute. Duh. Hand-engineering did not scale, since every new scene, robot or task needed another round of a person's time. But that is no longer the case. Engineering a solution with RLVR-trained agents scales too: more compute buys more attempts, more checks and better fixes, with no person in the loop. The bitter lesson never said "no structure". It said bet on what scales. And now, hybrids scale.
+
+{{< figure-svg src="hybrid-comic-now.svg"
+    caption="The hybrid era, take two: the agent does the engineering, and it scales." >}}
 
 ## Having Our Cake and Eating It Too
 
