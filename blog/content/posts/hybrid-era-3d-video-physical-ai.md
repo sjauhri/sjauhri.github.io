@@ -52,6 +52,22 @@ TODO: video models. Meta released Muse Video 2 on Dec 16 2026 (4-30 s clips with
 sound, continuation from a clip's last frame, video-to-video editing; reported #1 on the
 Arena text-to-video leaderboard).
 
+<!-- CANDIDATES, video model + agent hybrids (pick from these once the gist is in):
+     - ReGen (NeurIPS 2026), arXiv 2612.21024, https://chenguolin.github.io/projects/regen
+       VLM planner + causal diffusion video generator, sense-plan-act-verify loop.
+     - NEWTON, arXiv 2605.18396, https://Newton026.github.io/newton
+       Trained planner calls physics tools around a frozen video model (LTX-Video, Veo-3.1);
+       VideoPhy-2 joint accuracy 21.4->29.7 (LTX), 30.7->37.4 (Veo).
+     - StateStream, arXiv 2611.40451, https://colezwhy.github.io/statestream-page/
+       Agent keeps a persistent world-state program over a frozen video generator.
+     - Survey: Video Generation Meets Agent Harness, arXiv 2610.40191, https://agentic-videogen.github.io/
+       Engines/agent-written programs hold world state, video models render. -->
+
+<!-- 3D HYBRID EXAMPLE: SimNet++ (Meng, Jauhri, Dai; TUM), arXiv 2612.13621,
+     https://kaldir.vc.cit.tum.de/simnetpp/, intro video https://youtu.be/8OmgbEpPqBw
+     MLLM agents turn ScanNet++ captures into part-based scene/object programs with articulation
+     and physics, then physically refine. 1,006 scenes, 189k objects, 224k joints. -->
+
 <!-- FIGURE: Muse Video 2 example clip. Source TBD (Meta's launch page). -->
 <figure>
   <p><em>[Video placeholder]</em> Muse Video 2 example.</p>
