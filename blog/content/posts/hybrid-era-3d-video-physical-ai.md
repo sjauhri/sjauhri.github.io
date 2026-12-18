@@ -5,7 +5,7 @@ draft: true
 ShowToc: false
 description: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
 summary: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
-# Share card for X/LinkedIn and the cover on the blog index: 2400x1260 (1.91:1).
+# Share card for X/LinkedIn and the cover on the blog index: 1689x884 (1.91:1), no title so previews do not repeat it.
 socialImage: "/images/hybrid-era-card.jpg"
 cover:
   image: "/images/hybrid-era-card.jpg"
