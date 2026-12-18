@@ -1,12 +1,13 @@
 ---
-title: "Welcome Back to the Hybrid Era of 3D, Video, & Physical AI"
+title: "Welcome Back to Hybrid 3D, Video & Physical AI"
 date: 2026-12-18
 draft: true
 ShowToc: false
 description: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
 summary: "For a decade, end-to-end learning beat every half-engineered, half-learned hybrid. Agents that automate the engineer are changing that."
-# The comic doubles as the share card for X/LinkedIn and the blog index cover: 1691x885 (1.91:1), no title so previews do not repeat it.
-socialImage: "/images/hybrid-era-comic.jpg"
+# Share card for X/LinkedIn: the comic with blank space along the bottom, where X overlays the title (1691x885, 1.91:1).
+# No title in the image, since X and LinkedIn both show it.
+socialImage: "/images/hybrid-era-card.jpg"
 cover:
   image: "/images/hybrid-era-comic.jpg"
   alt: "Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock."
