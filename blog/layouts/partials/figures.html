@@ -73,6 +73,31 @@
     height: auto;
   }
 
+  /* Side-by-side pair (figure-svg-pair): breaks out of the text column on
+     wide screens so each panel stays legible, stacks on narrow ones. */
+  .post-content figure.figure-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: min(1180px, 94vw);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .post-content figure.figure-pair > figcaption {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 900px) {
+    .post-content figure.figure-pair {
+      grid-template-columns: 1fr;
+      width: 100%;
+      left: 0;
+      transform: none;
+    }
+  }
+
   /* Light tokens are the default. */
   svg.diagram {
     --dg-ink: #0f172a;

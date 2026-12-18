@@ -1,0 +1,19 @@
+{{- /* Two inlined SVGs side by side in one <figure>, e.g. a before/after pair.
+       Same inlining as figure-svg (so the theme toggle reaches them). On wide
+       screens the figure breaks out of the text column to give each panel room;
+       on narrow screens the panels stack.
+
+       Usage: {{< figure-svg-pair left="a.svg" right="b.svg" caption="..." >}} */ -}}
+<figure class="figure-diagram figure-pair">
+  {{- range slice (.Get "left") (.Get "right") }}
+  {{- $src := printf "diagrams/%s" . }}
+  {{- with resources.Get $src }}
+  <div class="figure-pair-panel">{{ .Content | safeHTML }}</div>
+  {{- else }}
+  {{- errorf "figure-svg-pair: no such asset %q (looked in assets/%s)" $src $src }}
+  {{- end }}
+  {{- end }}
+  {{- with .Get "caption" }}
+  <figcaption><p>{{ . | markdownify }}</p></figcaption>
+  {{- end }}
+</figure>

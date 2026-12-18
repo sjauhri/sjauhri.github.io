@@ -16,6 +16,9 @@ summary: "For a decade, end-to-end learning beat every half-engineered, half-lea
 
 When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went. For the next decade, the answer was that you could not have your cake and eat it too. That is finally changing.
 
+{{< figure-svg-pair left="hybrid-comic-before.svg" right="hybrid-comic-now.svg"
+    caption="Then: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that. Now: the agent does the engineering, and it scales." >}}
+
 ## The First Hybrid Era
 
 Take robotics as an example. A popular recipe was to keep a systematic task and motion planner as the "System 2" reasoner, deciding what to do and in what order, and combine it with learned "System 1" skills that handled the actual contact with the world <a class="cite" href="#ref-1">[1]</a>. Networks were trained to guide the planner <a class="cite" href="#ref-2">[2]</a>, or the planner was swapped for a language model that chained together a library of learned skills <a class="cite" href="#ref-3">[3]</a>. The structure stayed engineered, and learning lived inside the boxes.
@@ -36,9 +39,6 @@ So, slowly, end-to-end became the default. Robot policies went from pixels to to
 
 Data and architecture were everything.
 
-{{< figure-svg src="hybrid-comic-before.svg"
-    caption="The first hybrid era: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that." >}}
-
 ## What End-to-End Asked of Us
 
 Philosophically, it was hard for the community to leave its prior work behind, because end-to-end deep learning asked a lot. Interpretability was hand-wavy for neural networks. Controllability was difficult. Editability was non-existent: you cannot ask the weights to change one thing, and making something different usually meant a whole new forward pass, or a whole new training run.
@@ -58,9 +58,6 @@ The reason is simple. **Agentic AI systems are essentially automating engineers.
 If engineering can be automated, and the automated engineer can generalize, that flips the script for hybrids. The engineer babysitting the intermediate representation was exactly what made hybrids fail to scale. Hand that job to an agent, and the hybrid is back.
 
 This is also where the bitter lesson comes back in, from the other side. For a decade, its practical reading was simple: do everything end-to-end, because end-to-end was the only thing that scaled with data and compute. Duh. Hand-engineering did not scale, since every new scene, robot or task needed another round of a person's time. But that is no longer the case. Engineering a solution with RLVR-trained agents scales too: more compute buys more attempts, more checks and better fixes, with no person in the loop. The bitter lesson never said "no structure". It said bet on what scales. And now, hybrids scale.
-
-{{< figure-svg src="hybrid-comic-now.svg"
-    caption="The hybrid era, take two: the agent does the engineering, and it scales." >}}
 
 ## Having Our Cake and Eating It Too
 
