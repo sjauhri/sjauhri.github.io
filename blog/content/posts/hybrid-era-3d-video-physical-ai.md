@@ -9,14 +9,17 @@ summary: "For a decade, end-to-end learning beat every half-engineered, half-lea
 socialImage: "/images/hybrid-era-card.jpg"
 cover:
   image: "/images/hybrid-era-card.jpg"
-  alt: "Two comic panels. 2019: inside a box labelled HYBRID: ENGINEERED + LEARNED, a human engineer struggles with tools to hand-build a crude 3D scene that a neural network turns into a blurry video, while a Bitter Lesson Bro says: End-to-end learning only. Hybrids won't generalize... 2026: a focused AI agent uses the same tools to build a clean 3D scene and a crisp video. It says: You're absolutely right! Performance is still only 95%. The Bro is stunned."
-  # The post itself opens with the same two panels, larger, so the cover is shown only on the index.
+  alt: "Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock."
+  # The post itself opens with the full comic, so the cover is shown only on the index.
   hiddenInSingle: true
   relative: false
 ---
 
-{{< figure-svg-pair left="hybrid-comic-before.svg" right="hybrid-comic-now.svg"
-    caption="Then: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that. Now: the agent does the engineering, and it scales." >}}
+<figure>
+  <img src="/images/hybrid-era-comic.jpg" loading="eager" width="1448" height="1086"
+       alt="Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock.">
+  <figcaption>Then: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that. Now: the agent does the engineering, and it scales. (Image generated with GPT Image 2.)</figcaption>
+</figure>
 
 When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went. For the next decade, the answer was that you could not have your cake and eat it too. That is finally changing.
 
