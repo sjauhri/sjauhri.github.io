@@ -68,7 +68,7 @@ This is also where the bitter lesson comes back in, from the other side. For a d
 
 And this time, we may actually get to have our cake and eat it too. Hybrid approaches driven by agents keep the properties end-to-end took away. The intermediate representation is code, a scene file or a plan written in words, so a person (or another agent) can read it, edit it, and steer it.
 
-**Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-17">[17]</a>. Code agents can now build those previs scenes in Blender themselves, from spatial blockouts all the way to articulated actions and part geometry <a class="cite" href="#ref-18">[18]</a>. Research systems go further and put a planner in the loop with the video model: one plans the next segment, renders it and checks the result <a class="cite" href="#ref-19">[19]</a>, another has a trained planner call physics tools around an unmodified video generator and improves physical plausibility for both open and closed models <a class="cite" href="#ref-20">[20]</a>.
+**Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-17">[17]</a>. Code agents can now build those previs scenes in Blender themselves, from spatial blockouts all the way to articulated actions and part geometry <a class="cite" href="#ref-18">[18]</a>. Video-Coder trains exactly that kind of agent with RL: it writes code that builds a dynamic 3D draft of the scene, and the draft's structure and motion steer a downstream video generator <a class="cite" href="#ref-19">[19]</a>. The intermediate can also be lighter. Lyris has a vision-language model lay out a box for each object in the parts of the world the camera has not seen yet, then renders that layout along the camera path to guide a long video <a class="cite" href="#ref-20">[20]</a>, and LiVER has a scene agent turn instructions into a 3D scene whose layout, lighting and camera condition the video model <a class="cite" href="#ref-21">[21]</a>. Other systems put a planner in the loop with the video model: one plans the next segment, renders it and checks the result <a class="cite" href="#ref-22">[22]</a>, another has a trained planner call physics tools around an unmodified video generator and improves physical plausibility for both open and closed models <a class="cite" href="#ref-23">[23]</a>.
 
 <figure>
   <video src="/images/hybrid-muse-previs.mp4" style="max-width:400px;display:block;margin:0 auto" autoplay muted loop playsinline preload="metadata"
@@ -78,16 +78,16 @@ And this time, we may actually get to have our cake and eat it too. Hybrid appro
   </figcaption>
 </figure>
 
-**3D.** In SimNet++ <a class="cite" href="#ref-21">[21]</a>, agents reconstruct real scans as editable, part-based scene programs. Each object agent writes a reusable Blender program for its object, with parts, joints and physical properties, and the result can be inspected and edited in place and loaded straight into a simulator.
+**3D.** In SimNet++ <a class="cite" href="#ref-24">[24]</a>, agents reconstruct real scans as editable, part-based scene programs. Each object agent writes a reusable Blender program for its object, with parts, joints and physical properties, and the result can be inspected and edited in place and loaded straight into a simulator. Agents also build 3D worlds from scratch: InfiniDream has a vision-language model write procedural code for open-ended, photorealistic worlds, from the assets to their placement <a class="cite" href="#ref-25">[25]</a>, and SceneOrchestra plans a whole trajectory of tool calls to assemble and edit a scene in one pass <a class="cite" href="#ref-26">[26]</a>.
 
-{{< tabs caption="SimNet++ reconstructs real captures as editable scene programs that load straight into a simulator <a class='cite' href='#ref-21'>[21]</a>." >}}
+{{< tabs caption="SimNet++ reconstructs real captures as editable scene programs that load straight into a simulator <a class='cite' href='#ref-24'>[24]</a>." >}}
   {{< tab title="Real capture to scene program" src="/images/hybrid-simnetpp-overview.mp4" >}}
   {{< /tab >}}
   {{< tab title="Robot opening a drawer" src="/images/hybrid-simnetpp-drawer.mp4" >}}
   {{< /tab >}}
 {{< /tabs >}}
 
-**Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-22">[22]</a>. Coding agents tune controllers from numeric and natural-language feedback, and the tuned controllers hold up on held-out test cases <a class="cite" href="#ref-23">[23]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-24">[24]</a>. <!-- TODO: check these are the robotics examples you want; swap in others if you prefer. -->
+**Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-27">[27]</a>. Coding agents tune controllers from numeric and natural-language feedback, and the tuned controllers hold up on held-out test cases <a class="cite" href="#ref-28">[28]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-29">[29]</a>.
 
 There still are not quite any guarantees (sorry, safety researchers). But we are getting close to the original promise of deep learning, and it is an exciting time.
 
@@ -95,17 +95,17 @@ There still are not quite any guarantees (sorry, safety researchers). But we are
 
 In the next few years, I expect the field to develop rich hybrid approaches that can finally be used in industry too. A few predictions.
 
-**Do we still need neural generative models at all?** Yes. Not so fast! To get video that looks real, we still need renderers that work in high-dimensional spaces, so data-driven generative AI is still very much needed, just further down the chain. The previs sets the camera and the blocking, and the video model makes it look like the real world. Similarly, in robotics, learned skills trained on data will still be needed for anything beyond pick and place: dexterous in-hand manipulation <a class="cite" href="#ref-25">[25]</a>, folding laundry <a class="cite" href="#ref-10">[10]</a>, and the long tail of contact-rich tasks nobody can script.
+**Do we still need neural generative models at all?** Yes. Not so fast! To get video that looks real, we still need renderers that work in high-dimensional spaces, so data-driven generative AI is still very much needed, just further down the chain. The previs sets the camera and the blocking, and the video model makes it look like the real world. Similarly, in robotics, learned skills trained on data will still be needed for anything beyond pick and place: dexterous in-hand manipulation <a class="cite" href="#ref-30">[30]</a>, folding laundry <a class="cite" href="#ref-10">[10]</a>, and the long tail of contact-rich tasks nobody can script.
 
 <figure>
   <video src="/images/hybrid-rubiks-dexterous.mp4" autoplay muted loop playsinline preload="metadata"
          aria-label="A robot hand solving a Rubik's cube in its palm, shown sped up."></video>
   <figcaption>
-    <p>A learned in-hand manipulation policy solving a Rubik's cube, sped up 12× <a class="cite" href="#ref-25">[25]</a>: the kind of contact-rich skill that is learned from data, not scripted.</p>
+    <p>A learned in-hand manipulation policy solving a Rubik's cube, sped up 12× <a class="cite" href="#ref-30">[30]</a>: the kind of contact-rich skill that is learned from data, not scripted.</p>
   </figcaption>
 </figure>
 
-**If we just fine-tune LLM-style architectures, do we still need two stages?** π1 <a class="cite" href="#ref-26">[26]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-27">[27]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because a frontier model will always be a good idea to babysit your robot policy, or to give a second, high-level opinion.
+**If we just fine-tune LLM-style architectures, do we still need two stages?** π1 <a class="cite" href="#ref-31">[31]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-32">[32]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because a frontier model will always be a good idea to babysit your robot policy, or to give a second, high-level opinion.
 
 Take the π1 clip below. The robot keeps working at the plastic container from the same spot and does get it open, but it takes a while. A high-level model choosing where to hold the plastic would likely get there much faster. A generalist expert on top will always be useful, so we are never going to be rid of it.
 
@@ -113,7 +113,7 @@ Take the π1 clip below. The robot keeps working at the plastic container from t
   <video src="/images/hybrid-pi1-container.mp4" autoplay muted loop playsinline preload="metadata"
          aria-label="A two-armed robot repeatedly working at the plastic lid of a container on a kitchen counter until it comes open."></video>
   <figcaption>
-    <p>A π1 robot working open a plastic container. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a> <a class="cite" href="#ref-26">[26]</a>.</p>
+    <p>A π1 robot working open a plastic container. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a> <a class="cite" href="#ref-31">[31]</a>.</p>
   </figcaption>
 </figure>
 
@@ -142,14 +142,19 @@ This is all great news.
   <li id="ref-16">C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, K. Narasimhan. <a href="https://arxiv.org/abs/2310.06770">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>. ICLR 2024.</li>
   <li id="ref-17">Meta. <a href="https://research.meta.ai/blog/muse-video2-and-image2">Introducing Muse Video 2 and Muse Image 2</a>. December 2026.</li>
   <li id="ref-18">C. Jiang, Z. Yang, Z. Li, et al. <a href="https://arxiv.org/abs/2612.02018">PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization</a>. arXiv 2026.</li>
-  <li id="ref-19">C. Lin, Y. Tang, W. Zheng, et al. <a href="https://arxiv.org/abs/2612.21024">ReGen: Agentic Video World Modeling with Synergized Reasoning and Generation</a>. NeurIPS 2026.</li>
-  <li id="ref-20">Y. Feng, J. Wang, C. Xu, et al. <a href="https://arxiv.org/abs/2605.18396">NEWTON: Agentic Planning for Physically Grounded Video Generation</a>. arXiv 2026.</li>
-  <li id="ref-21">Q. Meng, S. Jauhri, A. Dai. <a href="https://arxiv.org/abs/2612.13621">SimNet++: From Real Captures to Physically Interactive Worlds</a>. arXiv 2026.</li>
-  <li id="ref-22">Z. Wang, Y. Dang, X. Shi, et al. <a href="https://arxiv.org/abs/2611.16009">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a>. arXiv 2026.</li>
-  <li id="ref-23">D. Risi, C. Brugnara, M. Mejari, M. Forgione, L. Roveda, D. Piga. <a href="https://arxiv.org/abs/2612.22550">Agentic Controller Design from Quantitative and Natural-Language Feedback</a>. arXiv 2026.</li>
-  <li id="ref-24">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv 2025.</li>
-  <li id="ref-25">OpenAI, I. Akkaya, M. Andrychowicz, et al. <a href="https://arxiv.org/abs/1910.07113">Solving Rubik's Cube with a Robot Hand</a>. arXiv 2019.</li>
-  <li id="ref-26">Physical Intelligence. π1 (December 2026). TODO: link to the official blog post / paper.</li>
-  <li id="ref-27">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
+  <li id="ref-19">C. Wang, S. Gao, J. Hu, et al. <a href="https://arxiv.org/abs/2611.09894">Video-Coder: Reinforcing Agentic Coding for Video Generation</a>. arXiv 2026.</li>
+  <li id="ref-20">C. Wang, J. Huang, R. de Lutio, et al. <a href="https://arxiv.org/abs/2611.31239">Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory</a>. arXiv 2026.</li>
+  <li id="ref-21">Z. Cai, T. Yang, Z. Chang, et al. <a href="https://arxiv.org/abs/2604.07966">Lighting-grounded Video Generation with Renderer-based Agent Reasoning</a>. CVPR 2026.</li>
+  <li id="ref-22">C. Lin, Y. Tang, W. Zheng, et al. <a href="https://arxiv.org/abs/2612.21024">ReGen: Agentic Video World Modeling with Synergized Reasoning and Generation</a>. NeurIPS 2026.</li>
+  <li id="ref-23">Y. Feng, J. Wang, C. Xu, et al. <a href="https://arxiv.org/abs/2605.18396">NEWTON: Agentic Planning for Physically Grounded Video Generation</a>. arXiv 2026.</li>
+  <li id="ref-24">Q. Meng, S. Jauhri, A. Dai. <a href="https://arxiv.org/abs/2612.13621">SimNet++: From Real Captures to Physically Interactive Worlds</a>. arXiv 2026.</li>
+  <li id="ref-25">Y.-C. Huang, H.-J. Chien, Z.-H. Huang, et al. <a href="https://arxiv.org/abs/2610.26853">InfiniDream: Open-Ended Photorealistic 3D Worlds Through Procedural Generation</a>. arXiv 2026.</li>
+  <li id="ref-26">Y. He, K. Yu, M. Zwicker. <a href="https://arxiv.org/abs/2604.19907">SceneOrchestra: Efficient Agentic 3D Scene Synthesis via Full Tool-Call Trajectory Generation</a>. ECCV 2026.</li>
+  <li id="ref-27">Z. Wang, Y. Dang, X. Shi, et al. <a href="https://arxiv.org/abs/2611.16009">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a>. arXiv 2026.</li>
+  <li id="ref-28">D. Risi, C. Brugnara, M. Mejari, M. Forgione, L. Roveda, D. Piga. <a href="https://arxiv.org/abs/2612.22550">Agentic Controller Design from Quantitative and Natural-Language Feedback</a>. arXiv 2026.</li>
+  <li id="ref-29">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv 2025.</li>
+  <li id="ref-30">OpenAI, I. Akkaya, M. Andrychowicz, et al. <a href="https://arxiv.org/abs/1910.07113">Solving Rubik's Cube with a Robot Hand</a>. arXiv 2019.</li>
+  <li id="ref-31">Physical Intelligence. <a href="https://www.pi.website/blog/pi1">π<sub>1</sub>: Expanding the Horizon of Physical Autonomy</a> (<a href="https://www.pi.website/download/pi1.pdf">tech report</a>). December 2026.</li>
+  <li id="ref-32">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
 </ol>
 </section>
