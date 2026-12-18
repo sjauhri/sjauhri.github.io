@@ -9,7 +9,7 @@ summary: "For a decade, end-to-end learning beat every half-engineered, half-lea
 socialImage: "/images/hybrid-era-card.jpg"
 cover:
   image: "/images/hybrid-era-card.jpg"
-  alt: "Two comic panels. 2016: inside a HYBRID box, a human engineer struggles with tools to hand-build a crude 3D scene that a neural network turns into a blurry video, while a Bitter Lesson Bro says: End-to-end learning only. Hybrids won't generalize... 2026: a focused AI agent uses the same tools to build a clean 3D scene and a crisp video. It says: You're absolutely right! Performance is still only 95%. The Bro is stunned."
+  alt: "Two comic panels. 2019: inside a box labelled HYBRID: ENGINEERED + LEARNED, a human engineer struggles with tools to hand-build a crude 3D scene that a neural network turns into a blurry video, while a Bitter Lesson Bro says: End-to-end learning only. Hybrids won't generalize... 2026: a focused AI agent uses the same tools to build a clean 3D scene and a crisp video. It says: You're absolutely right! Performance is still only 95%. The Bro is stunned."
   # The post itself opens with the same two panels, larger, so the cover is shown only on the index.
   hiddenInSingle: true
   relative: false
