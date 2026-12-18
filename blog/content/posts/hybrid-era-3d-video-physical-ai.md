@@ -16,7 +16,7 @@ cover:
 ---
 
 <figure>
-  <img src="/images/hybrid-era-comic.jpg" loading="eager" width="1448" height="1086"
+  <img src="/images/hybrid-era-comic.jpg" loading="eager" width="1431" height="1015"
        alt="Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock.">
   <figcaption>Then: a person builds and tunes the intermediate representation by hand, and the neural renderer can only be as good as that. Now: the agent does the engineering, and it scales. (Image generated with GPT Image 2.)</figcaption>
 </figure>
