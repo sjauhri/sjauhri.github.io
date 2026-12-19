@@ -1,6 +1,7 @@
 {{- /* Copied from themes/PaperMod/layouts/_partials/templates/twitter_cards.html.
-       One change: a post's socialImage param, when set, is used for the share
-       card instead of the cover (the cover GIF is too large for X/LinkedIn).
+       Two changes: a post's socialImage param, when set, is used for the share
+       card instead of the cover (the cover GIF is too large for X/LinkedIn),
+       and a post's socialTitle param, when set, replaces the title in link previews.
        When updating the theme, diff against its copy. */ -}}
 {{- if .Params.socialImage -}}
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +23,7 @@
 {{- end }}
 {{- end }}
 
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- with or .Params.socialTitle .Title site.Title site.Params.title | plainify }}
   <meta name="twitter:title" content="{{ . }}">
 {{- end }}
 
