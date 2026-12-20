@@ -3,8 +3,8 @@ title: "Welcome Back to the Hybrid Era of 3D, Video, & Physical AI"
 date: 2026-12-18
 draft: true
 ShowToc: false
-description: "For years, AI researchers had to choose between controllable hybrid methods and the raw performance of black-box, end-to-end learning. Now that agents can do the engineering, we can have our cake and eat it too."
-summary: "For years, AI researchers had to choose between controllable hybrid methods and the raw performance of black-box, end-to-end learning. Now that agents can do the engineering, we can have our cake and eat it too."
+description: "For years, AI researchers had to choose between controllable hybrid methods and the raw performance of black-box, end-to-end learning. Now that agents can do the engineering, we can finally have both."
+summary: "For years, AI researchers had to choose between controllable hybrid methods and the raw performance of black-box, end-to-end learning. Now that agents can do the engineering, we can finally have both."
 # Share card for X/LinkedIn: the wide comic on a 1.91:1 canvas (1691x885), with blank space along the bottom where X overlays the title.
 # No title in the image, since X and LinkedIn both show it. The 4:3-based alternative is /images/hybrid-era-card.jpg.
 socialImage: "/images/hybrid-era-card-wide.jpg"
