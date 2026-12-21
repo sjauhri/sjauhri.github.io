@@ -27,13 +27,13 @@ When the deep learning revolution began, many researchers kept the structure the
 
 ## The First Hybrid Era
 
-Take robotics as an example. A popular recipe was to keep a systematic task and motion planner as the "System 2" reasoner, deciding what to do and in what order, and combine it with learned "System 1" skills that handled the actual contact with the world <a class="cite" href="#ref-1">[1]</a>. OpenAI's robot hand that solved a Rubik's cube is the famous example: a classic solver algorithm picked the turns, and a learned policy did the finger work <a class="cite" href="#ref-2">[2]</a>. Networks were trained to guide the planner <a class="cite" href="#ref-3">[3]</a>, or the planner was swapped for a language model that chained together a library of learned skills <a class="cite" href="#ref-4">[4]</a>. The structure stayed engineered, and learning lived inside the boxes.
+Take robotics as an example. A popular recipe was to keep a systematic task and motion planner as the "System 2" reasoner, deciding what to do and in what order, and combine it with learned "System 1" skills that handled the actual contact with the world <a class="cite" href="#ref-1">[1]</a>. TossingBot is a clean example of the idea: a physics model estimates how fast to throw an object so it lands in the target box, and a network learns only the correction on top, for objects that fly differently than the physics expects <a class="cite" href="#ref-2">[2]</a>. Networks were trained to guide the planner <a class="cite" href="#ref-3">[3]</a>, or the planner was swapped for a language model that chained together a library of learned skills <a class="cite" href="#ref-4">[4]</a>. The structure stayed engineered, and learning lived inside the boxes.
 
 <figure>
-  <video src="/images/hybrid-rubiks-dexterous.mp4" autoplay muted loop playsinline preload="metadata"
-         aria-label="A robot hand solving a Rubik's cube in its palm, shown sped up."></video>
+  <video src="/images/hybrid-tossingbot.mp4" autoplay muted loop playsinline preload="metadata"
+         aria-label="A robot arm grasps an object from a cluttered bin and throws it into a box. Then a slide titled Key Ideas shows a hybrid controller for throwing: Physics gives an initial estimate v-hat, Deep Learning adds a data-driven residual delta, and v-hat plus delta equals the final throwing velocity."></video>
   <figcaption>
-    <p>A famous hybrid: a classic solver picks the sequence of turns, and a learned policy moves the fingers to make each one. Sped up 12× <a class="cite" href="#ref-2">[2]</a>.</p>
+    <p>A classic hybrid: physics gives an initial estimate of the throwing velocity, and a network adds a learned residual <a class="cite" href="#ref-2">[2]</a>. Clip from the authors' video.</p>
   </figcaption>
 </figure>
 
@@ -130,7 +130,7 @@ So the most important thing to get right over the next few years is what we veri
 <h2 id="references">References</h2>
 <ol>
   <li id="ref-1">C. R. Garrett, R. Chitnis, R. Holladay, B. Kim, T. Silver, L. P. Kaelbling, T. Lozano-Pérez. <a href="https://arxiv.org/abs/2010.01083">Integrated Task and Motion Planning</a>. Annual Review of Control, Robotics, and Autonomous Systems 2021.</li>
-  <li id="ref-2">OpenAI, I. Akkaya, M. Andrychowicz, et al. <a href="https://arxiv.org/abs/1910.07113">Solving Rubik's Cube with a Robot Hand</a>. arXiv 2019.</li>
+  <li id="ref-2">A. Zeng, S. Song, J. Lee, A. Rodriguez, T. Funkhouser. <a href="https://arxiv.org/abs/1903.11239">TossingBot: Learning to Throw Arbitrary Objects with Residual Physics</a>. RSS 2019 / IEEE T-RO 2020. <a href="https://tossingbot.cs.princeton.edu/">Project page</a>.</li>
   <li id="ref-3">D. Driess, J.-S. Ha, M. Toussaint. <a href="https://arxiv.org/abs/2006.05398">Deep Visual Reasoning: Learning to Predict Action Sequences for Task and Motion Planning from an Initial Scene Image</a>. RSS 2020.</li>
   <li id="ref-4">M. Ahn, A. Brohan, N. Brown, et al. <a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a>. CoRL 2022.</li>
   <li id="ref-5">A. Tewari, O. Fried, J. Thies, et al. <a href="https://arxiv.org/abs/2004.03805">State of the Art on Neural Rendering</a>. Computer Graphics Forum (Eurographics STAR) 2020.</li>
