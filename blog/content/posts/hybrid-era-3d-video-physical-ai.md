@@ -21,7 +21,6 @@ cover:
 <figure>
   <img src="/images/hybrid-era-comic-4x3.jpg" loading="eager" width="1431" height="1073"
        alt="Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock.">
-  <figcaption>Image generated with GPT Image 2.</figcaption>
 </figure>
 
 When the deep learning revolution began, many researchers rushed to combine what they already knew how to engineer with the parts that deep learning did well. Years of engineering expertise were not going to be thrown away, so the natural move was to keep the engineered structure and let a network fill in the pieces that were hard to write by hand. You got the performance of learning and the control of engineering. Or so the hope went...
@@ -172,4 +171,5 @@ So the most important thing to get right over the next few years is what we veri
   <li id="ref-32">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
   <li id="ref-33">M. J. Black. <a href="https://x.com/Michael_J_Black/status/2129106508986093592">Good Old-Fashioned Computer Vision (GOFCV) is different from Good Old-Fashioned AI</a>. Post on X, December 2026.</li>
 </ol>
+<p>The opening comic was generated with GPT Image 2.</p>
 </section>
