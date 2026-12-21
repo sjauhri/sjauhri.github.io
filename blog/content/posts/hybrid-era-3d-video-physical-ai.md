@@ -87,8 +87,8 @@ This time, we don't have to choose. End-to-end models supply the horsepower, and
 
 **3D.** Agents now reconstruct the real world, not just generate new ones. Earlier work already turned scanned objects into code that spells out their parts and joints <a class="cite" href="#ref-27">[27]</a>. In our SimNet++ <a class="cite" href="#ref-28">[28]</a>, agents reconstruct whole real scans as editable, part-based scene programs: each object agent writes a reusable Blender program for its object, with parts, joints and physical properties. LiteReality-Agent treats reconstructing a room as a coding problem, editing a script that builds the scene until it matches the RGB-D scan <a class="cite" href="#ref-29">[29]</a>. The payoff is that the result can be simulated, not just looked at. An image-to-3D model hands back one fused mesh; an agent can loop over a keyboard and give every key its own joint.
 
-{{< tabs caption="SimNet++ reconstructs real captures as editable scene programs that load straight into a simulator, articulated parts included <a class='cite' href='#ref-28'>[28]</a>." >}}
-  {{< tab title="Real capture to scene program" src="/images/hybrid-simnetpp-overview.mp4" >}}
+{{< tabs caption="SimNet++ turns a real capture into an editable sim twin that loads straight into a simulator, articulated parts included. The swipe shows the real input and the reconstructed twin rendered from the same camera <a class='cite' href='#ref-28'>[28]</a>." >}}
+  {{< tab title="Real capture vs. sim twin" src="/images/hybrid-simnetpp-real-vs-twin.mp4" >}}
   {{< /tab >}}
   {{< tab title="Robot opening a drawer" src="/images/hybrid-simnetpp-drawer.mp4" >}}
   {{< /tab >}}
