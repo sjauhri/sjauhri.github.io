@@ -31,9 +31,9 @@ Take robotics as an example. A popular recipe was to keep a systematic task and 
 
 <figure>
   <video src="/images/hybrid-tossingbot.mp4" poster="/images/hybrid-tossingbot-poster.jpg" autoplay muted loop playsinline preload="metadata"
-         aria-label="A robot arm grasps an object from a cluttered bin and throws it into a box. Then a slide titled Key Ideas shows a hybrid controller for throwing: Physics gives an initial estimate v-hat, Deep Learning adds a data-driven residual delta, and v-hat plus delta equals the final throwing velocity."></video>
+         aria-label="A robot arm throws a banana into a box. Then the TossingBot architecture: an RGB-D heightmap feeds a perception network, then a grasping network and a throwing network. A physics box outputs an initial velocity estimate v-hat, and the throwing network adds a residual delta to it. Finally a slide titled Key Ideas: a hybrid controller for throwing, physics initial estimate plus deep learning data-driven residual."></video>
   <figcaption>
-    <p>A classic hybrid: physics gives an initial estimate of the throwing velocity, and a network adds a learned residual <a class="cite" href="#ref-2">[2]</a>. Clip from the authors' video.</p>
+    <p>A classic hybrid. Learned networks pick where to grasp, a physics model gives an initial estimate of the throwing velocity (v̂), and a throwing network adds only a learned residual (δ) on top <a class="cite" href="#ref-2">[2]</a>. Clip from the authors' video.</p>
   </figcaption>
 </figure>
 
@@ -50,9 +50,9 @@ A hybrid was only as good as the engineering behind its intermediate representat
 So, slowly, end-to-end became the default. Robot policies went from pixels to torques <a class="cite" href="#ref-9">[9]</a> and then to large vision-language-action models <a class="cite" href="#ref-10">[10]</a>. Video models dropped explicit 3D and learned to simulate the world directly from data <a class="cite" href="#ref-11">[11]</a>. Even in 3D, feed-forward networks replaced hand-built reconstruction pipelines <a class="cite" href="#ref-12">[12]</a>, and novel-view synthesis moved towards minimal 3D inductive bias <a class="cite" href="#ref-13">[13]</a>. Entire PhDs were spent moving away from hybrids and scaling up data. Data and architecture were the only things that mattered.
 
 <figure>
-  <img src="/images/hybrid-levine-visuomotor.png" loading="lazy" width="1837" height="330"
-       alt="Network diagram: a 240 by 240 RGB camera image passes through three convolutional layers, a spatial softmax that produces feature points, and three fully connected layers, joined by the robot configuration, ending in 7 motor torques.">
-  <figcaption>End-to-end in one picture: camera pixels go in, motor torques come out, and everything in between is learned <a class="cite" href="#ref-9">[9]</a>.</figcaption>
+  <img src="/images/hybrid-end-to-end.png" loading="lazy" width="2040" height="927"
+       alt="Two rows. Robotics, 2016: a robot camera image goes into one neural network, which outputs motor torques for the arm. Video, 2024: a text prompt about a woman walking down a neon-lit Tokyo street goes into one neural network, which outputs video frames of exactly that.">
+  <figcaption>End-to-end in one picture. Robotics: camera pixels in, motor torques out <a class="cite" href="#ref-9">[9]</a>. Video: a text prompt in, video pixels out <a class="cite" href="#ref-11">[11]</a>. Everything in between is learned. Images from the papers.</figcaption>
 </figure>
 
 That win came at a price. Neural networks were hard to interpret and hard to control, and editing was nearly impossible: changing one thing meant changing weights, usually with a whole new training run. A few researchers kept talking about control, interpretability and guarantees to anyone who would listen. Most went end-to-end anyway: not every problem needed guarantees, and the flashier demo won.
