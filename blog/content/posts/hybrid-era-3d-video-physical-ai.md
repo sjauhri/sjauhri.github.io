@@ -30,30 +30,30 @@ When the deep learning revolution began, many researchers kept the structure the
 Take robotics as an example. A popular recipe was to keep a systematic task and motion planner as the "System 2" reasoner, deciding what to do and in what order, and combine it with learned "System 1" skills that handled the actual contact with the world <a class="cite" href="#ref-1">[1]</a>. TossingBot is a clean example of the idea: a physics model estimates how fast to throw an object so it lands in the target box, and a network learns only the correction on top, for objects that fly differently than the physics expects <a class="cite" href="#ref-2">[2]</a>. Networks were trained to guide the planner <a class="cite" href="#ref-3">[3]</a>, or the planner was swapped for a language model that chained together a library of learned skills <a class="cite" href="#ref-4">[4]</a>. The structure stayed engineered, and learning lived inside the boxes.
 
 <figure>
-  <video src="/images/hybrid-tossingbot.mp4" autoplay muted loop playsinline preload="metadata"
+  <video src="/images/hybrid-tossingbot.mp4" poster="/images/hybrid-tossingbot-poster.jpg" autoplay muted loop playsinline preload="metadata"
          aria-label="A robot arm grasps an object from a cluttered bin and throws it into a box. Then a slide titled Key Ideas shows a hybrid controller for throwing: Physics gives an initial estimate v-hat, Deep Learning adds a data-driven residual delta, and v-hat plus delta equals the final throwing velocity."></video>
   <figcaption>
     <p>A classic hybrid: physics gives an initial estimate of the throwing velocity, and a network adds a learned residual <a class="cite" href="#ref-2">[2]</a>. Clip from the authors' video.</p>
   </figcaption>
 </figure>
 
-3D and video went through the same phase. For a while, the field kept the classical graphics pipeline, with meshes, materials, lighting and cameras, and replaced the renderer, or part of it, with a learned one <a class="cite" href="#ref-5">[5]</a>. Deferred neural rendering kept a mesh and learned the textures and the final image formation on top of it <a class="cite" href="#ref-6">[6]</a>. The gaming community had been doing a version of this for a long time: render with a conventional engine, then let a network upsample or enhance the frames, from DLSS <a class="cite" href="#ref-7">[7]</a> to making GTA V look photorealistic <a class="cite" href="#ref-8">[8]</a>.
-
-<figure>
-  <img src="/images/hybrid-epe-gta-zoom.jpg" loading="lazy" width="1936" height="480"
-       alt="Close-up of the same street scene twice. Left, labelled GTA V game engine: two black cars on a road with crisp, speckled game textures and bright, saturated colours. Right, labelled After the network: the same cars and road with the softer reflections, muted colours and slight blur of a real dashcam photo.">
-  <figcaption>The game engine renders the frame (left), and a network trained on real dashcam footage makes it look like a photo (right). Close-up crop from <a class="cite" href="#ref-8">[8]</a>.</figcaption>
-</figure>
+3D and video went through the same phase. For a while, the field kept the classical graphics pipeline, with meshes, materials, lighting and cameras, and replaced the renderer, or part of it, with a learned one <a class="cite" href="#ref-5">[5]</a>. Deferred neural rendering kept a mesh and learned the textures and the final image formation on top of it <a class="cite" href="#ref-6">[6]</a>. The gaming community had been doing a version of this for a long time: render with a conventional engine, then let a network upsample or enhance the frames, as DLSS does <a class="cite" href="#ref-7">[7]</a>.
 
 Many, many methods like this were proposed. Let's call them **hybrids**: half engineering, half deep learning, glued together by an intermediate representation such as a symbolic plan, a mesh or a set of lights.
 
 ## The Bitter Lesson and Its Price
 
-Again and again, these intermediate representations lost to direct end-to-end approaches: the bitter lesson <a class="cite" href="#ref-9">[9]</a> in action. General methods that learn from more data and compute beat methods that build in what we think we know. And hybrids lost for a simple reason. **They never generalized.**
+Again and again, these intermediate representations lost to direct end-to-end approaches: the bitter lesson <a class="cite" href="#ref-8">[8]</a> in action. General methods that learn from more data and compute beat methods that build in what we think we know. And hybrids lost for a simple reason. **They never generalized.**
 
 A hybrid was only as good as the engineering behind its intermediate representation. Where that representation could be engineered well, hybrids worked well. A planner over symbolic states does great at stacking blocks on a table, and DLSS works because the game engine hands the network exact depth and motion for every pixel. Step outside that zone, to deformable cloth, hair, liquids or a cluttered kitchen the planner has no symbols for, and hybrids fall apart. An engineer had to watch the outputs, tweak parameters until they looked right, and do it again for the next scene or task. That defeated the purpose: the whole point of learning was to not need a person in the loop.
 
-So, slowly, end-to-end became the default. Robot policies went from pixels to torques <a class="cite" href="#ref-10">[10]</a> and then to large vision-language-action models <a class="cite" href="#ref-11">[11]</a>. Video models dropped explicit 3D and learned to simulate the world directly from data <a class="cite" href="#ref-12">[12]</a>. Even in 3D, feed-forward networks replaced hand-built reconstruction pipelines <a class="cite" href="#ref-13">[13]</a>, and novel-view synthesis moved towards minimal 3D inductive bias <a class="cite" href="#ref-14">[14]</a>. Entire PhDs were spent moving away from hybrids and scaling up data. Data and architecture were the only things that mattered.
+So, slowly, end-to-end became the default. Robot policies went from pixels to torques <a class="cite" href="#ref-9">[9]</a> and then to large vision-language-action models <a class="cite" href="#ref-10">[10]</a>. Video models dropped explicit 3D and learned to simulate the world directly from data <a class="cite" href="#ref-11">[11]</a>. Even in 3D, feed-forward networks replaced hand-built reconstruction pipelines <a class="cite" href="#ref-12">[12]</a>, and novel-view synthesis moved towards minimal 3D inductive bias <a class="cite" href="#ref-13">[13]</a>. Entire PhDs were spent moving away from hybrids and scaling up data. Data and architecture were the only things that mattered.
+
+<figure>
+  <img src="/images/hybrid-levine-visuomotor.png" loading="lazy" width="1837" height="330"
+       alt="Network diagram: a 240 by 240 RGB camera image passes through three convolutional layers, a spatial softmax that produces feature points, and three fully connected layers, joined by the robot configuration, ending in 7 motor torques.">
+  <figcaption>End-to-end in one picture: camera pixels go in, motor torques come out, and everything in between is learned <a class="cite" href="#ref-9">[9]</a>.</figcaption>
+</figure>
 
 That win came at a price. Neural networks were hard to interpret and hard to control, and editing was nearly impossible: changing one thing meant changing weights, usually with a whole new training run. A few researchers kept talking about control, interpretability and guarantees to anyone who would listen. Most went end-to-end anyway: not every problem needed guarantees, and the flashier demo won.
 
@@ -63,38 +63,38 @@ Until now...
 
 ## Welcome Back to the Hybrid Era
 
-End-to-end is no longer the only way that works. The reason is simple. **Agentic AI systems are essentially automating engineers.** The job of an engineer is to write code, check the output, tweak parameters until the output matches what was expected, and verify that it all works. Agents have become good at this loop thanks to reinforcement learning with verifiable rewards (RLVR) <a class="cite" href="#ref-15">[15]</a>, <a class="cite" href="#ref-16">[16]</a>, where models are trained against outcomes that can be checked automatically. The checks are not limited to unit tests. An LLM can write robot reward code and keep the version whose trained policy succeeds most often <a class="cite" href="#ref-17">[17]</a>, write CAD programs scored by how closely the result matches a target shape <a class="cite" href="#ref-18">[18]</a>, or learn to segment images with rewards for how well its masks line up with the truth <a class="cite" href="#ref-19">[19]</a>.
+End-to-end is no longer the only way that works. The reason is simple. **Agentic AI systems are essentially automating engineers.** The job of an engineer is to write code, check the output, tweak parameters until the output matches what was expected, and verify that it all works. Agents have become good at this loop thanks to reinforcement learning with verifiable rewards (RLVR) <a class="cite" href="#ref-14">[14]</a>, <a class="cite" href="#ref-15">[15]</a>, where models are trained against outcomes that can be checked automatically. The checks are not limited to unit tests. An LLM can write robot reward code and keep the version whose trained policy succeeds most often <a class="cite" href="#ref-16">[16]</a>, write CAD programs scored by how closely the result matches a target shape <a class="cite" href="#ref-17">[17]</a>, or learn to segment images with rewards for how well its masks line up with the truth <a class="cite" href="#ref-18">[18]</a>.
 
 That flips the script for hybrids. The engineer babysitting the intermediate representation was exactly what kept them from scaling. Hand that job to an agent, and the hybrid is back.
 
 This is also where the bitter lesson comes back in, from the other side. For a decade, its practical reading was simple: do everything end-to-end, because nothing else scaled with data and compute. Duh. But engineering with RLVR-trained agents scales too: more compute buys more attempts, more checks, and algorithms custom-tuned to each situation, with no person in the loop. The bitter lesson never said "no structure". It said bet on what scales. And now, finally, hybrids scale.
 
-Is this just good old-fashioned AI, then? Not quite. Michael Black recently drew a useful line <a class="cite" href="#ref-20">[20]</a>. Good old-fashioned AI tried to write down how humans reason, and that failed: reasoning had to be learned from data. Good old-fashioned computer vision encoded the geometry and physics of the world, which are as true today as they were in 2000. His advice: "use math when you can and use reasoning when there's no math." That is the structure worth giving an agent: something that holds everywhere, like geometry, physics or a test that checks the result, not a hand-written algorithm that boxes the whole system in.
+Is this just good old-fashioned AI, then? Not quite. Michael Black recently drew a useful line <a class="cite" href="#ref-19">[19]</a>. Good old-fashioned AI tried to write down how humans reason, and that failed: reasoning had to be learned from data. Good old-fashioned computer vision encoded the geometry and physics of the world, which are as true today as they were in 2000. His advice: "use math when you can and use reasoning when there's no math." That is the structure worth giving an agent: something that holds everywhere, like geometry, physics or a test that checks the result, not a hand-written algorithm that boxes the whole system in.
 
 ## Having Our Cake and Eating It Too
 
 This time, we don't have to choose. End-to-end models supply the horsepower, and agent-driven hybrids hand back the steering wheel. The intermediate representation is code, a scene file or a plan written in words, so a person (or another agent) can read it, edit it, and steer it.
 
-**Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-21">[21]</a>. Alibaba's HappyWan runs inside Runway's agent, which gathers the reference images, clips and audio that steer it <a class="cite" href="#ref-22">[22]</a>. OpenAI's GPT-Ada built a rally car on a wet forest road in Blender from a written description, physics simulation and sound included, as a fully editable 3D world <a class="cite" href="#ref-23">[23]</a>. It tops Higgsfield's code-to-video leaderboard, ranked by blind human votes on videos rendered from each model's code, with GPT-6.3 Astra second <a class="cite" href="#ref-24">[24]</a>, <a class="cite" href="#ref-25">[25]</a>. And Video-Coder trains such an agent with RL: it writes code that builds a dynamic 3D draft of the scene, and the draft's structure and motion steer a downstream video generator <a class="cite" href="#ref-26">[26]</a>.
+**Video.** Muse Video 2 takes a rough 3D previs, a blockout with a stand-in mannequin and placeholder props, and turns it into a finished shot that follows its camera, blocking and timing <a class="cite" href="#ref-20">[20]</a>. Alibaba's HappyWan runs inside Runway's agent, which gathers the reference images, clips and audio that steer it <a class="cite" href="#ref-21">[21]</a>. OpenAI's GPT-Ada built a rally car on a wet forest road in Blender from a written description, physics simulation and sound included, as a fully editable 3D world <a class="cite" href="#ref-22">[22]</a>. It tops Higgsfield's code-to-video leaderboard, ranked by blind human votes on videos rendered from each model's code, with GPT-6.3 Astra second <a class="cite" href="#ref-23">[23]</a>, <a class="cite" href="#ref-24">[24]</a>. And Video-Coder trains such an agent with RL: it writes code that builds a dynamic 3D draft of the scene, and the draft's structure and motion steer a downstream video generator <a class="cite" href="#ref-25">[25]</a>.
 
 <figure>
   <video src="/images/hybrid-muse-previs.mp4" style="max-width:400px;display:block;margin:0 auto" autoplay muted loop playsinline preload="metadata"
          aria-label="Top: a rough 3D previs of a wooden mannequin running across clay cliffs and diving into the sea. Bottom: the film Muse Video 2 made from it, a man diving off a limestone clifftop into the sea."></video>
   <figcaption>
-    <p>A rough 3D previs (top) and the shot Muse Video 2 renders from it (bottom) <a class="cite" href="#ref-21">[21]</a>.</p>
+    <p>A rough 3D previs (top) and the shot Muse Video 2 renders from it (bottom) <a class="cite" href="#ref-20">[20]</a>.</p>
   </figcaption>
 </figure>
 
-**3D.** Agents now reconstruct the real world, not just generate new ones. Earlier work already turned scanned objects into code that spells out their parts and joints <a class="cite" href="#ref-27">[27]</a>. In our SimNet++ <a class="cite" href="#ref-28">[28]</a>, agents reconstruct whole real scans as editable, part-based scene programs: each object agent writes a reusable Blender program for its object, with parts, joints and physical properties. LiteReality-Agent treats reconstructing a room as a coding problem, editing a script that builds the scene until it matches the RGB-D scan <a class="cite" href="#ref-29">[29]</a>. The payoff is that the result can be simulated, not just looked at. An image-to-3D model hands back one fused mesh; an agent can loop over a keyboard and give every key its own joint.
+**3D.** Agents now reconstruct the real world, not just generate new ones. Earlier work already turned scanned objects into code that spells out their parts and joints <a class="cite" href="#ref-26">[26]</a>. In our SimNet++ <a class="cite" href="#ref-27">[27]</a>, agents reconstruct whole real scans as editable, part-based scene programs: each object agent writes a reusable Blender program for its object, with parts, joints and physical properties. LiteReality-Agent treats reconstructing a room as a coding problem, editing a script that builds the scene until it matches the RGB-D scan <a class="cite" href="#ref-28">[28]</a>. The payoff is that the result can be simulated, not just looked at. An image-to-3D model hands back one fused mesh; an agent can loop over a keyboard and give every key its own joint.
 
-{{< tabs caption="SimNet++ turns a real capture into an editable sim twin that loads straight into a simulator, articulated parts included. The swipe shows the real input and the reconstructed twin rendered from the same camera <a class='cite' href='#ref-28'>[28]</a>." >}}
+{{< tabs caption="SimNet++ turns a real capture into an editable sim twin that loads straight into a simulator, articulated parts included. The swipe shows the real input and the reconstructed twin rendered from the same camera <a class='cite' href='#ref-27'>[27]</a>." >}}
   {{< tab title="Real capture vs. sim twin" src="/images/hybrid-simnetpp-real-vs-twin.mp4" >}}
   {{< /tab >}}
   {{< tab title="Robot opening a drawer" src="/images/hybrid-simnetpp-drawer.mp4" >}}
   {{< /tab >}}
 {{< /tabs >}}
 
-**Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-30">[30]</a>. Language models can also write the control code itself, calling perception and control APIs instead of outputting actions <a class="cite" href="#ref-31">[31]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-32">[32]</a>.
+**Robotics.** Frontier LLMs now drive robots directly through tools, looking at camera images, deciding where the gripper should go next and reading the outcome <a class="cite" href="#ref-29">[29]</a>. Language models can also write the control code itself, calling perception and control APIs instead of outputting actions <a class="cite" href="#ref-30">[30]</a>. And generalist robot systems already split a high-level embodied reasoner, which plans and calls tools, from a VLA that executes <a class="cite" href="#ref-31">[31]</a>.
 
 There are still no guarantees (sorry, safety researchers). But we are getting close to what the first hybrid era promised: the performance of learning with the control of engineering.
 
@@ -102,23 +102,23 @@ There are still no guarantees (sorry, safety researchers). But we are getting cl
 
 In the next few years, I expect the field to develop rich hybrid approaches that can finally be used in industry too.
 
-**Can agents replace neural generative models?** Not so fast. Photoreal video still needs a learned generator, just further down the chain. Similarly, in robotics, learned skills trained on data will still be needed for anything contact-rich. A robot-use agent can plan a bimanual task well and still drop a round nesting doll, because nothing in its tool calls knows how to hold one <a class="cite" href="#ref-30">[30]</a>. Folding laundry <a class="cite" href="#ref-11">[11]</a> and the long tail of contact-rich tasks nobody can script are where learned policies earn their place.
+**Can agents replace neural generative models?** Not so fast. Photoreal video still needs a learned generator, just further down the chain. Similarly, in robotics, learned skills trained on data will still be needed for anything contact-rich. A robot-use agent can plan a bimanual task well and still drop a round nesting doll, because nothing in its tool calls knows how to hold one <a class="cite" href="#ref-29">[29]</a>. Folding laundry <a class="cite" href="#ref-10">[10]</a> and the long tail of contact-rich tasks nobody can script are where learned policies earn their place.
 
 <figure>
   <video src="/images/hybrid-rua-dolls-slip.mp4" style="max-width:480px;display:block;margin:0 auto" autoplay muted loop playsinline preload="metadata"
          aria-label="Simulated top-down view of two robot arms on a table with nesting dolls. One gripper lifts a round doll, which slips out and falls on its side."></video>
   <figcaption>
-    <p>A robot-use agent, a frontier model moving two arms through tool calls with no learned policy, loses a round nesting doll from an unstable grasp <a class="cite" href="#ref-30">[30]</a>.</p>
+    <p>A robot-use agent, a frontier model moving two arms through tool calls with no learned policy, loses a round nesting doll from an unstable grasp <a class="cite" href="#ref-29">[29]</a>.</p>
   </figcaption>
 </figure>
 
-**Can one model do both stages?** π1 <a class="cite" href="#ref-33">[33]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-34">[34]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because it will always help to have a frontier model babysit the policy, or give a high-level second opinion. In the π1 clip below, the robot keeps working at the container from the same spot and gets it open, but slowly. A high-level model choosing where to hold the plastic would likely get there faster.
+**Can one model do both stages?** π1 <a class="cite" href="#ref-32">[32]</a> reasons at the task level and the motion level inside one model, keeping a written plan and a memory of objects as it goes, and STARFlow Policy <a class="cite" href="#ref-33">[33]</a> plans in words and then generates continuous actions in the same autoregressive model. Not so fast here either. I think we will still want a separate System 2, because it will always help to have a frontier model babysit the policy, or give a high-level second opinion. In the π1 clip below, the robot keeps working at the container from the same spot and gets it open, but slowly. A high-level model choosing where to hold the plastic would likely get there faster.
 
 <figure>
   <video src="/images/hybrid-pi1-container.mp4" autoplay muted loop playsinline preload="metadata"
          aria-label="A two-armed robot repeatedly working at the plastic lid of a container on a kitchen counter until it comes open."></video>
   <figcaption>
-    <p>A π1 robot working open a plastic container. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a> <a class="cite" href="#ref-33">[33]</a>.</p>
+    <p>A π1 robot working open a plastic container. Clip via <a href="https://x.com/danialhasan/status/2133331469959401744">@danialhasan</a> <a class="cite" href="#ref-32">[32]</a>.</p>
   </figcaption>
 </figure>
 
@@ -136,33 +136,32 @@ So the most important thing to get right over the next few years is what we veri
   <li id="ref-5">A. Tewari, O. Fried, J. Thies, et al. <a href="https://arxiv.org/abs/2004.03805">State of the Art on Neural Rendering</a>. Computer Graphics Forum (Eurographics STAR) 2020.</li>
   <li id="ref-6">J. Thies, M. Zollhöfer, M. Nießner. <a href="https://arxiv.org/abs/1904.12356">Deferred Neural Rendering: Image Synthesis using Neural Textures</a>. ACM Transactions on Graphics (SIGGRAPH) 2019.</li>
   <li id="ref-7">NVIDIA. <a href="https://www.nvidia.com/en-us/geforce/technologies/dlss/">Deep Learning Super Sampling (DLSS)</a>. 2018–present.</li>
-  <li id="ref-8">S. R. Richter, H. A. AlHaija, V. Koltun. <a href="https://arxiv.org/abs/2105.04619">Enhancing Photorealism Enhancement</a>. IEEE TPAMI 2022. <a href="https://isl-org.github.io/PhotorealismEnhancement/">Project page</a>.</li>
-  <li id="ref-9">R. Sutton. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. 2019.</li>
-  <li id="ref-10">S. Levine, C. Finn, T. Darrell, P. Abbeel. <a href="https://arxiv.org/abs/1504.00702">End-to-End Training of Deep Visuomotor Policies</a>. JMLR 2016.</li>
-  <li id="ref-11">K. Black et al. <a href="https://arxiv.org/abs/2410.24164">π0: A Vision-Language-Action Flow Model for General Robot Control</a>. arXiv 2024.</li>
-  <li id="ref-12">T. Brooks, B. Peebles, et al. <a href="https://openai.com/index/video-generation-models-as-world-simulators/">Video Generation Models as World Simulators</a>. OpenAI 2024.</li>
-  <li id="ref-13">J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotny. <a href="https://arxiv.org/abs/2503.11651">VGGT: Visual Geometry Grounded Transformer</a>. CVPR 2025.</li>
-  <li id="ref-14">H. Jin, H. Jiang, H. Tan, et al. <a href="https://arxiv.org/abs/2410.17242">LVSM: A Large View Synthesis Model with Minimal 3D Inductive Bias</a>. ICLR 2025.</li>
-  <li id="ref-15">N. Lambert, J. Morrison, V. Pyatkin, et al. <a href="https://arxiv.org/abs/2411.15124">Tülu 3: Pushing Frontiers in Open Language Model Post-Training</a>. arXiv 2024.</li>
-  <li id="ref-16">DeepSeek-AI. <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>. arXiv 2025.</li>
-  <li id="ref-17">Y. J. Ma, W. Liang, G. Wang, et al. <a href="https://arxiv.org/abs/2310.12931">Eureka: Human-Level Reward Design via Coding Large Language Models</a>. ICLR 2024.</li>
-  <li id="ref-18">Y. Guan, X. Wang, X. Xing, et al. <a href="https://arxiv.org/abs/2505.19713">CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward</a>. NeurIPS 2025.</li>
-  <li id="ref-19">Y. Liu, B. Peng, Z. Zhong, Z. Yue, F. Lu, B. Yu, J. Jia. <a href="https://arxiv.org/abs/2503.06520">Seg-Zero: Reasoning-Chain Guided Segmentation via Cognitive Reinforcement</a>. arXiv 2025.</li>
-  <li id="ref-20">M. J. Black. <a href="https://x.com/Michael_J_Black/status/2129106508986093592">Good Old-Fashioned Computer Vision (GOFCV) is different from Good Old-Fashioned AI</a>. Post on X, December 2026.</li>
-  <li id="ref-21">Meta. <a href="https://research.meta.ai/blog/muse-video2-and-image2">Introducing Muse Video 2 and Muse Image 2</a>. December 2026.</li>
-  <li id="ref-22">Alibaba. <a href="https://runway.com/product/happywan">HappyWan</a> (on Runway). December 2026.</li>
-  <li id="ref-23">OpenAI. <a href="https://openai.com/index/voyager/">Introducing OpenAI Voyager</a> (GPT-Ada). December 2026.</li>
-  <li id="ref-24">Higgsfield. <a href="https://higgsfield.ai/arena?board=llm">Higgsfield Arena: Code to Video (LLM) leaderboard</a>. Accessed December 21, 2026.</li>
-  <li id="ref-25">OpenAI. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a>. 2026.</li>
-  <li id="ref-26">C. Wang, S. Gao, J. Hu, et al. <a href="https://arxiv.org/abs/2611.09894">Video-Coder: Reinforcing Agentic Coding for Video Generation</a>. arXiv 2026.</li>
-  <li id="ref-27">Z. Mandi, Y. Weng, D. Bauer, S. Song. <a href="https://arxiv.org/abs/2406.08474">Real2Code: Reconstruct Articulated Objects via Code Generation</a>. arXiv 2024.</li>
-  <li id="ref-28">Q. Meng, S. Jauhri, A. Dai. <a href="https://arxiv.org/abs/2612.13621">SimNet++: From Real Captures to Physically Interactive Worlds</a>. arXiv 2026.</li>
-  <li id="ref-29">Z. Huang, Y. Li, J. Chiu, et al. <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction</a>. arXiv 2026.</li>
-  <li id="ref-30">Z. Wang, Y. Dang, X. Shi, et al. <a href="https://arxiv.org/abs/2611.16009">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a>. arXiv 2026. <a href="https://zefanw.github.io/JustRUA">Project page</a>.</li>
-  <li id="ref-31">J. Liang, W. Huang, F. Xia, P. Xu, K. Hausman, B. Ichter, P. Florence, A. Zeng. <a href="https://arxiv.org/abs/2209.07753">Code as Policies: Language Model Programs for Embodied Control</a>. ICRA 2023.</li>
-  <li id="ref-32">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv 2025.</li>
-  <li id="ref-33">Physical Intelligence. <a href="https://www.pi.website/blog/pi1">π<sub>1</sub>: Expanding the Horizon of Physical Autonomy</a> (<a href="https://www.pi.website/download/pi1.pdf">tech report</a>). December 2026.</li>
-  <li id="ref-34">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
+  <li id="ref-8">R. Sutton. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. 2019.</li>
+  <li id="ref-9">S. Levine, C. Finn, T. Darrell, P. Abbeel. <a href="https://arxiv.org/abs/1504.00702">End-to-End Training of Deep Visuomotor Policies</a>. JMLR 2016.</li>
+  <li id="ref-10">K. Black et al. <a href="https://arxiv.org/abs/2410.24164">π0: A Vision-Language-Action Flow Model for General Robot Control</a>. arXiv 2024.</li>
+  <li id="ref-11">T. Brooks, B. Peebles, et al. <a href="https://openai.com/index/video-generation-models-as-world-simulators/">Video Generation Models as World Simulators</a>. OpenAI 2024.</li>
+  <li id="ref-12">J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotny. <a href="https://arxiv.org/abs/2503.11651">VGGT: Visual Geometry Grounded Transformer</a>. CVPR 2025.</li>
+  <li id="ref-13">H. Jin, H. Jiang, H. Tan, et al. <a href="https://arxiv.org/abs/2410.17242">LVSM: A Large View Synthesis Model with Minimal 3D Inductive Bias</a>. ICLR 2025.</li>
+  <li id="ref-14">N. Lambert, J. Morrison, V. Pyatkin, et al. <a href="https://arxiv.org/abs/2411.15124">Tülu 3: Pushing Frontiers in Open Language Model Post-Training</a>. arXiv 2024.</li>
+  <li id="ref-15">DeepSeek-AI. <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>. arXiv 2025.</li>
+  <li id="ref-16">Y. J. Ma, W. Liang, G. Wang, et al. <a href="https://arxiv.org/abs/2310.12931">Eureka: Human-Level Reward Design via Coding Large Language Models</a>. ICLR 2024.</li>
+  <li id="ref-17">Y. Guan, X. Wang, X. Xing, et al. <a href="https://arxiv.org/abs/2505.19713">CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward</a>. NeurIPS 2025.</li>
+  <li id="ref-18">Y. Liu, B. Peng, Z. Zhong, Z. Yue, F. Lu, B. Yu, J. Jia. <a href="https://arxiv.org/abs/2503.06520">Seg-Zero: Reasoning-Chain Guided Segmentation via Cognitive Reinforcement</a>. arXiv 2025.</li>
+  <li id="ref-19">M. J. Black. <a href="https://x.com/Michael_J_Black/status/2129106508986093592">Good Old-Fashioned Computer Vision (GOFCV) is different from Good Old-Fashioned AI</a>. Post on X, December 2026.</li>
+  <li id="ref-20">Meta. <a href="https://research.meta.ai/blog/muse-video2-and-image2">Introducing Muse Video 2 and Muse Image 2</a>. December 2026.</li>
+  <li id="ref-21">Alibaba. <a href="https://runway.com/product/happywan">HappyWan</a> (on Runway). December 2026.</li>
+  <li id="ref-22">OpenAI. <a href="https://openai.com/index/voyager/">Introducing OpenAI Voyager</a> (GPT-Ada). December 2026.</li>
+  <li id="ref-23">Higgsfield. <a href="https://higgsfield.ai/arena?board=llm">Higgsfield Arena: Code to Video (LLM) leaderboard</a>. Accessed December 21, 2026.</li>
+  <li id="ref-24">OpenAI. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a>. 2026.</li>
+  <li id="ref-25">C. Wang, S. Gao, J. Hu, et al. <a href="https://arxiv.org/abs/2611.09894">Video-Coder: Reinforcing Agentic Coding for Video Generation</a>. arXiv 2026.</li>
+  <li id="ref-26">Z. Mandi, Y. Weng, D. Bauer, S. Song. <a href="https://arxiv.org/abs/2406.08474">Real2Code: Reconstruct Articulated Objects via Code Generation</a>. arXiv 2024.</li>
+  <li id="ref-27">Q. Meng, S. Jauhri, A. Dai. <a href="https://arxiv.org/abs/2612.13621">SimNet++: From Real Captures to Physically Interactive Worlds</a>. arXiv 2026.</li>
+  <li id="ref-28">Z. Huang, Y. Li, J. Chiu, et al. <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction</a>. arXiv 2026.</li>
+  <li id="ref-29">Z. Wang, Y. Dang, X. Shi, et al. <a href="https://arxiv.org/abs/2611.16009">JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</a>. arXiv 2026. <a href="https://zefanw.github.io/JustRUA">Project page</a>.</li>
+  <li id="ref-30">J. Liang, W. Huang, F. Xia, P. Xu, K. Hausman, B. Ichter, P. Florence, A. Zeng. <a href="https://arxiv.org/abs/2209.07753">Code as Policies: Language Model Programs for Embodied Control</a>. ICRA 2023.</li>
+  <li id="ref-31">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv 2025.</li>
+  <li id="ref-32">Physical Intelligence. <a href="https://www.pi.website/blog/pi1">π<sub>1</sub>: Expanding the Horizon of Physical Autonomy</a> (<a href="https://www.pi.website/download/pi1.pdf">tech report</a>). December 2026.</li>
+  <li id="ref-33">Deng, Tong, Zhao, Dong, Park, Zheng, Liu, J. Gu. <a href="https://arxiv.org/abs/2612.16334">STARFlow Policy: Learning Robot Actions with Normalizing Flows</a>. arXiv 2026.</li>
 </ol>
 <p>The opening comic was generated with GPT Image 2.</p>
 </section>
