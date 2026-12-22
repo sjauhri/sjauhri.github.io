@@ -31,7 +31,7 @@ Take robotics as an example. A popular recipe was to keep a systematic task and 
 
 <figure>
   <video src="/images/hybrid-tossingbot.mp4" poster="/images/hybrid-tossingbot-poster.jpg" autoplay muted loop playsinline preload="metadata"
-         aria-label="A robot arm throws a banana into a box. Then the TossingBot architecture: an RGB-D heightmap feeds a perception network, then a grasping network and a throwing network. A physics box outputs an initial velocity estimate v-hat, and the throwing network adds a residual delta to it. Finally a slide titled Key Ideas: a hybrid controller for throwing, physics initial estimate plus deep learning data-driven residual."></video>
+         aria-label="A robot arm throws a banana into a box. Then the TossingBot architecture: an RGB-D heightmap feeds a perception network, then a grasping network and a throwing network. A physics box outputs an initial velocity estimate v-hat, and the throwing network adds a residual delta to it. Finally a close-up of the slide: a hybrid controller for throwing, Physics gives the initial estimate, Deep Learning the data-driven residual, v-hat plus delta equals v-final."></video>
   <figcaption>
     <p>A classic hybrid. Learned networks pick where to grasp, a physics model gives an initial estimate of the throwing velocity (v̂), and a throwing network adds only a learned residual (δ) on top <a class="cite" href="#ref-2">[2]</a>. Clip from the authors' video.</p>
   </figcaption>
@@ -51,8 +51,8 @@ So, slowly, end-to-end became the default. Robot policies went from pixels to to
 
 <figure>
   <img src="/images/hybrid-end-to-end.png" loading="lazy" width="2040" height="927"
-       alt="Two rows. Robotics, 2016: a robot camera image goes into one neural network, which outputs motor torques for the arm. Video, 2024: a text prompt about a woman walking down a neon-lit Tokyo street goes into one neural network, which outputs video frames of exactly that.">
-  <figcaption>End-to-end in one picture. Robotics: camera pixels in, motor torques out <a class="cite" href="#ref-9">[9]</a>. Video: a text prompt in, video pixels out <a class="cite" href="#ref-11">[11]</a>. Everything in between is learned. Images from the papers.</figcaption>
+       alt="Two rows. Robotics, 2016: a robot camera image goes into one neural network, which outputs torque curves for the arm's 7 joints. Video, 2024: a text prompt about a woman walking down a neon-lit Tokyo street goes into one neural network, which outputs video frames of exactly that.">
+  <figcaption>End-to-end in one picture. Robotics: camera pixels in, motor torques out <a class="cite" href="#ref-9">[9]</a>. Video: a text prompt in, video pixels out <a class="cite" href="#ref-11">[11]</a>. Everything in between is learned. Camera image and video frames from the papers; torque curves illustrative.</figcaption>
 </figure>
 
 That win came at a price. Neural networks were hard to interpret and hard to control, and editing was nearly impossible: changing one thing meant changing weights, usually with a whole new training run. A few researchers kept talking about control, interpretability and guarantees to anyone who would listen. Most went end-to-end anyway: not every problem needed guarantees, and the flashier demo won.
