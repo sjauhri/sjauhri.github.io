@@ -164,12 +164,15 @@
     align-items: baseline;
     gap: 8px;
     min-height: 0;
-    margin: 0 0 28px;   /* space between posts, so each summary reads as its own post's */
-    padding: 2px 0;
+    margin: 0;
+    padding: 28px 0;
+    /* A dotted rule between posts, so each summary reads as its own post's. */
+    border-top: 1px dotted var(--tertiary) !important;
     background: transparent;
     border: 0;
   }
   .post-entry:hover, .post-entry:focus-within { transform: none; }
+  .home-posts-heading + style + .post-entry, .home-posts-heading + .post-entry, .main > .post-entry:first-of-type { border-top: 0 !important; padding-top: 4px; }
   :is(.post-entry, .first-entry:not(.home-info)) { flex-wrap: wrap; }
   /* The summary sits under the title line, full width. */
   :is(.post-entry, .first-entry:not(.home-info)) .entry-content {
@@ -217,6 +220,9 @@
     font-size: 12px;
     color: var(--primary);
     white-space: nowrap;
+    /* Fixed-width date column, so dates line up whatever their length. */
+    flex: 0 0 8.6em;
+    text-align: left;
   }
   .entry-footer .meta-sep,
   .entry-footer .meta-item ~ .meta-item { display: none; }

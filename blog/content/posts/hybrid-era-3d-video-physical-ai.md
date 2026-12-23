@@ -11,7 +11,7 @@ socialImage: "/images/hybrid-era-card-wide.jpg"
 # Shorter title for link previews only (X truncates long titles).
 socialTitle: "Welcome Back to Hybrid 3D, Video & Physical AI"
 cover:
-  image: "/images/hybrid-era-comic-4x3.jpg"
+  image: "/images/hybrid-era-comic-cover.jpg"
   alt: "Two comic panels, each with a banner reading ENGINEERED + LEARNED. 2019: a stressed engineer at a laptop builds a cracked 3D chair, and a neural network turns it into a blurry video marked with a red X, while a smug man in a BITTER LESSON BRO T-shirt says: End-to-end learning only. Hybrids won't generalize... 2026: an orange robot agent builds a clean 3D dining room, and the neural network turns it into a sharp video marked with a green check. The robot says: You're absolutely right! Performance is still only 95%. The Bitter Lesson Bro throws up his hands in shock."
   # The post itself opens with the full comic, so the cover is shown only on the index.
   hiddenInSingle: true
