@@ -224,6 +224,13 @@
     flex: 0 0 8.6em;
     text-align: left;
   }
+  /* On phones a title can wrap, which used to push the date to the left or
+     right depending on its length: put it on its own line under the title. */
+  @media (max-width: 640px) {
+    :is(.post-entry, .first-entry:not(.home-info))::after { display: none; }
+    :is(.post-entry, .first-entry:not(.home-info)) .entry-header { flex-basis: 100%; }
+    :is(.post-entry, .first-entry:not(.home-info)) .entry-footer { flex-basis: 100%; margin-top: 2px; }
+  }
   .entry-footer .meta-sep,
   .entry-footer .meta-item ~ .meta-item { display: none; }
 
