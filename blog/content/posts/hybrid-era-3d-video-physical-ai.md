@@ -130,7 +130,7 @@ Some of the most important things to get right over the next few years are these
 2. **Interfaces.** Good interfaces between agents and learned models, expressive enough that they never become the bottleneck of the pipeline.
 3. **Learning from experience.** Efficient ways to inform and improve agents as they gather experience, beyond in-context examples and full RLVR.
 
-There are many right answers here, which makes this an exciting time to build and train hybrids. Welcome back to the hybrid era.
+There are many right answers here, which makes this an exciting time to build and train hybrids. The structure is back. Let's make it count.
 
 <section class="references" aria-labelledby="references">
 <h2 id="references">References</h2>
