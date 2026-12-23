@@ -33,7 +33,7 @@ Take robotics as an example. A popular approach was to keep using a controllable
   <video src="/images/hybrid-tossingbot.mp4" poster="/images/hybrid-tossingbot-poster.jpg" autoplay muted loop playsinline preload="metadata"
          aria-label="A robot arm throws a banana and other objects into a box, from two camera angles. Then the TossingBot architecture: an RGB-D heightmap feeds a perception network, then a grasping network and a throwing network. A physics box outputs an initial velocity estimate v-hat, and the throwing network adds a residual delta to it. Finally a close-up of the slide: a hybrid controller for throwing, Physics gives the initial estimate, Deep Learning the data-driven residual, v-hat plus delta equals v-final."></video>
   <figcaption>
-    <p>A robotics hybrid. Learned networks picked where to grasp, a physics model provided an initial estimate of the throwing velocity (v̂), and a throwing network added only a learned residual (δ) on top <a class="cite" href="#ref-1">[1]</a>.</p>
+    <p>An example robotics hybrid. Learned networks picked where to grasp, a physics model provided an initial estimate of the throwing velocity (v̂), and a throwing network added only a learned residual (δ) on top <a class="cite" href="#ref-1">[1]</a>.</p>
   </figcaption>
 </figure>
 
