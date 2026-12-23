@@ -52,10 +52,12 @@ So, slowly, end-to-end became the default. Robot policies went from pixels to to
 <figure>
   <img src="/images/hybrid-end-to-end.png" loading="lazy" width="2040" height="927"
        alt="Two rows. Robotics, 2016: a robot camera image goes into an end-to-end network, which outputs motor torques, shown as a cutaway of a robot joint motor and a robot arm. Video, 2024: a text prompt about a woman walking down a neon-lit Tokyo street goes into an end-to-end network, which outputs video frames of exactly that.">
-  <figcaption>End-to-end performance maxxing. Robotics, with camera pixels in and motor torques out <a class="cite" href="#ref-9">[9]</a>. Video, with a text prompt in and video pixels out <a class="cite" href="#ref-11">[11]</a>.</figcaption>
+  <figcaption>
+    <p>End-to-end performance maxxing. Robotics, with camera pixels in and motor torques out <a class="cite" href="#ref-9">[9]</a>. Video, with a text prompt in and video pixels out <a class="cite" href="#ref-11">[11]</a>.</p>
+  </figcaption>
 </figure>
 
-**That win came *with* a real price**. Neural networks were hard to interpret and hard to control, and editing was nearly impossible. Changing one thing meant changing weights, usually with a whole new training run. A few researchers kept talking about control, interpretability and guarantees to anyone who would listen. Most went end-to-end anyway. Not every researcher cared about reliability and guarantees, and the flashier demos brought in the next round of funding.
+**That win came with a real price**. Neural networks were hard to interpret and hard to control, and editing was nearly impossible. Changing one thing meant changing weights, usually with a whole new training run. A few researchers kept talking about control, interpretability and guarantees to anyone who would listen. Most went end-to-end anyway. Not every researcher cared about reliability and guarantees, and the flashier demos brought in the next round of funding.
 
 This also limited AI's impact in industry. A robot on a factory floor, a camera inspecting parts and a studio fixing one shot of a film all need to know why something happened, and to change exactly that. End-to-end models offered neither, so learning reached these settings slowly. The field split into people who needed reliability and people chasing the next benchmark, and learning-based methods never had the impact they could have had.
 
