@@ -50,7 +50,7 @@ Hybrids were bottlenecked by the expressivity and generality of their intermedia
 So, slowly, end-to-end became the default. Robot policies went from pixels to torques <a class="cite" href="#ref-9">[9]</a> and then to large vision-language-action models <a class="cite" href="#ref-10">[10]</a>. Video models dropped explicit 3D and learned to simulate the world directly from data <a class="cite" href="#ref-11">[11]</a>. Even in 3D, feed-forward networks replaced hand-built reconstruction pipelines <a class="cite" href="#ref-12">[12]</a>, and novel-view synthesis moved towards minimal 3D inductive bias <a class="cite" href="#ref-13">[13]</a>. Data and architecture seemed to be the only things that mattered.
 
 <figure>
-  <img src="/images/hybrid-end-to-end.png" loading="lazy" width="2040" height="927"
+  <img src="/images/hybrid-end-to-end.png" loading="lazy" width="2040" height="801"
        alt="Two rows. Robotics, 2016: a robot camera image goes into an end-to-end network, which outputs motor torques, shown as a cutaway of a robot joint motor and a robot arm. Video, 2024: a text prompt about a woman walking down a neon-lit Tokyo street goes into an end-to-end network, which outputs video frames of exactly that.">
   <figcaption>
     <p>End-to-end performance maxxing. Robotics, with camera pixels in and motor torques out <a class="cite" href="#ref-9">[9]</a>. Video, with a text prompt in and video pixels out <a class="cite" href="#ref-11">[11]</a>.</p>
