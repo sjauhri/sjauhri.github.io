@@ -42,8 +42,6 @@
 
 {{- if .Params.socialImage -}}
     <meta property="og:image" content="{{ .Params.socialImage | absURL }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
 {{- else if .Params.cover.image -}}
   {{- if (ne .Params.cover.relative true) }}
     <meta property="og:image" content="{{ .Params.cover.image | absURL }}">
