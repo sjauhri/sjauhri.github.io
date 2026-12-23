@@ -1,7 +1,7 @@
 ---
 title: "Welcome Back to the Hybrid Era of 3D, Video, & Physical AI"
-date: 2026-12-18
-draft: true
+date: 2026-12-23
+draft: false
 ShowToc: false
 description: "For years, we AI researchers had to choose between controllable hybrid methods and the raw performance of black-box end-to-end learning. Now that agents can do the engineering, we no longer have to choose."
 summary: "For years, we AI researchers had to choose between controllable hybrid methods and the raw performance of black-box end-to-end learning. Now that agents can do the engineering, we no longer have to choose."
