@@ -52,7 +52,7 @@
       {{- with $t.desc }}<div class="tabfig-desc">{{ . }}</div>{{ end }}
       {{- with $t.src }}
         {{- if in (slice ".mp4" ".webm" ".mov") (path.Ext .) }}
-      <video src="{{ . }}" controls muted loop playsinline preload="metadata"
+      <video src="{{ . }}" controls muted loop playsinline preload="metadata"{{ if eq $i 0 }} autoplay{{ end }}
              {{ with $t.poster }}poster="{{ . }}"{{ end }}></video>
         {{- else }}
       <img src="{{ . }}" loading="lazy" alt="{{ $t.alt | default $t.title }}">
@@ -62,6 +62,24 @@
     {{- end }}
   </div>
 
+  {{- /* The first tab's video autoplays. Switching tabs plays the newly shown
+         video and pauses the rest; without JavaScript the tabs still work. */}}
+  <script>
+  (function () {
+    var radios = document.querySelectorAll('input[name="{{ $g }}"]');
+    var bodies = radios.length ? radios[0].parentNode.querySelectorAll('.tabfig-body') : [];
+    radios.forEach(function (r, i) {
+      r.addEventListener('change', function () {
+        bodies.forEach(function (b, j) {
+          var v = b.querySelector('video');
+          if (!v) return;
+          if (j === i) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      });
+    });
+  })();
+  </script>
   {{- with .Get "caption" }}
   <figcaption><p>{{ . | markdownify }}</p></figcaption>
   {{- end }}
